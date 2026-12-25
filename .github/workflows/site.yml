@@ -1,0 +1,36 @@
+name: site
+# Todo dia: tira do ar o que fechou. Segunda: lê as casas e avisa o que apareceu. Sem IA.
+on:
+  schedule: [{cron: '20 8 * * *'}]
+  workflow_dispatch: {inputs: {ler: {type: boolean, default: false}}}
+  push: {branches: [main], paths: ['dados.json', 'gerar.js', 'estilo.css', 'mapa.js']}
+permissions: {contents: write, issues: write, pages: write}
+concurrency: {group: site}
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node gerar.js
+      - name: Ler as casas
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          if [ "$(date -u +%u)" = 1 ] && [ "${{ github.event_name }}" = schedule ] || [ "${{ inputs.ler }}" = true ]; then
+            node ler.js
+            if [ -s NOVIDADES.md ]; then
+              n=$(gh issue list --search "Novidades nas casas in:title" --state open --json number -q '.[0].number')
+              if [ -n "$n" ]; then gh issue comment "$n" -F NOVIDADES.md; else gh issue create -t "Novidades nas casas" -F NOVIDADES.md; fi
+            fi
+          fi
+          rm -f NOVIDADES.md
+      - name: Publicar
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          git config user.name vernissages-bot
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git diff --cached --quiet && exit 0
+          git commit -qm "Atualiza as mostras em cartaz" && git pull -q --rebase && git push -q
+          gh api -X POST repos/${{ github.repository }}/pages/builds >/dev/null || true
