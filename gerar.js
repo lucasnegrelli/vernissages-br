@@ -94,6 +94,18 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
   }
   if (fs.existsSync('artistas/index.html')) artes.push('artistas/', ...fs.readdirSync('artistas').filter(k => fs.existsSync(`artistas/${k}/index.html`) && !fs.readFileSync(`artistas/${k}/index.html`, 'utf8').includes('content="noindex')).map(k => `artistas/${k}/`));
 
+  /* Casas: uma página por galeria e museu, em /<cidade>/<casa>/. Mesmo caminho das de artista: vêm prontas de br/casas */
+  for (const [, p] of LING) {
+    const de = process.env.BR_LOCAL ? `${process.env.BR_LOCAL}/${p}casas` : ''; let ruim = 0;
+    if (de && fs.existsSync(de)) for (const f of fs.readdirSync(de)) {
+      const m = /^([a-z0-9-]+?)--([a-z0-9-]+)\.html$/.exec(f); if (!m || !D.cidades.some(c => c.s === m[1])) continue;
+      const u = `${p}${m[1]}/${m[2]}/`, h = fs.readFileSync(`${de}/${f}`, 'utf8'); if (!h.includes(`<link rel="canonical" href="${SITE}/${u}">`) || !h.includes('</html>')) { ruim++; continue; }
+      fs.mkdirSync(u, { recursive: true }); fs.writeFileSync(u + 'index.html', h);
+    }
+    if (ruim) console.log(`::warning::${ruim} páginas de casa com defeito, ficam as anteriores`);
+  }
+  for (const k of D.casas) { const u = `${k.c}/${slug(k.n)}/`; if (!fs.existsSync(u + 'index.html')) continue; k.pag = '/' + u; if (!fs.readFileSync(u + 'index.html', 'utf8').includes('content="noindex')) artes.push(u); }
+
   for (const c of cids.filter(x => !x.fora)) {
     const cs = D.casas.filter(k => k.c === c.s), tem = k => c.l.filter(m => m.v === k.id), sem = c.l.filter(m => !m.w);
     /* o nome da cidade veste a mesma obra da abertura da home */
@@ -101,7 +113,7 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
     const corpo = `<h1 class="cabe"><span${veste}>${c.n}</span></h1><p class="sb">${qtd(c)} em cartaz${c.nota ? '. ' + c.nota : ''}. Falta alguma? <a href="${SP}/#divulgue">Mande pra gente</a>.</p>
 ${c.f.length ? `<section class="g">${filas(c.f).map(l => `<div class="fi${l.reduce((s, m) => s + m.w / m.h, 0) < 2 ? ' so' : ''}${l.length === 1 ? ' um' : ''}">${l.map(m => obra(m)).join('')}</div>`).join('')}</section>` : ''}
 ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h2>Também em cartaz</h2>' : ''}<ul class="tx">${sem.map(linha).join('')}</ul></section>` : ''}
-<section class="pr"><h2>Onde fica</h2><ul>${cs.sort((a, b) => tem(b).length - tem(a).length || a.n.localeCompare(b.n)).map((k, i) => `<li data-id="${k.id}"${tem(k).length ? ' class="on"' : ''}><b>${esc(k.n)} ${k.site ? `<a href="${esc(k.site)}" target="_blank" rel="noopener" aria-label="${/instagram/.test(k.site) ? 'Instagram' : 'Site'} de ${esc(k.n)}">${/instagram/.test(k.site) ? IGI : GLOBO}</a>` : ''}</b>${k.end ? `<a href="${esc(rota(k))}" target="_blank" rel="noopener">${esc(k.end)}</a>` : ''}</li>`).join('')}</ul></section>`;
+<section class="pr"><h2>Onde fica</h2><ul>${cs.sort((a, b) => tem(b).length - tem(a).length || a.n.localeCompare(b.n)).map((k, i) => `<li data-id="${k.id}"${tem(k).length ? ' class="on"' : ''}><b>${k.pag ? `<a href="${k.pag}">${esc(k.n)}</a>` : esc(k.n)} ${k.site ? `<a href="${esc(k.site)}" target="_blank" rel="noopener" aria-label="${/instagram/.test(k.site) ? 'Instagram' : 'Site'} de ${esc(k.n)}">${/instagram/.test(k.site) ? IGI : GLOBO}</a>` : ''}</b>${k.end ? `<a href="${esc(rota(k))}" target="_blank" rel="noopener">${esc(k.end)}</a>` : ''}</li>`).join('')}</ul></section>`;
     const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Exposições em cartaz em ' + c.n, itemListElement: c.l.map((m, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'ExhibitionEvent', name: m.t, url: m.u, ...(m.ini && !m.mes ? { startDate: m.ini } : {}), ...(m.fim && !m.mes ? { endDate: m.fim } : {}), ...(m.img ? { image: `${SITE}/img/${m.img}.webp` } : {}), location: { '@type': 'Place', name: m.k.n, address: { '@type': 'PostalAddress', streetAddress: m.k.end, addressLocality: m.k.cid || c.n, addressRegion: c.uf, addressCountry: 'BR' } } } })) };
     fs.mkdirSync(c.s, { recursive: true });
     /* cidade com programação cheia usa a home do Vernissages SP; as pequenas ficam na página simples */

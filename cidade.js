@@ -2,7 +2,6 @@
    Para trazer uma versão nova da home de SP, copie index.html (como home-sp.txt), logo.js e envio.js para molde/ e rode node gerar.js.
    Se o molde mudar num ponto que esta página troca, o gerador para e diz qual, em vez de publicar errado. */
 const fs = require('fs');
-const GAL = new Set('gentil carpintaria nararj danielian multiplo anita silvia portas quadra pinakorj movimento athena cassia mercedes gavea albu mitre am murilo quarta simoes ybakatu zilda soma bolsa referencia cerradodf darze rv amparo marcozero christal garrido plural pinakoce leonardo cerrado legado'.split(' '));
 const NOME = { 'rio-de-janeiro': ['RJ', 'no Rio de Janeiro', 'no Rio'], 'belo-horizonte': ['BH', 'em Belo Horizonte', 'em BH'], recife: ['Recife', 'no Recife', 'no Recife'] };
 const limpa = f => fs.readFileSync(f, 'utf8').replace(/\r/g, '');
 module.exports = ({ SITE, SP, hoje, esc, MES }) => {
@@ -12,7 +11,7 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     const T = (a, b, todos) => { if (a instanceof RegExp ? !a.test(h) : !h.includes(a)) throw new Error('molde mudou: ' + a); if (a instanceof RegExp) { a.lastIndex = 0; h = h.replace(a, typeof b === 'function' ? b : () => b); } else h = todos ? h.split(a).join(b) : h.replace(a, () => b); };
     /* dados */
     const venues = casas.map(k => { const p = (k.end || '').split(', '), u = p.length > 1 ? p[p.length - 1] : '', b = (k.cid !== c.n && k.cid) || (/^(\d|sala|loja|casa|lote|trecho|bloco|chácara)/i.test(u) || !u ? c.n : u), ig = (k.site || '').match(/instagram\.com\/([\w.]+)/);
-      return { name: k.n, ...(ig ? { ig: ig[1] } : k.site ? { site: k.site } : {}), addr: b === u ? p.slice(0, -1).join(', ') : k.end || '', b, tipo: GAL.has(k.id) ? 'galeria' : 'institucional', lat: k.ll[0], lng: k.ll[1], info: '' }; });
+      return { name: k.n, ...(ig ? { ig: ig[1] } : k.site ? { site: k.site } : {}), addr: b === u ? p.slice(0, -1).join(', ') : k.end || '', b, ...(k.pag ? { pag: k.pag } : {}), tipo: k.gal ? 'galeria' : 'institucional', lat: k.ll[0], lng: k.ll[1], info: '' }; });
     const expos = mostras.map(m => ({ t: m.a && m.a !== m.t ? `${m.t} — ${m.a}` : m.t, ...(m.a ? { a: m.a } : {}), v: m.k.n, ...(m.ini && !m.mes ? { ini: m.ini } : {}), ...(m.fim ? { fim: m.fim } : m.sai ? { sai: m.sai } : {}), ...(m.longa ? { ql: 'Longa duração' } : !m.fim ? { ql: 'Término não divulgado' } : m.mes ? { ql: 'Até ' + MES[+m.fim.slice(5, 7) - 1] } : {}), ...(m.img ? { img: `/img/${m.img}.webp`, cred: m.cr || 'Divulgação ' + m.k.n } : {}) }));
     const cp = mostras.findIndex(m => m.img && m.img === c.capa0), bc = {}; venues.forEach(v => bc[v.b] = (bc[v.b] || 0) + 1);
     const data = { foco: null, destaques: cp >= 0 ? [{ d: hoje, k: expos[cp].t + '|' + expos[cp].v }] : [], contato: { wa: '', email: 'vernissagessp@gmail.com' }, atualizado: hoje.split('-').reverse().join('/'), venues, expos, editais: [], imersivas: [], bairros: Object.entries(bc).sort((a, b) => b[1] - a[1]), grupoBairro: {} };
@@ -36,7 +35,7 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     /* fotos: -p é a leve, sem sufixo é a grande */
     T(/const leve=\(u,d\)=>.*\n/, "const leve=(u,d)=>d==='p'?String(u||'').replace(/\\.webp$/,'-p.webp'):u;\n"); T(/const origDe=u=>\{.*\n/, "const origDe=u=>/-p\\.webp$/.test(u||'')?u.replace('-p.webp','.webp'):'';\n");
     /* a casa ainda não tem página própria no nacional: o nome não finge que tem */
-    T(/const casaLink=\(v,cls\)=>.*\n/, "const casaLink=(v,cls)=>'<span class=\"'+(cls||'')+'\">'+esc(v.name)+'</span>';\n");
+    T(/const casaLink=\(v,cls\)=>.*\n/, "const casaLink=(v,cls)=>v.pag?'<a class=\"'+(cls||'')+'\" style=\"color:inherit\" href=\"'+v.pag+'\">'+esc(v.name)+'</a>':'<span class=\"'+(cls||'')+'\">'+esc(v.name)+'</span>';\n");
     T(/endLink\(v(?:,'[^']*')?\)\+\(v\.b\?'(<span>, | · |, )'\+/g, x => x.replace('v.b?', 'v.b&&v.addr?')); 
     /* nome de artista leva para a página dele; #mostra-<título> (vindo da página do artista) abre a ficha da mostra */
     T('function fichaArtista(name){', "function fichaArtista(name){\n  const s=sl(name); if(s&&!/^coletiva$| e outr[oa]s$/i.test(name)){location.href='/artistas/'+s+'/';return;}");
