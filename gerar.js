@@ -80,8 +80,8 @@ ${faixa('Últimos dias', fim)}
   fs.writeFileSync('index.html', pagina({ t: 'Vernissages: exposições de arte em cartaz no Brasil', desc: `Onde ver arte em ${cids.length} cidades brasileiras: ${cids.slice(0, 5).map(c => c.n).join(', ')} e outras. Mostras em cartaz, endereço e data de término.`, url: '/', corpo: home, og: ogHome, cls: 'h' }));
 
   /* prévia da home nova, fora do Google */
-  const nova = require('./home.js')({ cids, url, esc, SP, nT }); fs.mkdirSync('previa', { recursive: true });
-  fs.writeFileSync('previa/index.html', pagina({ t: 'Vernissages: a arte do Brasil no mapa', desc: `Guia de exposições em ${cids.length} cidades, e acervo, site e página própria para galerias e artistas.`, url: '/previa/', cls: 'h', og: ogHome, ...nova }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
+  const nova = require('./home.js')({ cids, url, esc, SP, nT, hoje }); fs.mkdirSync('previa', { recursive: true });
+  fs.writeFileSync('previa/index.html', pagina({ t: 'Vernissages: a arte do Brasil em cartaz', desc: `Guia de exposições em ${cids.length} cidades, e acervo, site e página própria para galerias e artistas.`, url: '/previa/', cls: 'h', og: ogHome, ...nova }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
 
   for (const c of cids.filter(x => !x.fora)) {
     const cs = D.casas.filter(k => k.c === c.s), tem = k => c.l.filter(m => m.v === k.id), sem = c.l.filter(m => !m.w);

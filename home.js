@@ -1,23 +1,36 @@
-/* Home do vernissages.com.br: a maquete do Brasil (maquete.js) e o que o Vernissages faz. */
+/* Home do vernissages.com.br. Quatro cenas, cada uma de um jeito, e nenhuma obra aparece duas vezes:
+   1. a frase com a obra dentro das letras; a rolagem abre a letra e mostra a obra inteira (abre.js)
+   2. galerias: "Cadê aquela azul?", busca por cor nas obras em cartaz (paleta.json, sem IA)
+   3. artistas: um nome e uma obra
+   4. o guia: as cidades */
 const fs = require('fs');
-/* cidade: posição no mapa da maquete sai de dados.json; aqui só quais obras preferir enquanto estiverem em cartaz */
+/* obras escolhidas à mão por cidade, para os cartões de prévia do link */
 const PREF = { 'sao-paulo': [/Misteriosa manh/, /Bicho é gente/, /Sequência ritmada/], 'rio-de-janeiro': ['cipo-mar', 'investigacoes-de-um-cao-portas', 'puro-torpor-de-um-transe-de-sol-nararj'], 'belo-horizonte': ['uma-pequena-luz-aqui-albu', 'sentimento-aberto-murilo', 'presente-oculto-albu'], salvador: ['filosofia-da-cor-macba', 'corpo-estirado-rv', 'corpo-cor-e-vertigem-darze'], recife: ['a-maca-plural', 'ecotono-plural', 'colecao-irmaos-alves-mepe'], brasilia: ['as-delicias-referencia', 'tcha-tcha-tcha-cerradodf', 'tatil-mun'], curitiba: ['revelacoes-mon', 're-visitacoes-mon', 'art-deco-mon'], 'porto-alegre': ['espiral-da-voz-bolsa', 'quem-sabe-o-tempo-ibere', 'fractais-no-cosmos-ccmq'], fortaleza: ['mmxxv-50-anos-de-fotografia-mff', 'povo-por-vir-feq'] };
-module.exports = ({ cids, url, esc, SP, nT }) => {
-  const obras = c => { const p = PREF[c.s] || [], bate = (m, x) => x instanceof RegExp ? x.test(m.t) : m.img === x; const l = [...p.map(x => c.f.find(m => bate(m, x))).filter(Boolean), ...c.f]; return [...new Set(l)].slice(0, 3); };
-  const L = cids.filter(c => c.f.length && PREF[c.s]).map(c => ({ s: c.s, n: c.n, q: c.q, u: url(c), ll: c.ll, o: obras(c).slice(0, 1).map(m => ({ i: m.src || `/img/${m.img}-p.webp`, r: +(m.w / m.h).toFixed(3), a: m.a || '', t: m.t, k: m.k.n })) }));
-  const geo = JSON.parse(fs.readFileSync('brasil-geo.json', 'utf8')), br = (geo.geometry || geo).coordinates.map(p => p[0]).filter(a => a.length > 20);
-  const bloco = (t, img, alt, txt, link, href) => `<a class="sv" href="${href}"><span class="tl"><img src="/img/tela-${img}.webp" width="1000" height="1250" alt="${alt}" loading="lazy"></span><h3>${t}</h3><p>${txt}</p><b>${link}</b></a>`;
-  return { extra: '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>', fim: `<script>window.MAQ=${JSON.stringify({ br, L }).replace(/</g, '\\u003c')}</script><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script><script type="module" src="/maquete.js"></script>`,
-    corpo: `<div class="mq"><div class="mq-p" id="maquete"><canvas aria-hidden="true"></canvas>
-<div class="mq-t on"><h1>A gente põe<br>a arte do Brasil<br>no mapa</h1><p>Guia de exposições em ${cids.length} cidades. E, para galerias e artistas, acervo organizado, site e página própria.</p><nav><a href="${SP}/para-galerias.html">Sou galeria</a><a href="${SP}/para-artistas.html">Sou artista</a><a href="#cidades">Quero ver arte</a></nav></div>
-</div></div>
-<section class="oq"><h2 class="cabe"><span>O que a gente faz</span></h2><div class="svs">
-${bloco('Guia', 'cidade', 'Página do Vernissages no Rio de Janeiro', `${nT} mostras em cartaz, com mapa, endereço e data. De graça para quem visita e para quem expõe.`, 'Ver o Rio', '/rio-de-janeiro/')}
-${bloco('Galerias', 'galeria', 'Página da Galeria Lume no Vernissages', 'Toda obra com foto, ficha e preço num lugar só. A resposta sai com a pessoa ainda na frente da parede.', 'Para galerias', SP + '/para-galerias.html')}
-${bloco('Artistas', 'artista', 'Página da artista Carmézia Emiliano no Vernissages', 'A mostra acaba, a página fica. Obra grande na tela, com o seu nome na porta.', 'Para artistas', SP + '/para-artistas.html')}
-</div></section>
-<section class="rg"><p>Ninguém paga para entrar na agenda, nem para aparecer antes dos outros.</p><a href="${SP}/#divulgue">Mandar minha mostra</a></section>
-<section class="ci" id="cidades"><h2>Onde ver arte</h2><ul>${cids.slice().sort((a, b) => b.q - a.q).map(c => `<li><a href="${url(c)}">${c.n}<sup>${c.q}</sup></a></li>`).join('')}</ul></section>` };
+/* obras da abertura: cor de ponta a ponta. Troca uma por dia, só entre as que seguem em cartaz */
+const ABRE = [/^Galeno/i, /^Atrás da superfície/i, /^Lost in translation/i];
+/* foto de sala ou de público: não entra na parede de cor */
+const FORA = /paulo-pedro-leal|o-feitico|corpos-territorios|contraplano|memorias-uchinanchu|belezas-brasileiras|tororoma|viva-mauricio|as-sete-voltas|reatar|festas-sambas|kaabok|sala-de-video|ocupacao-hector|veio-a-escuta|southern|atras-da-superficie|um-desastre/;
+const CORES = [['azul', 'azul', .2], ['vermelha', 'vermelha', .3], ['amarela', 'amarela', .1], ['verde', 'verde', .08], ['pb', 'preto e branco', .7]];
+module.exports = ({ cids, url, esc, SP, nT, hoje }) => {
+  const P = JSON.parse(fs.readFileSync('paleta.json', 'utf8')), todas = cids.flatMap(c => c.f.map(m => ({ ...m, cid: c.n, ch: m.src ? 'img/' + decodeURIComponent(m.src.split('/img/p/')[1]).replace(/\.webp$/, '') : m.img })));
+  const cand = ABRE.map(r => todas.find(m => r.test(m.t))).filter(Boolean), H = cand[Math.floor(Date.parse(hoje) / 864e5) % cand.length] || todas[0];
+  const A = todas.find(m => /Carmézia/.test(m.a || '')) || todas.find(m => m !== H && m.a), usa = new Set([H.ch, A.ch]);
+  const g = m => m.src2 || `/img/${m.img}.webp`, p = m => m.src || `/img/${m.img}-p.webp`, leg = m => `<b>${esc(m.a || m.t)}</b> ${m.a ? esc(m.t) + ', ' : ''}${esc(m.k.n)}, ${m.cid}`;
+  const W = []; for (const [q, , min] of CORES) { const v = new Set(); W.push(todas.filter(m => P[m.ch] && !usa.has(m.ch) && !FORA.test(m.ch) && (P[m.ch][q] || 0) >= min).sort((a, b) => P[b.ch][q] - P[a.ch][q]).filter(m => !v.has(m.k.id) && v.add(m.k.id)).slice(0, 9).map(m => ({ i: p(m), r: P[m.ch].r, u: m.u, a: m.a || m.t, k: m.k.n + ', ' + m.cid }))); }
+  const viva = m => ['azul', 'vermelha', 'amarela', 'verde'].reduce((s, q) => s + (P[m.ch][q] || 0), 0);
+  const fio = c => { const m = todas.filter(x => x.cid === c.n && P[x.ch] && !FORA.test(x.ch)).sort((a, b) => viva(b) - viva(a))[0]; return m && viva(m) > .1 ? ` data-i="${p(m)}"` : ''; };
+  return { extra: `<link rel="preload" as="image" href="${g(H)}">`, fim: `<script>window.PAREDE=${JSON.stringify(W).replace(/</g, '\\u003c')}</script><script defer src="/abre.js"></script>`,
+    corpo: `<section class="ab1" id="abre"><div class="pal"><a class="ob1" href="${esc(H.u)}"><img src="${g(H)}" width="${H.w}" height="${H.h}" alt="${esc((H.a ? H.a + ', ' : '') + H.t)}" fetchpriority="high"></a>
+<h1 aria-label="A arte do Brasil em cartaz"><span aria-hidden="true"><i><s>A arte</s></i> <i><s>do&nbsp;</s><s><u>B</u>rasil</s></i> <i><s>em&nbsp;</s><s>cartaz</s></i></span></h1>
+<div class="di"><p>O Vernissages é o guia de exposições do Brasil. E cuida do acervo, do site e da página de galerias e artistas.</p><nav><a href="#galerias">Sou galeria</a><a href="#artistas">Sou artista</a><a href="#cidades">Quero ver arte</a></nav></div>
+<p class="le">${leg(H)}</p></div></section>
+<section class="gl" id="galerias"><h2>Cadê aquela <span id="qual">azul</span>?</h2>
+<div class="cr" role="group" aria-label="Cor da obra">${CORES.map(([q, n], i) => `<button type="button" data-q="${i}"${i ? '' : ' aria-pressed="true"'}>${n}</button>`).join('')}</div>
+<div class="pr1" id="parede" aria-live="polite"></div>
+<div class="tx1"><p>Alguém pergunta, você acha na hora: foto, ficha e preço. Aqui são obras em cartaz agora. Na sua galeria, é o seu acervo.</p><a href="${SP}/para-galerias.html">Para galerias</a></div></section>
+<section class="at1" id="artistas"><div class="la"><a class="qd" href="${SP}/a/${(A.a || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.html"><img src="${g(A)}" width="${A.w}" height="${A.h}" alt="${esc(A.a + ', ' + A.t)}" loading="lazy"></a>
+<div class="tx1"><h2>A mostra acaba.<br>A página fica.</h2><p>${esc(A.a)} tem a dela. Obra grande, trajetória, onde está em cartaz, e o seu nome quando alguém procurar no Google.</p><a href="${SP}/para-artistas.html">Para artistas</a></div></div></section>
+<section class="gu" id="cidades"><h2>${nT} mostras abertas. Em que cidade você está?</h2><ul>${cids.slice().sort((a, b) => b.q - a.q).map(c => `<li><a href="${url(c)}"${fio(c)}>${c.n}<sup>${c.q}</sup></a></li>`).join('')}</ul>
+<p class="tx2">Entrar na agenda é de graça, e ninguém paga para aparecer antes. <a href="${SP}/#divulgue">Mande a sua mostra</a></p></section>` };
 };
-
 module.exports.PREF = PREF;

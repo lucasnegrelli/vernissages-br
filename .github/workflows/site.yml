@@ -3,7 +3,7 @@ name: site
 on:
   schedule: [{cron: '20 8 * * *'}]
   workflow_dispatch: {inputs: {ler: {type: boolean, default: false}}}
-  push: {branches: [main], paths: ['dados.json', 'gerar.js', 'estilo.css', 'cores.js', 'cidade.js', 'cartoes.js', 'molde/**', 'home.js', 'maquete.js', 'brasil-geo.json']}
+  push: {branches: [main], paths: ['dados.json', 'gerar.js', 'estilo.css', 'cores.js', 'cidade.js', 'cartoes.js', 'molde/**', 'home.js', 'abre.js', 'paleta.js']}
 permissions: {contents: write, issues: write, pages: write}
 concurrency: {group: site}
 jobs:
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - name: Medida das obras novas
-        run: npm i --no-save --no-package-lock --silent sharp && node cores.js sharp || true
+        run: npm i --no-save --no-package-lock --silent sharp && node cores.js sharp || true; node paleta.js || true
       - run: node gerar.js
       - name: Imagem da prévia do link
         run: npm i --no-save --no-package-lock --silent sharp puppeteer-core && node cartoes.js && node gerar.js || true
