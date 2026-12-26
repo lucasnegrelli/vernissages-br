@@ -22,3 +22,5 @@ ${bloco('Artistas', 'artista', 'Página da artista Carmézia Emiliano no Verniss
 <section class="rg"><p>Ninguém paga para entrar na agenda, nem para aparecer antes dos outros.</p><a href="${SP}/#divulgue">Mandar minha mostra</a></section>
 <section class="ci" id="cidades"><h2>Onde ver arte</h2><ul>${cids.slice().sort((a, b) => b.q - a.q).map(c => `<li><a href="${url(c)}">${c.n}<sup>${c.q}</sup></a></li>`).join('')}</ul></section>` };
 };
+
+module.exports.PREF = PREF;

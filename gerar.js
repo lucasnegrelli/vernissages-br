@@ -21,12 +21,15 @@ const GLOBO = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" str
 
 const cidadeSP = require('./cidade.js')({ SITE, SP, hoje, esc, MES });
 const CSS = fs.readFileSync('estilo.css', 'utf8');
+/* imagem da prévia do link: cartoes.js (igual ao do vernissages-sp) desenha, aqui só se diz o que vai nela */
+const { cartao, gravar: gravarCartoes } = require('./cartoes.js'), temFoto = l => l.filter(i => i && fs.existsSync(`img/${i}.webp`)).map(i => `img/${i}.webp`);
+const metaOg = u => u ? `<meta property="og:image" content="${SITE}/${u}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : '';
 function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = '' }) {
   const cid = D.cidades.map(c => `<a href="${c.fora || '/' + c.s + '/'}">${c.n}</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${url}">
-<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${url}"><meta property="og:type" content="website">${og ? `<meta property="og:image" content="${SITE}/img/${og}.webp"><meta name="twitter:card" content="summary_large_image">` : ''}
+<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${url}"><meta property="og:type" content="website">${metaOg(og)}
 <link rel="icon" href="/icone.svg" type="image/svg+xml"><link rel="preload" href="/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>${extra}
 <style>${CSS}</style></head><body class="${cls}">
 <header><a class="lg" href="/">Vernissages</a><nav><a href="/#cidades">Cidades</a><a href="${SP}/editais.html">Editais</a><a href="${SP}/para-galerias.html">Galerias</a><a class="bt" href="${SP}/#divulgue">Divulgue</a></nav></header>
@@ -70,11 +73,15 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" href="${esc(m.u)}"${/^\
 ${paradas.join('')}
 ${faixa('Últimos dias', fim)}
 <section class="ci" id="cidades"><h2>Cidades</h2><ul>${cids.slice().sort((a, b) => b.q - a.q).map(c => `<li><a href="${url(c)}">${c.n}<sup>${c.q}</sup></a></li>`).join('')}</ul></section>`;
-  fs.writeFileSync('index.html', pagina({ t: 'Vernissages: exposições de arte em cartaz no Brasil', desc: `Onde ver arte em ${cids.length} cidades brasileiras: ${cids.slice(0, 5).map(c => c.n).join(', ')} e outras. Mostras em cartaz, endereço e data de término.`, url: '/', corpo: home, og: 'capa', cls: 'h' }));
+  /* obras escolhidas à mão (home.js), só as que seguem em cartaz */
+  const prefs = c => (require('./home.js').PREF[c.s] || []).filter(i => c.l.some(m => m.img === i));
+  const curto = { 'rio-de-janeiro': 'RJ', 'belo-horizonte': 'BH' }, ogCid = c => cartao(c.s, { nome: 'Vernissages ' + (curto[c.s] || c.n), caixa: 'alta', obra: 1, logo: 'Vernissages', fotos: temFoto([...prefs(c), (c.capa || {}).img, ...c.l.map(m => m.img)]).filter((x, i, a) => a.indexOf(x) === i).slice(0, 6) });
+  const ogHome = cartao('home', { nome: 'Vernissages', caixa: 'alta', obra: 1, fotos: temFoto(['rio-de-janeiro', 'recife', 'salvador', 'brasilia', 'belo-horizonte', 'curitiba', 'fortaleza', 'porto-alegre'].map(s => cids.find(c => c.s === s)).filter(Boolean).map(c => prefs(c)[0] || (c.capa || {}).img)).slice(0, 6) });
+  fs.writeFileSync('index.html', pagina({ t: 'Vernissages: exposições de arte em cartaz no Brasil', desc: `Onde ver arte em ${cids.length} cidades brasileiras: ${cids.slice(0, 5).map(c => c.n).join(', ')} e outras. Mostras em cartaz, endereço e data de término.`, url: '/', corpo: home, og: ogHome, cls: 'h' }));
 
   /* prévia da home nova, fora do Google */
   const nova = require('./home.js')({ cids, url, esc, SP, nT }); fs.mkdirSync('previa', { recursive: true });
-  fs.writeFileSync('previa/index.html', pagina({ t: 'Vernissages: a arte do Brasil no mapa', desc: `Guia de exposições em ${cids.length} cidades, e acervo, site e página própria para galerias e artistas.`, url: '/previa/', cls: 'h', ...nova }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
+  fs.writeFileSync('previa/index.html', pagina({ t: 'Vernissages: a arte do Brasil no mapa', desc: `Guia de exposições em ${cids.length} cidades, e acervo, site e página própria para galerias e artistas.`, url: '/previa/', cls: 'h', og: ogHome, ...nova }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
 
   for (const c of cids.filter(x => !x.fora)) {
     const cs = D.casas.filter(k => k.c === c.s), tem = k => c.l.filter(m => m.v === k.id), sem = c.l.filter(m => !m.w);
@@ -85,13 +92,14 @@ ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h
     const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Exposições em cartaz em ' + c.n, itemListElement: c.l.map((m, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'ExhibitionEvent', name: m.t, url: m.u, ...(m.ini && !m.mes ? { startDate: m.ini } : {}), ...(m.fim && !m.mes ? { endDate: m.fim } : {}), ...(m.img ? { image: `${SITE}/img/${m.img}.webp` } : {}), location: { '@type': 'Place', name: m.k.n, address: { '@type': 'PostalAddress', streetAddress: m.k.end, addressLocality: m.k.cid || c.n, addressRegion: c.uf, addressCountry: 'BR' } } } })) };
     fs.mkdirSync(c.s, { recursive: true });
     /* cidade com programação cheia usa a home do Vernissages SP; as pequenas ficam na página simples */
-    if (c.q > 5) { fs.writeFileSync(`${c.s}/index.html`, cidadeSP({ ...c, capa0: (c.capa || {}).img }, cs, c.l, { ld, desc: corta(`${c.l.slice(0, 3).map(m => `${m.t} (${m.k.n})`).join(', ')} e mais. O que está em cartaz em ${c.n}, com mapa, endereço e data de término.`) })); continue; }
-    fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `Exposições em cartaz em ${c.n} | Vernissages`, desc: corta(`${c.l.slice(0, 3).map(m => `${m.t} (${m.k.n})`).join(', ')} e mais. Veja o que está em cartaz em ${c.n}, com endereço e data de término.`), url: `/${c.s}/`, corpo, og: (c.capa || {}).img, cls: 'c', extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` }));
+    if (c.q > 5) { fs.writeFileSync(`${c.s}/index.html`, cidadeSP({ ...c, capa0: (c.capa || {}).img, og: metaOg(ogCid(c)) }, cs, c.l, { ld, desc: corta(`${c.l.slice(0, 3).map(m => `${m.t} (${m.k.n})`).join(', ')} e mais. O que está em cartaz em ${c.n}, com mapa, endereço e data de término.`) })); continue; }
+    fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `Exposições em cartaz em ${c.n} | Vernissages`, desc: corta(`${c.l.slice(0, 3).map(m => `${m.t} (${m.k.n})`).join(', ')} e mais. Veja o que está em cartaz em ${c.n}, com endereço e data de término.`), url: `/${c.s}/`, corpo, og: ogCid(c), cls: 'c', extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` }));
   }
   /* cidade que ficou sem mostra confirmada não some do endereço: avisa e leva para o mapa */
   for (const c of D.cidades.filter(x => !x.fora && !cids.some(y => y.s === x.s))) { fs.mkdirSync(c.s, { recursive: true }); fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `${c.n} | Vernissages`, desc: `Exposições em ${c.n}.`, url: `/${c.s}/`, corpo: `<h1 class="cabe"><span>${c.n}</span></h1><p class="sb">Nenhuma mostra confirmada hoje. <a href="/">Veja as outras cidades</a>.</p>`, cls: 'c' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"')); }
   fs.writeFileSync('404.html', pagina({ t: 'Página não encontrada | Vernissages', desc: 'Exposições em cartaz no Brasil.', url: '/', corpo: `<h1 class="cabe"><span>Não achei</span></h1><p class="sb">Essa página não existe. <a href="/">Veja o mapa</a>.</p>`, cls: 'c' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
   fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', ...cids.filter(c => !c.fora).map(c => `/${c.s}/`)].map(u => `<url><loc>${SITE}${u}</loc><lastmod>${hoje}</lastmod></url>`).join('')}</urlset>\n`);
+  gravarCartoes();
   fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
   fs.writeFileSync('icone.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#fff"/><path d="M7 11h16l9 31 9-31h16L41 55H23z" fill="#0a0a0a"/></svg>');
   console.log(`${cids.length} cidades, ${nT} mostras: ` + cids.map(c => `${c.s} ${c.q}`).join(', '));
