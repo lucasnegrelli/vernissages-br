@@ -72,6 +72,10 @@ ${faixa('Últimos dias', fim)}
 <section class="ci" id="cidades"><h2>Cidades</h2><ul>${cids.slice().sort((a, b) => b.q - a.q).map(c => `<li><a href="${url(c)}">${c.n}<sup>${c.q}</sup></a></li>`).join('')}</ul></section>`;
   fs.writeFileSync('index.html', pagina({ t: 'Vernissages: exposições de arte em cartaz no Brasil', desc: `Onde ver arte em ${cids.length} cidades brasileiras: ${cids.slice(0, 5).map(c => c.n).join(', ')} e outras. Mostras em cartaz, endereço e data de término.`, url: '/', corpo: home, og: 'capa', cls: 'h' }));
 
+  /* prévia da home nova, fora do Google */
+  const nova = require('./home.js')({ cids, url, esc, SP, nT }); fs.mkdirSync('previa', { recursive: true });
+  fs.writeFileSync('previa/index.html', pagina({ t: 'Vernissages: a arte do Brasil no mapa', desc: `Guia de exposições em ${cids.length} cidades, e acervo, site e página própria para galerias e artistas.`, url: '/previa/', cls: 'h', ...nova }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
+
   for (const c of cids.filter(x => !x.fora)) {
     const cs = D.casas.filter(k => k.c === c.s), tem = k => c.l.filter(m => m.v === k.id), sem = c.l.filter(m => !m.w);
     const corpo = `<h1 class="cabe"><span>${c.n}</span></h1><p class="sb">${qtd(c)} em cartaz${c.nota ? '. ' + c.nota : ''}. Falta alguma? <a href="${SP}/#divulgue">Mande pra gente</a>.</p>
