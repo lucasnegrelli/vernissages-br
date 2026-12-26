@@ -1,7 +1,8 @@
 name: site
 # Todo dia: tira do ar o que fechou. Segunda: lê as casas e avisa o que apareceu. Sem IA.
+# À tarde passa de novo só para buscar os editais que o vernissages-sp montou às 11h
 on:
-  schedule: [{cron: '20 8 * * *'}]
+  schedule: [{cron: '20 8 * * *'}, {cron: '10 16 * * *'}]
   workflow_dispatch: {inputs: {ler: {type: boolean, default: false}}}
   push: {branches: [main], paths: ['dados.json', 'gerar.js', 'estilo.css', 'cores.js', 'cidade.js', 'cartoes.js', 'molde/**', 'home.js', 'abre.js', 'paleta.js']}
 permissions: {contents: write, issues: write, pages: write}
@@ -18,7 +19,7 @@ jobs:
         run: npm i --no-save --no-package-lock --silent sharp && node cores.js sharp || true; node paleta.js || true
       - name: Foto maior, quando a casa publicou uma (segunda)
         run: |
-          if [ "$(date -u +%u)" = 1 ] && [ "${{ github.event_name }}" = schedule ] || [ "${{ inputs.ler }}" = true ]; then
+          if [ "$(date -u +%u)" = 1 ] && [ "${{ github.event.schedule }}" = "20 8 * * *" ] || [ "${{ inputs.ler }}" = true ]; then
             npm i --no-save --no-package-lock --silent sharp && node melhora.js sharp 180 || true
           fi
       - run: node gerar.js
@@ -27,7 +28,7 @@ jobs:
       - name: Ler as casas
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          if [ "$(date -u +%u)" = 1 ] && [ "${{ github.event_name }}" = schedule ] || [ "${{ inputs.ler }}" = true ]; then
+          if [ "$(date -u +%u)" = 1 ] && [ "${{ github.event.schedule }}" = "20 8 * * *" ] || [ "${{ inputs.ler }}" = true ]; then
             node ler.js
             if [ -s NOVIDADES.md ]; then
               n=$(gh issue list --search "Novidades nas casas in:title" --state open --json number -q '.[0].number')

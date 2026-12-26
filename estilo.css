@@ -46,3 +46,5 @@ footer{padding:clamp(46px,5vw,80px) var(--gut) 26px}.fl{display:flex;justify-con
 
 /* nome da cidade com a obra dentro das letras; a folga em cima e embaixo é para o acento não ser cortado */
 .cabe .ve{color:transparent;-webkit-background-clip:text;background-clip:text;padding:.16em .06em .1em 0;margin:-.16em 0 -.1em}
+/* línguas, no topo do computador e no rodapé */
+.li{display:inline-flex;gap:12px;font-size:13px}.li a{opacity:.45;padding:6px 0}.li a:hover,.li a[aria-current]{opacity:1}.fp .li{margin-left:auto}@media(max-width:800px){header .li{display:none}}@media(min-width:801px){.fp .li{display:none}}

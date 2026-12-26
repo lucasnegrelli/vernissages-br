@@ -24,18 +24,23 @@ const CSS = fs.readFileSync('estilo.css', 'utf8');
 /* imagem da prévia do link: cartoes.js (igual ao do vernissages-sp) desenha, aqui só se diz o que vai nela */
 const { cartao, gravar: gravarCartoes } = require('./cartoes.js'), temFoto = l => l.filter(i => i && fs.existsSync(`img/${i}.webp`)).map(i => `img/${i}.webp`);
 const metaOg = u => u ? `<meta property="og:image" content="${SITE}/${u}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : '';
-function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = '' }) {
-  const cid = D.cidades.map(c => `<a href="${c.fora || '/' + c.s + '/'}">${c.n}</a>`).join('');
+/* topo e rodapé nas três línguas; só a home e as páginas de serviço existem em inglês e espanhol */
+const TOPO = { pt: ['Cidades', 'Editais', 'Galerias', 'Artistas', 'Divulgue', 'Exposições pelo Brasil, cidade por cidade.', 'Datas conforme divulgação das casas. Confirme antes de sair. Imagens: divulgação das casas.', 'Fontes e robô'], en: ['Cities', 'Open calls', 'Galleries', 'Artists', 'Submit', 'Exhibitions across Brazil, city by city.', 'Dates as published by each venue. Check before you go. Images: courtesy of the venues.', 'Sources and bot'], es: ['Ciudades', 'Convocatorias', 'Galerías', 'Artistas', 'Difunde', 'Exposiciones por Brasil, ciudad por ciudad.', 'Fechas según cada espacio. Confirma antes de salir. Imágenes: cortesía de los espacios.', 'Fuentes y robot'] };
+const LING = [['pt', '', 'pt-BR', 'Português'], ['en', 'en/', 'en', 'English'], ['es', 'es/', 'es', 'Español']];
+const alterna = (rel) => [...LING.map(([, p, h]) => [h, p]), ['x-default', '']].map(([h, p]) => `<link rel="alternate" hreflang="${h}" href="${SITE}/${p}${rel}">`).join('');
+function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = '', L = 'pt', ling = false }) {
+  const px = L === 'pt' ? '' : L + '/', W = TOPO[L], li = ling ? `<span class="li" role="group" aria-label="Língua">${LING.map(([l, p, h, n]) => `<a href="/${p}" hreflang="${h}" lang="${h}" title="${n}"${l === L ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</span>` : '';
+  const cid = D.cidades.map(c => `<a href="${c.fora ? c.fora.replace(/\/$/, '') + '/' + px : '/' + c.s + '/'}">${c.n}</a>`).join('');
   return `<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(t)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${url}">
+<html lang="${L === 'pt' ? 'pt-BR' : L}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(t)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${url}">${ling ? alterna('') : ''}
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${url}"><meta property="og:type" content="website">${metaOg(og)}
 <link rel="icon" href="/icone.svg" type="image/svg+xml"><link rel="preload" href="/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>${extra}
 <style>${CSS}</style></head><body class="${cls}">
-<header><a class="lg" href="/">Vernissages</a><nav><a href="/#cidades">Cidades</a><a href="${SP}/editais.html">Editais</a><a href="${SP}/para-galerias.html">Galerias</a><a class="bt" href="${SP}/#divulgue">Divulgue</a></nav></header>
+<header><a class="lg" href="/${px}">Vernissages</a><nav><a href="/${px}#cidades">${W[0]}</a><a href="/${px}editais/">${W[1]}</a><a href="/${px}para-galerias/">${W[2]}</a><a href="/${px}para-artistas/">${W[3]}</a><a class="bt" href="${SP}/${px}#divulgue">${W[4]}</a>${li}</nav></header>
 <main>${corpo}</main>
-<footer><div class="fl"><p>Exposições pelo Brasil, cidade por cidade.</p><nav>${cid}</nav></div><div class="fg cabe"><a href="/">Vernissages</a></div>
-<div class="fp"><small>Datas conforme divulgação das casas. Confirme antes de sair. Imagens: divulgação das casas. <a href="${SP}/robo.html">Fontes e robô</a></small></div></footer>
+<footer><div class="fl"><p>${W[5]}</p><nav>${cid}</nav></div><div class="fg cabe"><a href="/${px}">Vernissages</a></div>
+<div class="fp"><small>${W[6]} <a href="${SP}/${px}robo.html">${W[7]}</a></small>${li}</div></footer>
 <script>${CABE}${js}</script>${fim}<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>`;
 }
 /* palavra grande de margem a margem */
@@ -58,30 +63,22 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" href="${esc(m.u)}"${/^\
     return { ...c, l, q: n, f, capa: f.find(m => m.img && m.img === c.capa) || f[0] }; }).filter(c => c.q);
   const nT = cids.reduce((s, c) => s + c.q, 0), url = c => c.fora || `/${c.s}/`;
 
-  /* fotos boas do país inteiro, uma cidade depois da outra */
-  const mistura = (l, n) => { const g = {}; l.forEach(m => (g[m.k.c] = g[m.k.c] || []).push(m)); const f = Object.values(g).sort((a, b) => b.length - a.length), r = [], v = new Set(); for (let i = 0; r.length < n && f.some(x => x[i]); i++) for (const x of f) if (x[i] && r.length < n && !v.has(x[i].k.id)) { v.add(x[i].k.id); r.push(x[i]); } return r; };
-  /* oito cidades, com as obras mais novas de cada uma numa fileira só */
-  const ROTA = ['sao-paulo', 'rio-de-janeiro', 'belo-horizonte', 'brasilia', 'salvador', 'recife', 'curitiba', 'porto-alegre'], usadas = new Set();
-  const paradas = ROTA.map(s => cids.find(c => c.s === s)).filter(c => c && c.f.length > 2).map(c => { const v = new Set(), r = []; let soma = 0;
-    const cp = cidade[c.s].capa ? c.capa : null, l = [...(cp ? [cp] : []), ...c.f.filter(m => m !== cp).sort((a, b) => !!b.fim - !!a.fim || ((a.ini || '') < (b.ini || '') ? 1 : -1))];
-    for (const passo of [0, 1]) for (const m of l) { const p = m.w / m.h; if (r.includes(m) || (soma > 3 && r.length > 2) || r.length > 3 || (!passo && (v.has(m.k.id) || p > 2.1)) || (r.length && soma + p > 4.4)) continue; v.add(m.k.id); r.push(m); usadas.add(m); soma += p; }
-    return `<section class="vc"><h2 class="cabe"><a href="${url(c)}">${c.n}</a></h2><div class="fi">${r.map(m => obra(m, '', 0)).join('')}</div><p><a href="${url(c)}">Ver as ${c.q} mostras</a></p></section>`; });
-  const comFoto = cids.flatMap(c => c.f), fim = mistura(comFoto.filter(m => !usadas.has(m) && m.fim && !m.mes && dias(m.fim) <= 21).sort((a, b) => a.fim < b.fim ? -1 : 1), 9);
-  const faixa = (t, l) => l.length > 2 ? `<section class="cs"><h2>${t}</h2>${filas(l).map(f => `<div class="fi">${f.map(m => obra(m, '', 1)).join('')}</div>`).join('')}</section>` : '';
-  const comMais = cids.slice().sort((a, b) => b.q - a.q);
-  const home = `<div class="ab"><h1 class="cabe"><span>Arte em cartaz no Brasil</span></h1><nav aria-label="Cidades">${comMais.map(c => `<a href="${url(c)}">${c.n} <span>${c.q}</span></a>`).join(' ')}</nav></div>
-${paradas.join('')}
-${faixa('Últimos dias', fim)}
-<section class="ci" id="cidades"><h2>Cidades</h2><ul>${cids.slice().sort((a, b) => b.q - a.q).map(c => `<li><a href="${url(c)}">${c.n}<sup>${c.q}</sup></a></li>`).join('')}</ul></section>`;
   /* obras escolhidas à mão (home.js), só as que seguem em cartaz */
   const prefs = c => (require('./home.js').PREF[c.s] || []).filter(i => c.l.some(m => m.img === i));
   const curto = { 'rio-de-janeiro': 'RJ', 'belo-horizonte': 'BH' }, ogCid = c => cartao(c.s, { nome: 'Vernissages ' + (curto[c.s] || c.n), caixa: 'alta', obra: 1, logo: 'Vernissages', fotos: temFoto([...prefs(c), (c.capa || {}).img, ...c.l.map(m => m.img)]).filter((x, i, a) => a.indexOf(x) === i).slice(0, 6) });
   const ogHome = cartao('home', { nome: 'Vernissages', caixa: 'alta', obra: 1, fotos: temFoto(['rio-de-janeiro', 'recife', 'salvador', 'brasilia', 'belo-horizonte', 'curitiba', 'fortaleza', 'porto-alegre'].map(s => cids.find(c => c.s === s)).filter(Boolean).map(c => prefs(c)[0] || (c.capa || {}).img)).slice(0, 6) });
-  fs.writeFileSync('index.html', pagina({ t: 'Vernissages: exposições de arte em cartaz no Brasil', desc: `Onde ver arte em ${cids.length} cidades brasileiras: ${cids.slice(0, 5).map(c => c.n).join(', ')} e outras. Mostras em cartaz, endereço e data de término.`, url: '/', corpo: home, og: ogHome, cls: 'h' }));
+  /* home nas três línguas */
+  for (const [L, p] of LING) { if (p) fs.mkdirSync(p, { recursive: true }); fs.writeFileSync(p + 'index.html', pagina({ url: '/' + p, cls: 'h', og: ogHome, L, ling: true, ...require('./home.js')({ cids, url: c => c.fora ? c.fora.replace(/\/$/, '') + '/' + p : `/${c.s}/`, esc, SP, nT, hoje, L }) })); }
+  /* endereços que só levam a outro: a prévia virou a home, e São Paulo mora no vernissagessp.com.br */
+  const atalho = (de, para, nome) => { fs.mkdirSync(de, { recursive: true }); fs.writeFileSync(de + '/index.html', `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${nome}</title><link rel="canonical" href="${para}"><script>location.replace(${JSON.stringify(para)}+location.search+location.hash)</script><meta http-equiv="refresh" content="0; url=${para}"></head><body><a href="${para}">${nome}</a></body></html>\n`); };
+  atalho('previa', SITE + '/', 'Vernissages'); for (const s of ['sao-paulo', 'sp']) atalho(s, SP + '/', 'Vernissages SP'); atalho('rj', SITE + '/rio-de-janeiro/', 'Vernissages RJ');
 
-  /* prévia da home nova, fora do Google */
-  const nova = require('./home.js')({ cids, url, esc, SP, nT, hoje }); fs.mkdirSync('previa', { recursive: true });
-  fs.writeFileSync('previa/index.html', pagina({ t: 'Vernissages: a arte do Brasil em cartaz', desc: `Guia de exposições em ${cids.length} cidades, e acervo, site e página própria para galerias e artistas.`, url: '/previa/', cls: 'h', og: ogHome, ...nova }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
+  /* Editais, Para galerias e Para artistas: montadas em vernissages-sp (nacional.js), onde roda o radar. Fora do ar, fica a cópia de ontem.
+     BR_LOCAL=<pasta br/> usa arquivos do computador em vez da rede */
+  const SERV = ['editais', 'para-galerias', 'para-artistas'], servidas = [];
+  await Promise.all(LING.flatMap(([, p]) => SERV.map(async q => { const para = p + q + '/index.html', certo = `<link rel="canonical" href="${SITE}/${p}${q}/">`;
+    try { const h = process.env.BR_LOCAL ? fs.readFileSync(`${process.env.BR_LOCAL}/${p}${q}.html`, 'utf8') : await (await fetch(`${SP}/br/${p}${q}.html`, { signal: AbortSignal.timeout(20000) })).text(); if (h.length < 6000 || !h.includes(certo) || !h.includes('</html>')) throw 0; fs.mkdirSync(p + q, { recursive: true }); fs.writeFileSync(para, h); } catch (e) { console.log('::warning::fica a cópia anterior de /' + p + q + '/'); }
+    if (fs.existsSync(para)) servidas.push(q); })));
 
   for (const c of cids.filter(x => !x.fora)) {
     const cs = D.casas.filter(k => k.c === c.s), tem = k => c.l.filter(m => m.v === k.id), sem = c.l.filter(m => !m.w);
@@ -101,7 +98,8 @@ ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h
   /* cidade que ficou sem mostra confirmada não some do endereço: avisa e leva para o mapa */
   for (const c of D.cidades.filter(x => !x.fora && !cids.some(y => y.s === x.s))) { fs.mkdirSync(c.s, { recursive: true }); fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `${c.n} | Vernissages`, desc: `Exposições em ${c.n}.`, url: `/${c.s}/`, corpo: `<h1 class="cabe"><span>${c.n}</span></h1><p class="sb">Nenhuma mostra confirmada hoje. <a href="/">Veja as outras cidades</a>.</p>`, cls: 'c' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"')); }
   fs.writeFileSync('404.html', pagina({ t: 'Página não encontrada | Vernissages', desc: 'Exposições em cartaz no Brasil.', url: '/', corpo: `<h1 class="cabe"><span>Não achei</span></h1><p class="sb">Essa página não existe. <a href="/">Veja o que está em cartaz</a>.</p>`, cls: 'c' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
-  fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', ...cids.filter(c => !c.fora).map(c => `/${c.s}/`)].map(u => `<url><loc>${SITE}${u}</loc><lastmod>${hoje}</lastmod></url>`).join('')}</urlset>\n`);
+  const mapa = (u, alt) => `<url><loc>${SITE}${u}</loc><lastmod>${hoje}</lastmod>${alt === undefined ? '' : alterna(alt).replace(/<link /g, '<xhtml:link ').replace(/">/g, '"/>')}</url>`;
+  fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...['', ...new Set(servidas)].flatMap(q => LING.map(([, p]) => mapa('/' + p + (q ? q + '/' : ''), q ? q + '/' : ''))), ...cids.filter(c => !c.fora).map(c => mapa(`/${c.s}/`))].join('\n')}\n</urlset>\n`);
   gravarCartoes();
   fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
   fs.writeFileSync('icone.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#fff"/><path d="M7 11h16l9 31 9-31h16L41 55H23z" fill="#0a0a0a"/></svg>');
