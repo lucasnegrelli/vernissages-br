@@ -19,7 +19,6 @@ const rota = k => k.end ? 'https://www.google.com/maps/dir/?api=1&destination=' 
 const IGI = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor"/></svg>';
 const GLOBO = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.8 2.8 16.2 0 19M12 2.5c-2.8 2.8-2.8 16.2 0 19"/></svg>';
 
-const MLCSS = '<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css"><link rel="preload" href="/mapa.json" as="fetch" crossorigin>';
 const CSS = fs.readFileSync('estilo.css', 'utf8');
 function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = '' }) {
   const cid = D.cidades.map(c => `<a href="${c.fora || '/' + c.s + '/'}">${c.n}</a>`).join('');
@@ -32,7 +31,7 @@ function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = 
 <header><a class="lg" href="/">Vernissages</a><nav><a href="/#cidades">Cidades</a><a href="${SP}/editais.html">Editais</a><a href="${SP}/para-galerias.html">Galerias</a><a class="bt" href="${SP}/#divulgue">Divulgue</a></nav></header>
 <main>${corpo}</main>
 <footer><div class="fl"><p>Exposições pelo Brasil, cidade por cidade.</p><nav>${cid}</nav></div><div class="fg cabe"><a href="/">Vernissages</a></div>
-<div class="fp"><small>Datas conforme divulgação das casas. Confirme antes de sair. Imagens: divulgação das casas. Contorno do Brasil: IBGE. Outros espaços no mapa: OpenStreetMap e Ibram. <a href="${SP}/robo.html">Fontes e robô</a></small></div></footer>
+<div class="fp"><small>Datas conforme divulgação das casas. Confirme antes de sair. Imagens: divulgação das casas. <a href="${SP}/robo.html">Fontes e robô</a></small></div></footer>
 <script>${CABE}${js}</script>${fim}<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>`;
 }
 /* palavra grande de margem a margem */
@@ -55,39 +54,32 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" href="${esc(m.u)}"${/^\
     return { ...c, l, q: n, f, capa: f.find(m => m.img && m.img === c.capa) || f[0] }; }).filter(c => c.q);
   const nT = cids.reduce((s, c) => s + c.q, 0), url = c => c.fora || `/${c.s}/`;
 
-  /* dados do mapa 3D: cidades, casas com o que está em cartaz e os outros espaços de arte do país */
-  const doMapa = m => ({ t: m.a ? m.t.replace(/ [—–|] .*$/, '') : m.t, a: m.a || undefined, q: quando(m), u: m.u, ...(m.w ? { img: m.src || m.img, w: m.w, h: m.h, cor: m.cor || undefined } : {}) });
-  const todas = [...D.casas, ...spk], porCasa = {}; cids.forEach(c => c.l.forEach(m => (porCasa[m.k.id] = porCasa[m.k.id] || []).push(m)));
-  fs.writeFileSync('mapa.json', JSON.stringify({ br: J('brasil-geo.json'), pts: J('pontos.json') || [],
-    cid: cids.map(c => ({ s: c.s, n: c.n, ll: c.ll, z: c.z, q: c.q, url: url(c) })),
-    casas: todas.map(k => ({ c: k.c, n: k.n, ll: k.ll, end: k.end || undefined, r: k.end ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(k.n + ', ' + k.end + ', ' + cidade[k.c].n) : undefined, m: (porCasa[k.id] || []).map(doMapa) })) }));
-  const nC = todas.length + (J('pontos.json') || []).length;
-  const mapa = s => `<section class="at${s ? ' at-c' : ''}" id="atlas"${s ? ` data-cidade="${s}"` : ''} aria-label="Mapa dos espaços de arte">`;
-
   /* fotos boas do país inteiro, uma cidade depois da outra */
   const mistura = (l, n) => { const g = {}; l.forEach(m => (g[m.k.c] = g[m.k.c] || []).push(m)); const f = Object.values(g).sort((a, b) => b.length - a.length), r = [], v = new Set(); for (let i = 0; r.length < n && f.some(x => x[i]); i++) for (const x of f) if (x[i] && r.length < n && !v.has(x[i].k.id)) { v.add(x[i].k.id); r.push(x[i]); } return r; };
-  /* a viagem: oito paradas, com as obras mais novas de cada cidade numa fileira só */
+  /* oito cidades, com as obras mais novas de cada uma numa fileira só */
   const ROTA = ['sao-paulo', 'rio-de-janeiro', 'belo-horizonte', 'brasilia', 'salvador', 'recife', 'curitiba', 'porto-alegre'], usadas = new Set();
   const paradas = ROTA.map(s => cids.find(c => c.s === s)).filter(c => c && c.f.length > 2).map(c => { const v = new Set(), r = []; let soma = 0;
     const cp = cidade[c.s].capa ? c.capa : null, l = [...(cp ? [cp] : []), ...c.f.filter(m => m !== cp).sort((a, b) => !!b.fim - !!a.fim || ((a.ini || '') < (b.ini || '') ? 1 : -1))];
     for (const passo of [0, 1]) for (const m of l) { const p = m.w / m.h; if (r.includes(m) || (soma > 3 && r.length > 2) || r.length > 3 || (!passo && (v.has(m.k.id) || p > 2.1)) || (r.length && soma + p > 4.4)) continue; v.add(m.k.id); r.push(m); usadas.add(m); soma += p; }
-    return `<section class="vc" data-c="${c.s}"><h2 class="cabe"><a href="${url(c)}">${c.n}</a></h2><div class="fi">${r.map(m => obra(m, '', 0)).join('')}</div><p><a href="${url(c)}">Ver as ${c.q} mostras</a></p></section>`; });
+    return `<section class="vc"><h2 class="cabe"><a href="${url(c)}">${c.n}</a></h2><div class="fi">${r.map(m => obra(m, '', 0)).join('')}</div><p><a href="${url(c)}">Ver as ${c.q} mostras</a></p></section>`; });
   const comFoto = cids.flatMap(c => c.f), fim = mistura(comFoto.filter(m => !usadas.has(m) && m.fim && !m.mes && dias(m.fim) <= 21).sort((a, b) => a.fim < b.fim ? -1 : 1), 9);
   const faixa = (t, l) => l.length > 2 ? `<section class="cs"><h2>${t}</h2>${filas(l).map(f => `<div class="fi">${f.map(m => obra(m, '', 1)).join('')}</div>`).join('')}</section>` : '';
-  const home = `<div class="vj">${mapa('')}</section><div class="v0"><div class="at-t"><h1>Arte em cartaz no&nbsp;Brasil</h1><p>${nT} mostras em ${cids.length} cidades</p><form class="at-b" role="search"><input type="search" placeholder="Cidade, galeria ou artista" aria-label="Buscar cidade, galeria ou artista" autocomplete="off"><ul></ul></form></div></div>${paradas.join('')}</div>
+  const comMais = cids.slice().sort((a, b) => b.q - a.q);
+  const home = `<div class="ab"><h1 class="cabe"><span>Arte em cartaz no Brasil</span></h1><nav aria-label="Cidades">${comMais.map(c => `<a href="${url(c)}">${c.n} <span>${c.q}</span></a>`).join(' ')}</nav></div>
+${paradas.join('')}
 ${faixa('Últimos dias', fim)}
 <section class="ci" id="cidades"><h2>Cidades</h2><ul>${cids.slice().sort((a, b) => b.q - a.q).map(c => `<li><a href="${url(c)}">${c.n}<sup>${c.q}</sup></a></li>`).join('')}</ul></section>`;
-  fs.writeFileSync('index.html', pagina({ t: 'Vernissages: exposições de arte em cartaz no Brasil', desc: `Onde ver arte em ${cids.length} cidades brasileiras: ${cids.slice(0, 5).map(c => c.n).join(', ')} e outras. Mostras em cartaz, endereço e data de término.`, url: '/', corpo: home, og: 'capa-viagem', cls: 'h', extra: MLCSS, fim: '<script src="/atlas.js" defer></script>' }));
+  fs.writeFileSync('index.html', pagina({ t: 'Vernissages: exposições de arte em cartaz no Brasil', desc: `Onde ver arte em ${cids.length} cidades brasileiras: ${cids.slice(0, 5).map(c => c.n).join(', ')} e outras. Mostras em cartaz, endereço e data de término.`, url: '/', corpo: home, og: 'capa', cls: 'h' }));
 
   for (const c of cids.filter(x => !x.fora)) {
     const cs = D.casas.filter(k => k.c === c.s), tem = k => c.l.filter(m => m.v === k.id), sem = c.l.filter(m => !m.w);
     const corpo = `<h1 class="cabe"><span>${c.n}</span></h1><p class="sb">${qtd(c)} em cartaz${c.nota ? '. ' + c.nota : ''}. Falta alguma? <a href="${SP}/#divulgue">Mande pra gente</a>.</p>
 ${c.f.length ? `<section class="g">${filas(c.f).map(l => `<div class="fi${l.reduce((s, m) => s + m.w / m.h, 0) < 2 ? ' so' : ''}${l.length === 1 ? ' um' : ''}">${l.map(m => obra(m)).join('')}</div>`).join('')}</section>` : ''}
 ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h2>Também em cartaz</h2>' : ''}<ul class="tx">${sem.map(linha).join('')}</ul></section>` : ''}
-<section class="pr"><h2>Onde fica</h2>${mapa(c.s)}</section><ul>${cs.sort((a, b) => tem(b).length - tem(a).length || a.n.localeCompare(b.n)).map((k, i) => `<li data-id="${k.id}"${tem(k).length ? ' class="on"' : ''}><b>${esc(k.n)} ${k.site ? `<a href="${esc(k.site)}" target="_blank" rel="noopener" aria-label="${/instagram/.test(k.site) ? 'Instagram' : 'Site'} de ${esc(k.n)}">${/instagram/.test(k.site) ? IGI : GLOBO}</a>` : ''}</b>${k.end ? `<a href="${esc(rota(k))}" target="_blank" rel="noopener">${esc(k.end)}</a>` : ''}</li>`).join('')}</ul></section>`;
+<section class="pr"><h2>Onde fica</h2><ul>${cs.sort((a, b) => tem(b).length - tem(a).length || a.n.localeCompare(b.n)).map((k, i) => `<li data-id="${k.id}"${tem(k).length ? ' class="on"' : ''}><b>${esc(k.n)} ${k.site ? `<a href="${esc(k.site)}" target="_blank" rel="noopener" aria-label="${/instagram/.test(k.site) ? 'Instagram' : 'Site'} de ${esc(k.n)}">${/instagram/.test(k.site) ? IGI : GLOBO}</a>` : ''}</b>${k.end ? `<a href="${esc(rota(k))}" target="_blank" rel="noopener">${esc(k.end)}</a>` : ''}</li>`).join('')}</ul></section>`;
     const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Exposições em cartaz em ' + c.n, itemListElement: c.l.map((m, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'ExhibitionEvent', name: m.t, url: m.u, ...(m.ini && !m.mes ? { startDate: m.ini } : {}), ...(m.fim && !m.mes ? { endDate: m.fim } : {}), ...(m.img ? { image: `${SITE}/img/${m.img}.webp` } : {}), location: { '@type': 'Place', name: m.k.n, address: { '@type': 'PostalAddress', streetAddress: m.k.end, addressLocality: m.k.cid || c.n, addressRegion: c.uf, addressCountry: 'BR' } } } })) };
     fs.mkdirSync(c.s, { recursive: true });
-    fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `Exposições em cartaz em ${c.n} | Vernissages`, desc: corta(`${c.l.slice(0, 3).map(m => `${m.t} (${m.k.n})`).join(', ')} e mais. Veja o que está em cartaz em ${c.n}, com endereço e data de término.`), url: `/${c.s}/`, corpo, og: (c.capa || {}).img, cls: 'c', fim: '<script src="/atlas.js" defer></script>', extra: `${MLCSS}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` }));
+    fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `Exposições em cartaz em ${c.n} | Vernissages`, desc: corta(`${c.l.slice(0, 3).map(m => `${m.t} (${m.k.n})`).join(', ')} e mais. Veja o que está em cartaz em ${c.n}, com endereço e data de término.`), url: `/${c.s}/`, corpo, og: (c.capa || {}).img, cls: 'c', extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` }));
   }
   /* cidade que ficou sem mostra confirmada não some do endereço: avisa e leva para o mapa */
   for (const c of D.cidades.filter(x => !x.fora && !cids.some(y => y.s === x.s))) { fs.mkdirSync(c.s, { recursive: true }); fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `${c.n} | Vernissages`, desc: `Exposições em ${c.n}.`, url: `/${c.s}/`, corpo: `<h1 class="cabe"><span>${c.n}</span></h1><p class="sb">Nenhuma mostra confirmada hoje. <a href="/">Veja as outras cidades</a>.</p>`, cls: 'c' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"')); }
