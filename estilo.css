@@ -43,3 +43,6 @@ footer{padding:clamp(46px,5vw,80px) var(--gut) 26px}.fl{display:flex;justify-con
 .pal h1.pe .no s,.pal h1.um s{display:table}
 .gu{padding:clamp(90px,10vw,190px) var(--gut)}.gu p{font-weight:800;font-size:clamp(38px,5.9vw,122px);line-height:.9;letter-spacing:-.06em}.gu a{display:inline-block;margin-top:clamp(26px,2.6vw,50px);font-weight:700;font-size:clamp(20px,2.1vw,38px);letter-spacing:-.045em}
 @media(max-width:800px){.pal h1{padding-top:76px}.pal h1 i{padding-right:.05em}.di{display:block;bottom:18px}.cs{font-size:20px;line-height:1.5;margin-bottom:14px}.cs a{margin-right:.55em}.di p{font-size:16px}.di div nav{margin-top:8px;font-size:18px}.gl h2,.at1 h2{font-size:13.4vw}.tx1{display:block}.tx1 a{display:inline-block;margin-top:18px}.qd{max-width:none}.la{display:flex;flex-direction:column-reverse}.la .tx1{display:contents}.la .tx1 h2{order:3;font-size:13.4vw;margin:0}.la .qd{order:2}.la .tx1 p{order:1}.la .tx1 a{order:0;align-self:flex-start;margin:0}.cr{gap:4px 20px}.le{display:block}.le span{display:block;line-height:1.3}.le a{display:inline-block;margin-top:8px}}
+
+/* nome da cidade com a obra dentro das letras; a folga em cima e embaixo é para o acento não ser cortado */
+.cabe .ve{color:transparent;-webkit-background-clip:text;background-clip:text;padding:.16em .06em .1em 0;margin:-.16em 0 -.1em}

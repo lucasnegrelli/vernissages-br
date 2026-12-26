@@ -85,7 +85,10 @@ ${faixa('Últimos dias', fim)}
 
   for (const c of cids.filter(x => !x.fora)) {
     const cs = D.casas.filter(k => k.c === c.s), tem = k => c.l.filter(m => m.v === k.id), sem = c.l.filter(m => !m.w);
-    const corpo = `<h1 class="cabe"><span>${c.n}</span></h1><p class="sb">${qtd(c)} em cartaz${c.nota ? '. ' + c.nota : ''}. Falta alguma? <a href="${SP}/#divulgue">Mande pra gente</a>.</p>
+    /* o nome da cidade veste a mesma obra da abertura da home */
+    const RECORTE = { vitoria: [.1, .55, 2.7], maceio: [.23, .62, 3.8], trancoso: [.76, .3, 2.9], 'joao-pessoa': [.5, .4, 1.12] }; /* foto de sala: só o trecho com obra entra na letra */
+    const [ob] = require('./home.js').ABRE[c.s] || [], [ox, oy, oz] = RECORTE[c.s] || [.5, .5, 1], ov = ob && c.l.find(m => m.img && m.img.startsWith(ob)), veste = ov ? ` class="ve" style="background-image:url(/img/${ov.img}.webp);background-size:${oz * 100}% auto;background-position:${ox * 100}% ${oy * 100}%"` : '';
+    const corpo = `<h1 class="cabe"><span${veste}>${c.n}</span></h1><p class="sb">${qtd(c)} em cartaz${c.nota ? '. ' + c.nota : ''}. Falta alguma? <a href="${SP}/#divulgue">Mande pra gente</a>.</p>
 ${c.f.length ? `<section class="g">${filas(c.f).map(l => `<div class="fi${l.reduce((s, m) => s + m.w / m.h, 0) < 2 ? ' so' : ''}${l.length === 1 ? ' um' : ''}">${l.map(m => obra(m)).join('')}</div>`).join('')}</section>` : ''}
 ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h2>Também em cartaz</h2>' : ''}<ul class="tx">${sem.map(linha).join('')}</ul></section>` : ''}
 <section class="pr"><h2>Onde fica</h2><ul>${cs.sort((a, b) => tem(b).length - tem(a).length || a.n.localeCompare(b.n)).map((k, i) => `<li data-id="${k.id}"${tem(k).length ? ' class="on"' : ''}><b>${esc(k.n)} ${k.site ? `<a href="${esc(k.site)}" target="_blank" rel="noopener" aria-label="${/instagram/.test(k.site) ? 'Instagram' : 'Site'} de ${esc(k.n)}">${/instagram/.test(k.site) ? IGI : GLOBO}</a>` : ''}</b>${k.end ? `<a href="${esc(rota(k))}" target="_blank" rel="noopener">${esc(k.end)}</a>` : ''}</li>`).join('')}</ul></section>`;
@@ -97,7 +100,7 @@ ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h
   }
   /* cidade que ficou sem mostra confirmada não some do endereço: avisa e leva para o mapa */
   for (const c of D.cidades.filter(x => !x.fora && !cids.some(y => y.s === x.s))) { fs.mkdirSync(c.s, { recursive: true }); fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `${c.n} | Vernissages`, desc: `Exposições em ${c.n}.`, url: `/${c.s}/`, corpo: `<h1 class="cabe"><span>${c.n}</span></h1><p class="sb">Nenhuma mostra confirmada hoje. <a href="/">Veja as outras cidades</a>.</p>`, cls: 'c' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"')); }
-  fs.writeFileSync('404.html', pagina({ t: 'Página não encontrada | Vernissages', desc: 'Exposições em cartaz no Brasil.', url: '/', corpo: `<h1 class="cabe"><span>Não achei</span></h1><p class="sb">Essa página não existe. <a href="/">Veja o mapa</a>.</p>`, cls: 'c' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
+  fs.writeFileSync('404.html', pagina({ t: 'Página não encontrada | Vernissages', desc: 'Exposições em cartaz no Brasil.', url: '/', corpo: `<h1 class="cabe"><span>Não achei</span></h1><p class="sb">Essa página não existe. <a href="/">Veja o que está em cartaz</a>.</p>`, cls: 'c' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
   fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', ...cids.filter(c => !c.fora).map(c => `/${c.s}/`)].map(u => `<url><loc>${SITE}${u}</loc><lastmod>${hoje}</lastmod></url>`).join('')}</urlset>\n`);
   gravarCartoes();
   fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);

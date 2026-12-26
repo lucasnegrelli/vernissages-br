@@ -34,4 +34,4 @@ module.exports = ({ cids, url, esc, SP, nT, hoje }) => {
 <div class="tx1"><h2>A mostra acaba.<br>A página fica.</h2><p>${esc(A.a)} tem a dela. Obra grande, trajetória, onde está em cartaz, e o seu nome quando alguém procurar no Google.</p><a href="${SP}/para-artistas.html">Para artistas</a></div></div></section>
 <section class="gu"><p>Entrar na agenda é de graça. E ninguém paga para aparecer antes.</p><a href="${SP}/#divulgue">Mande a sua mostra</a></section>` };
 };
-module.exports.PREF = PREF;
+module.exports.PREF = PREF; module.exports.ABRE = ABRE;
