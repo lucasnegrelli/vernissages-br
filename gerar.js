@@ -106,6 +106,11 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
   }
   for (const k of D.casas) { const u = `${k.c}/${slug(k.n)}/`; if (!fs.existsSync(u + 'index.html')) continue; k.pag = '/' + u; if (!fs.readFileSync(u + 'index.html', 'utf8').includes('content="noindex')) artes.push(u); }
 
+  { const q = require('./anuario.js')(D, hoje, pagina); if (q) artes.push(q); }
+
+  /* consulta do aviso por e-mail (google/Avisos.gs) */
+  if (process.env.BR_LOCAL && fs.existsSync(process.env.BR_LOCAL + '/agenda.json')) fs.copyFileSync(process.env.BR_LOCAL + '/agenda.json', 'artistas/agenda.json');
+
   for (const c of cids.filter(x => !x.fora)) {
     const cs = D.casas.filter(k => k.c === c.s), tem = k => c.l.filter(m => m.v === k.id), sem = c.l.filter(m => !m.w);
     /* o nome da cidade veste a mesma obra da abertura da home */
