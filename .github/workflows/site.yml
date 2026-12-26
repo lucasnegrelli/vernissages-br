@@ -4,7 +4,7 @@ name: site
 on:
   schedule: [{cron: '20 8 * * *'}, {cron: '10 16 * * *'}]
   workflow_dispatch: {inputs: {ler: {type: boolean, default: false}}}
-  push: {branches: [main], paths: ['dados.json', 'gerar.js', 'estilo.css', 'cores.js', 'cidade.js', 'cartoes.js', 'molde/**', 'home.js', 'abre.js', 'paleta.js', 'anuario.js']}
+  push: {branches: [main], paths: ['dados.json', 'gerar.js', 'estilo.css', 'cores.js', 'cidade.js', 'cartoes.js', 'molde/**', 'home.js', 'abre.js', 'paleta.js']}
 permissions: {contents: write, issues: write, pages: write}
 concurrency: {group: site}
 jobs:

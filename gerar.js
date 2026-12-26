@@ -59,6 +59,22 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
   const SC = J('sp-cor.json') || {}, spk = Object.entries(sp.onde).map(([n, k]) => ({ id: 'sp:' + n, c: 'sao-paulo', n, ...k })), spi = Object.fromEntries(spk.map(k => [k.n, k]));
   const spm = sp.l.filter(e => spi[e.v]).map(e => { const s = e.img && SC[e.img]; return { ...e, img: undefined, k: spi[e.v], v: 'sp:' + e.v, u: `${SP}/m/${e.id}.html`, ...(s ? { src: `${SP}/img/p/${e.img.slice(4)}.webp`, src2: `${SP}/img/g/${e.img.slice(4)}.webp`, w: s.w, h: s.h, cor: s.c } : {}) }; }).sort((x, y) => x.ini < y.ini ? 1 : -1);
 
+  /* Casas em /<cidade>/<casa>/ e mostras em /<cidade>/<casa>/<mostra>/. Vêm prontas de br/casas e br/mostras do vernissages-sp, como as
+     de artista; sem a pasta, ficam as publicadas. Daqui em diante m.u é a página nossa: o endereço da casa fica no ícone dela */
+  const proprias = [];
+  for (const [, p] of LING) for (const pasta of ['casas', 'mostras']) {
+    const de = process.env.BR_LOCAL ? `${process.env.BR_LOCAL}/${p}${pasta}` : ''; let ruim = 0;
+    if (de && fs.existsSync(de)) for (const f of fs.readdirSync(de)) {
+      const q = f.replace(/\.html$/, '').split('--'); if (!/^[a-z0-9-]+\.html$/.test(f) || q.length !== (pasta === 'casas' ? 2 : 3) || !D.cidades.some(c => c.s === q[0])) continue;
+      const u = p + q.join('/') + '/', h = fs.readFileSync(`${de}/${f}`, 'utf8'); if (!h.includes(`<link rel="canonical" href="${SITE}/${u}">`) || !h.includes('</html>')) { ruim++; continue; }
+      fs.mkdirSync(u, { recursive: true }); fs.writeFileSync(u + 'index.html', h);
+    }
+    if (ruim) console.log(`::warning::${ruim} páginas de ${pasta} com defeito, ficam as anteriores`);
+  }
+  { const K = {}, tem = u => { if (!fs.existsSync(u + 'index.html')) return false; if (!fs.readFileSync(u + 'index.html', 'utf8').includes('content="noindex')) proprias.push(u); return true; };
+    for (const k of D.casas) { K[k.id] = k; const u = `${k.c}/${slug(k.n)}/`; if (tem(u)) k.pag = '/' + u; }
+    for (const m of [...D.mostras, ...vivas]) { const k = K[m.v], u = k && `${k.c}/${slug(k.n)}/${slug(m.t)}/`; if (u && tem(u)) m.u = '/' + u; } }
+
   const cids = D.cidades.map(c => { const l = c.fora ? spm : da(c.s), n = l.length, f = l.filter(m => m.w);
     return { ...c, l, q: n, f, capa: f.find(m => m.img && m.img === c.capa) || f[0] }; }).filter(c => c.q);
   const nT = cids.reduce((s, c) => s + c.q, 0), url = c => c.fora || `/${c.s}/`;
@@ -90,23 +106,13 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
       const k = f === 'index.html' ? '' : f.slice(0, -5) + '/', h = fs.readFileSync(`${de}/${f}`, 'utf8'); if (!h.includes(`<link rel="canonical" href="${SITE}/${p}artistas/${k}">`) || !h.includes('</html>')) { ruim++; continue; }
       fs.mkdirSync(`${p}artistas/${k}`, { recursive: true }); fs.writeFileSync(`${p}artistas/${k}index.html`, h);
     }
+    /* nome que saiu do cadastro (era título de coleção, dupla que virou dois) não deixa página para trás */
+    if (de && fs.existsSync(de) && fs.existsSync(`${p}artistas`)) { const ha = new Set(fs.readdirSync(de)); if (ha.size > 500) for (const k of fs.readdirSync(`${p}artistas`)) if (fs.existsSync(`${p}artistas/${k}/index.html`) && !ha.has(k + '.html')) fs.rmSync(`${p}artistas/${k}`, { recursive: true }); }
     if (ruim) console.log(`::warning::${ruim} páginas de artista com defeito, ficam as anteriores`);
   }
   if (fs.existsSync('artistas/index.html')) artes.push('artistas/', ...fs.readdirSync('artistas').filter(k => fs.existsSync(`artistas/${k}/index.html`) && !fs.readFileSync(`artistas/${k}/index.html`, 'utf8').includes('content="noindex')).map(k => `artistas/${k}/`));
 
-  /* Casas: uma página por galeria e museu, em /<cidade>/<casa>/. Mesmo caminho das de artista: vêm prontas de br/casas */
-  for (const [, p] of LING) {
-    const de = process.env.BR_LOCAL ? `${process.env.BR_LOCAL}/${p}casas` : ''; let ruim = 0;
-    if (de && fs.existsSync(de)) for (const f of fs.readdirSync(de)) {
-      const m = /^([a-z0-9-]+?)--([a-z0-9-]+)\.html$/.exec(f); if (!m || !D.cidades.some(c => c.s === m[1])) continue;
-      const u = `${p}${m[1]}/${m[2]}/`, h = fs.readFileSync(`${de}/${f}`, 'utf8'); if (!h.includes(`<link rel="canonical" href="${SITE}/${u}">`) || !h.includes('</html>')) { ruim++; continue; }
-      fs.mkdirSync(u, { recursive: true }); fs.writeFileSync(u + 'index.html', h);
-    }
-    if (ruim) console.log(`::warning::${ruim} páginas de casa com defeito, ficam as anteriores`);
-  }
-  for (const k of D.casas) { const u = `${k.c}/${slug(k.n)}/`; if (!fs.existsSync(u + 'index.html')) continue; k.pag = '/' + u; if (!fs.readFileSync(u + 'index.html', 'utf8').includes('content="noindex')) artes.push(u); }
-
-  { const q = require('./anuario.js')(D, hoje, pagina); if (q) artes.push(q); }
+  artes.push(...new Set(proprias));
 
   /* consulta do aviso por e-mail (google/Avisos.gs) */
   if (process.env.BR_LOCAL && fs.existsSync(process.env.BR_LOCAL + '/agenda.json')) fs.copyFileSync(process.env.BR_LOCAL + '/agenda.json', 'artistas/agenda.json');
@@ -119,7 +125,7 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
 ${c.f.length ? `<section class="g">${filas(c.f).map(l => `<div class="fi${l.reduce((s, m) => s + m.w / m.h, 0) < 2 ? ' so' : ''}${l.length === 1 ? ' um' : ''}">${l.map(m => obra(m)).join('')}</div>`).join('')}</section>` : ''}
 ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h2>Também em cartaz</h2>' : ''}<ul class="tx">${sem.map(linha).join('')}</ul></section>` : ''}
 <section class="pr"><h2>Onde fica</h2><ul>${cs.sort((a, b) => tem(b).length - tem(a).length || a.n.localeCompare(b.n)).map((k, i) => `<li data-id="${k.id}"${tem(k).length ? ' class="on"' : ''}><b>${k.pag ? `<a href="${k.pag}">${esc(k.n)}</a>` : esc(k.n)} ${k.site ? `<a href="${esc(k.site)}" target="_blank" rel="noopener" aria-label="${/instagram/.test(k.site) ? 'Instagram' : 'Site'} de ${esc(k.n)}">${/instagram/.test(k.site) ? IGI : GLOBO}</a>` : ''}</b>${k.end ? `<a href="${esc(rota(k))}" target="_blank" rel="noopener">${esc(k.end)}</a>` : ''}</li>`).join('')}</ul></section>`;
-    const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Exposições em cartaz em ' + c.n, itemListElement: c.l.map((m, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'ExhibitionEvent', name: m.t, url: m.u, ...(m.ini && !m.mes ? { startDate: m.ini } : {}), ...(m.fim && !m.mes ? { endDate: m.fim } : {}), ...(m.img ? { image: `${SITE}/img/${m.img}.webp` } : {}), location: { '@type': 'Place', name: m.k.n, address: { '@type': 'PostalAddress', streetAddress: m.k.end, addressLocality: m.k.cid || c.n, addressRegion: c.uf, addressCountry: 'BR' } } } })) };
+    const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Exposições em cartaz em ' + c.n, itemListElement: c.l.map((m, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'ExhibitionEvent', name: m.t, url: m.u.replace(/^\//, SITE + '/'), ...(m.ini && !m.mes ? { startDate: m.ini } : {}), ...(m.fim && !m.mes ? { endDate: m.fim } : {}), ...(m.img ? { image: `${SITE}/img/${m.img}.webp` } : {}), location: { '@type': 'Place', name: m.k.n, address: { '@type': 'PostalAddress', streetAddress: m.k.end, addressLocality: m.k.cid || c.n, addressRegion: c.uf, addressCountry: 'BR' } } } })) };
     fs.mkdirSync(c.s, { recursive: true });
     /* cidade com programação cheia usa a home do Vernissages SP; as pequenas ficam na página simples */
     if (c.q > 5) { fs.writeFileSync(`${c.s}/index.html`, cidadeSP({ ...c, capa0: (c.capa || {}).img, og: metaOg(ogCid(c)) }, cs, c.l, { ld, desc: corta(`${c.l.slice(0, 3).map(m => `${m.t} (${m.k.n})`).join(', ')} e mais. O que está em cartaz em ${c.n}, com mapa, endereço e data de término.`) })); continue; }
@@ -135,7 +141,7 @@ ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h
   fs.writeFileSync('icone.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#fff"/><path d="M7 11h16l9 31 9-31h16L41 55H23z" fill="#0a0a0a"/></svg>');
   console.log(`${cids.length} cidades, ${nT} mostras: ` + cids.map(c => `${c.s} ${c.q}`).join(', '));
 
-  function linha(m) { return `<li id="mostra-${slug(m.t)}"><a href="${esc(m.u)}" target="_blank" rel="noopener"><b>${esc(m.t)}</b><span>${esc(m.a || '')}</span><span>${esc(m.k.n)}</span><span>${quando(m)}</span></a></li>`; }
+  function linha(m) { return `<li id="mostra-${slug(m.t)}"><a href="${esc(m.u)}"${/^\//.test(m.u) ? '' : ' target="_blank" rel="noopener"'}><b>${esc(m.t)}</b><span>${esc(m.a || '')}</span><span>${esc(m.k.n)}</span><span>${quando(m)}</span></a></li>`; }
   /* quebra a lista em fileiras que fecham na margem: escolhe os cortes que deixam as alturas mais parecidas */
   function filas(l) {
     const T = 3.1, n = l.length, best = [0], de = [0];
