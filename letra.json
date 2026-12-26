@@ -1,0 +1,98 @@
+{
+ "rio-de-janeiro": {
+  "img": "carnaval-como-metodo-mamrio",
+  "w": 2000,
+  "h": 2667,
+  "orig": 1152
+ },
+ "belo-horizonte": {
+  "img": "uma-pequena-luz-aqui-albu",
+  "w": 2000,
+  "h": 1029,
+  "orig": 1176
+ },
+ "curitiba": {
+  "img": "re-visitacoes-mon",
+  "w": 2000,
+  "h": 2432,
+  "orig": 1263
+ },
+ "porto-alegre": {
+  "img": "poesia-vanguarda-e-opiniao-ibere",
+  "w": 2000,
+  "h": 1000,
+  "orig": 1568
+ },
+ "florianopolis": {
+  "img": "victor-meirelles-fragmentos-vm",
+  "w": 2000,
+  "h": 1115,
+  "orig": 1085
+ },
+ "brasilia": {
+  "img": "tcha-tcha-tcha-cerradodf",
+  "w": 2400,
+  "h": 3200,
+  "orig": 2949
+ },
+ "salvador": {
+  "img": "filosofia-da-cor-macba",
+  "w": 2000,
+  "h": 1701,
+  "orig": 1920
+ },
+ "recife": {
+  "img": "colecao-irmaos-alves-mepe",
+  "w": 2000,
+  "h": 1303,
+  "orig": 1047
+ },
+ "fortaleza": {
+  "img": "voce-e-eu-e-os-outros-pinace",
+  "w": 2000,
+  "h": 1314,
+  "orig": 1056
+ },
+ "vitoria": {
+  "img": "sementes-de-sonhos-oa",
+  "w": 2000,
+  "h": 1534,
+  "orig": 992
+ },
+ "goiania": {
+  "img": "memorias-imagens-e-arquiteturas-da-permanencia-ccufg",
+  "w": 2000,
+  "h": 1489,
+  "orig": 915
+ },
+ "ouro-preto": {
+  "img": "sou-o-lugar-onde-estou-faop",
+  "w": 2000,
+  "h": 1488,
+  "orig": 1058
+ },
+ "itu": {
+  "img": "tens-o-teu-libano-e-tenho-o-meu-fama",
+  "w": 2400,
+  "h": 3001,
+  "orig": 3145
+ },
+ "joao-pessoa": {
+  "img": "subterraneas-entre-a-rua-e-a-imagem-funesc",
+  "w": 2000,
+  "h": 2840,
+  "orig": 1014
+ },
+ "maceio": {
+  "img": "linhas-imaginarias-theo",
+  "w": 2000,
+  "h": 1778,
+  "orig": 432
+ },
+ "trancoso": {
+  "img": "respiracao-da-terra-hugo",
+  "w": 2000,
+  "h": 1750,
+  "orig": 1080
+ }
+}

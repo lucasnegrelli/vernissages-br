@@ -97,8 +97,7 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
   for (const c of cids.filter(x => !x.fora)) {
     const cs = D.casas.filter(k => k.c === c.s), tem = k => c.l.filter(m => m.v === k.id), sem = c.l.filter(m => !m.w);
     /* o nome da cidade veste a mesma obra da abertura da home */
-    const RECORTE = { vitoria: [.1, .55, 2.7], maceio: [.23, .62, 3.8], trancoso: [.76, .3, 2.9], 'joao-pessoa': [.5, .4, 1.12] }; /* foto de sala: só o trecho com obra entra na letra */
-    const [ob] = require('./home.js').ABRE[c.s] || [], [ox, oy, oz] = RECORTE[c.s] || [.5, .5, 1], ov = ob && c.l.find(m => m.img && m.img.startsWith(ob)), veste = ov ? ` class="ve" style="background-image:url(/img/${ov.img}.webp);background-size:${oz * 100}% auto;background-position:${ox * 100}% ${oy * 100}%"` : '';
+    const [ob] = require('./home.js').ABRE[c.s] || [], ov = ob && c.l.find(m => m.img && m.img.startsWith(ob)), veste = ov ? ` class="ve" style="background-image:url(/img/${(JSON.parse(fs.readFileSync('letra.json', 'utf8'))[c.s] || {}).img === ov.img ? 'letra/' + c.s : ov.img}.webp);background-size:cover;background-position:50% 50%"` : '';
     const corpo = `<h1 class="cabe"><span${veste}>${c.n}</span></h1><p class="sb">${qtd(c)} em cartaz${c.nota ? '. ' + c.nota : ''}. Falta alguma? <a href="${SP}/#divulgue">Mande pra gente</a>.</p>
 ${c.f.length ? `<section class="g">${filas(c.f).map(l => `<div class="fi${l.reduce((s, m) => s + m.w / m.h, 0) < 2 ? ' so' : ''}${l.length === 1 ? ' um' : ''}">${l.map(m => obra(m)).join('')}</div>`).join('')}</section>` : ''}
 ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h2>Também em cartaz</h2>' : ''}<ul class="tx">${sem.map(linha).join('')}</ul></section>` : ''}

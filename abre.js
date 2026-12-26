@@ -11,7 +11,9 @@
     /* celular: cidade de uma palavra só ganha o TEM grande, para a tela não ficar vazia */
     var um = cel && nome.children.length < 2 && nome.textContent.trim().length > 3; h.classList.toggle('um', um); h.classList.toggle('pe', cel); [].forEach.call(i1.children, function (x) { x.style.fontSize = x.style.letterSpacing = ''; });
     if (um) { i1.style.fontSize = '0px'; f1 = linha(i1.children[0], larg, livre * .5); usado = (f1 + linha(i1.children[1], larg, livre)) * .79; } else { f1 = linha(i1, larg, livre * .52); usado = f1 * .79; }
-    var ps = nome.children, resto = livre - usado; no.style.fontSize = no.style.letterSpacing = ''; [].forEach.call(ps, function (x) { x.style.fontSize = x.style.letterSpacing = ''; }); if (cel && ps.length > 1) { no.style.fontSize = '0px'; [].forEach.call(ps, function (x) { linha(x, larg, resto * .56 / .9); }); } else linha(no, larg, resto / .92);
+    var ps = nome.children, resto = livre - usado; no.style.fontSize = no.style.letterSpacing = no.style.paddingTop = no.style.marginTop = no.style.clipPath = ''; [].forEach.call(ps, function (x) { x.style.fontSize = x.style.letterSpacing = ''; }); if (cel && ps.length > 1) { no.style.fontSize = '0px'; [].forEach.call(ps, function (x) { linha(x, larg, resto * .56 / .9); });
+      /* o corte da animação não pode comer o acento nem a beirada da última letra */
+      var f2 = parseFloat(ps[0].style.fontSize), ac = /[ÀÁÂÃÉÊÍÓÔÕÚ]/i.test(ps[0].textContent); no.style.paddingTop = (ac ? .19 : .05) * f2 + 'px'; no.style.marginTop = (ac ? -.03 : 0) * f2 + 'px'; no.style.clipPath = 'inset(' + (ac ? -.06 : 0) * f2 + 'px -60px -20px -60px)'; } else linha(no, larg, resto / .92);
     /* a câmera entra pela haste do T */
     var b = T.getBoundingClientRect(), p = pal.getBoundingClientRect(), ox = b.left - p.left + (b.width + .058 * f1) / 2, oy = b.top - p.top + b.height * .62; h.style.transformOrigin = ox + 'px ' + oy + 'px'; DX = W / 2 - ox; DY = H * .5 - oy; zmax = 1.25 * W / 2 / (f1 * .085);
   }
@@ -32,7 +34,7 @@
     im.src = o.i; }
   [].forEach.call(idx, function (a) { if (!a.dataset.n) return; function f(e) { if (e.pointerType === 'touch') return; parou = true; vai(+a.dataset.n); } a.addEventListener('pointerenter', f); a.addEventListener('focus', f); });
   /* sozinha, uma cidade a cada 3,4 s; para quando a pessoa mexe, rola ou sai da aba */
-  setInterval(function () { if (parou || u > .002 || document.hidden || no.matches(':hover')) return; var i = n; do { i = (i + 1) % C.length; } while (!C[i] || C[i].n.length < 5); vai(i); }, 3400);
+  setInterval(function () { if (parou || u > .002 || document.hidden || no.matches(':hover')) return; var i = n; do { i = (i + 1) % C.length; } while (!C[i] || C[i].f || C[i].n.length < 5); vai(i); }, 3400);
   addEventListener('scroll', function () { if (!pede) pede = requestAnimationFrame(pinta); }, { passive: true }); addEventListener('resize', mede); if (calmo) S.classList.add('calmo'); mede(); document.fonts && document.fonts.ready.then(mede);
 
   /* parede: obras inteiras, mesma altura por fileira, de margem a margem */
