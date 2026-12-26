@@ -41,7 +41,7 @@ function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = 
 <main>${corpo}</main>
 <footer><div class="fl"><p>${W[5]}</p><nav>${cid}</nav></div><div class="fg cabe"><a href="/${px}">Vernissages</a></div>
 <div class="fp"><small>${W[6]} <a href="${SP}/${px}robo.html">${W[7]}</a></small>${li}</div></footer>
-<script>${CABE}${js}</script>${fim}<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>`;
+<script>${CABE}${js}</script>${fim}<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="${SP}/medir.js"></script></body></html>`;
 }
 /* palavra grande de margem a margem */
 const CABE = `(function(){var e=[].slice.call(document.querySelectorAll('.cabe'));function f(){e.forEach(function(x){var i=x.firstElementChild||x;x.style.fontSize='100px';var w=i.getBoundingClientRect().width;if(w)x.style.fontSize=(100*x.clientWidth/w*.992).toFixed(2)+'px'})}f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f)})();`;
