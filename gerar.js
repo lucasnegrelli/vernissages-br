@@ -19,6 +19,7 @@ const rota = k => k.end ? 'https://www.google.com/maps/dir/?api=1&destination=' 
 const IGI = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor"/></svg>';
 const GLOBO = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.8 2.8 16.2 0 19M12 2.5c-2.8 2.8-2.8 16.2 0 19"/></svg>';
 
+const cidadeSP = require('./cidade.js')({ SITE, SP, hoje, esc, MES });
 const CSS = fs.readFileSync('estilo.css', 'utf8');
 function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = '' }) {
   const cid = D.cidades.map(c => `<a href="${c.fora || '/' + c.s + '/'}">${c.n}</a>`).join('');
@@ -79,6 +80,8 @@ ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h
 <section class="pr"><h2>Onde fica</h2><ul>${cs.sort((a, b) => tem(b).length - tem(a).length || a.n.localeCompare(b.n)).map((k, i) => `<li data-id="${k.id}"${tem(k).length ? ' class="on"' : ''}><b>${esc(k.n)} ${k.site ? `<a href="${esc(k.site)}" target="_blank" rel="noopener" aria-label="${/instagram/.test(k.site) ? 'Instagram' : 'Site'} de ${esc(k.n)}">${/instagram/.test(k.site) ? IGI : GLOBO}</a>` : ''}</b>${k.end ? `<a href="${esc(rota(k))}" target="_blank" rel="noopener">${esc(k.end)}</a>` : ''}</li>`).join('')}</ul></section>`;
     const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Exposições em cartaz em ' + c.n, itemListElement: c.l.map((m, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'ExhibitionEvent', name: m.t, url: m.u, ...(m.ini && !m.mes ? { startDate: m.ini } : {}), ...(m.fim && !m.mes ? { endDate: m.fim } : {}), ...(m.img ? { image: `${SITE}/img/${m.img}.webp` } : {}), location: { '@type': 'Place', name: m.k.n, address: { '@type': 'PostalAddress', streetAddress: m.k.end, addressLocality: m.k.cid || c.n, addressRegion: c.uf, addressCountry: 'BR' } } } })) };
     fs.mkdirSync(c.s, { recursive: true });
+    /* cidade com programação cheia usa a home do Vernissages SP; as pequenas ficam na página simples */
+    if (c.q > 5) { fs.writeFileSync(`${c.s}/index.html`, cidadeSP({ ...c, capa0: (c.capa || {}).img }, cs, c.l, { ld, desc: corta(`${c.l.slice(0, 3).map(m => `${m.t} (${m.k.n})`).join(', ')} e mais. O que está em cartaz em ${c.n}, com mapa, endereço e data de término.`) })); continue; }
     fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `Exposições em cartaz em ${c.n} | Vernissages`, desc: corta(`${c.l.slice(0, 3).map(m => `${m.t} (${m.k.n})`).join(', ')} e mais. Veja o que está em cartaz em ${c.n}, com endereço e data de término.`), url: `/${c.s}/`, corpo, og: (c.capa || {}).img, cls: 'c', extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` }));
   }
   /* cidade que ficou sem mostra confirmada não some do endereço: avisa e leva para o mapa */
