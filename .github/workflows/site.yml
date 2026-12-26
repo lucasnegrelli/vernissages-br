@@ -22,6 +22,8 @@ jobs:
           if [ "$(date -u +%u)" = 1 ] && [ "${{ github.event.schedule }}" = "20 8 * * *" ] || [ "${{ inputs.ler }}" = true ]; then
             npm i --no-save --no-package-lock --silent sharp && node melhora.js sharp 180 || true
           fi
+      - name: Páginas de artista (montadas no vernissages-sp)
+        run: git clone -q --depth 1 --filter=blob:none --sparse https://github.com/lucasnegrelli/vernissages-sp "$RUNNER_TEMP/sp" && git -C "$RUNNER_TEMP/sp" sparse-checkout set br && echo "BR_LOCAL=$RUNNER_TEMP/sp/br" >> "$GITHUB_ENV" || echo "::warning::sem as páginas de artista de hoje, ficam as publicadas"
       - run: node gerar.js
       - name: Imagem da prévia do link
         run: npm i --no-save --no-package-lock --silent sharp puppeteer-core && node cartoes.js && node gerar.js || true

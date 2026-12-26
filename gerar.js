@@ -25,7 +25,7 @@ const CSS = fs.readFileSync('estilo.css', 'utf8');
 const { cartao, gravar: gravarCartoes } = require('./cartoes.js'), temFoto = l => l.filter(i => i && fs.existsSync(`img/${i}.webp`)).map(i => `img/${i}.webp`);
 const metaOg = u => u ? `<meta property="og:image" content="${SITE}/${u}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : '';
 /* topo e rodapé nas três línguas; só a home e as páginas de serviço existem em inglês e espanhol */
-const TOPO = { pt: ['Cidades', 'Editais', 'Galerias', 'Artistas', 'Divulgue', 'Exposições pelo Brasil, cidade por cidade.', 'Datas conforme divulgação das casas. Confirme antes de sair. Imagens: divulgação das casas.', 'Fontes e robô'], en: ['Cities', 'Open calls', 'Galleries', 'Artists', 'Submit', 'Exhibitions across Brazil, city by city.', 'Dates as published by each venue. Check before you go. Images: courtesy of the venues.', 'Sources and bot'], es: ['Ciudades', 'Convocatorias', 'Galerías', 'Artistas', 'Difunde', 'Exposiciones por Brasil, ciudad por ciudad.', 'Fechas según cada espacio. Confirma antes de salir. Imágenes: cortesía de los espacios.', 'Fuentes y robot'] };
+const TOPO = { pt: ['Cidades', 'Artistas', 'Editais', 'Para galerias', 'Para artistas', 'Divulgue', 'Exposições pelo Brasil, cidade por cidade.', 'Datas conforme divulgação das casas. Confirme antes de sair. Imagens: divulgação das casas.', 'Fontes e robô'], en: ['Cities', 'Artists', 'Open calls', 'For galleries', 'For artists', 'Submit', 'Exhibitions across Brazil, city by city.', 'Dates as published by each venue. Check before you go. Images: courtesy of the venues.', 'Sources and bot'], es: ['Ciudades', 'Artistas', 'Convocatorias', 'Para galerías', 'Para artistas', 'Difunde', 'Exposiciones por Brasil, ciudad por ciudad.', 'Fechas según cada espacio. Confirma antes de salir. Imágenes: cortesía de los espacios.', 'Fuentes y robot'] };
 const LING = [['pt', '', 'pt-BR', 'Português'], ['en', 'en/', 'en', 'English'], ['es', 'es/', 'es', 'Español']];
 const alterna = (rel) => [...LING.map(([, p, h]) => [h, p]), ['x-default', '']].map(([h, p]) => `<link rel="alternate" hreflang="${h}" href="${SITE}/${p}${rel}">`).join('');
 function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = '', L = 'pt', ling = false }) {
@@ -37,16 +37,16 @@ function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = 
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${url}"><meta property="og:type" content="website">${metaOg(og)}
 <link rel="icon" href="/icone.svg" type="image/svg+xml"><link rel="preload" href="/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>${extra}
 <style>${CSS}</style></head><body class="${cls}">
-<header><a class="lg" href="/${px}">Vernissages</a><nav><a href="/${px}#cidades">${W[0]}</a><a href="/${px}editais/">${W[1]}</a><a href="/${px}para-galerias/">${W[2]}</a><a href="/${px}para-artistas/">${W[3]}</a><a class="bt" href="${SP}/${px}#divulgue">${W[4]}</a>${li}</nav></header>
+<header><a class="lg" href="/${px}">Vernissages</a><nav><a href="/${px}#cidades">${W[0]}</a><a href="/${px}artistas/">${W[1]}</a><a href="/${px}editais/">${W[2]}</a><a href="/${px}para-galerias/">${W[3]}</a><a href="/${px}para-artistas/">${W[4]}</a><a class="bt" href="${SP}/${px}#divulgue">${W[5]}</a>${li}</nav></header>
 <main>${corpo}</main>
-<footer><div class="fl"><p>${W[5]}</p><nav>${cid}</nav></div><div class="fg cabe"><a href="/${px}">Vernissages</a></div>
-<div class="fp"><small>${W[6]} <a href="${SP}/${px}robo.html">${W[7]}</a></small>${li}</div></footer>
+<footer><div class="fl"><p>${W[6]}</p><nav>${cid}</nav></div><div class="fg cabe"><a href="/${px}">Vernissages</a></div>
+<div class="fp"><small>${W[7]} <a href="${SP}/${px}robo.html">${W[8]}</a></small>${li}</div></footer>
 <script>${CABE}${js}</script>${fim}<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="${SP}/medir.js"></script></body></html>`;
 }
 /* palavra grande de margem a margem */
 const CABE = `(function(){var e=[].slice.call(document.querySelectorAll('.cabe'));function f(){e.forEach(function(x){var i=x.firstElementChild||x;x.style.fontSize='100px';var w=i.getBoundingClientRect().width;if(w)x.style.fontSize=(100*x.clientWidth/w*.992).toFixed(2)+'px'})}f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f)})();`;
 
-const obra = (m, cls = '', cid) => `<a class="ob ${cls}" href="${esc(m.u)}"${/^\//.test(m.u) ? '' : ' target="_blank" rel="noopener"'} style="--ar:${(m.w / m.h).toFixed(3)}"><img src="${m.src || '/img/' + m.img + '-p.webp'}"${m.src ? ` srcset="${m.src} 760w, ${m.src2} 1600w" sizes="(max-width:700px) 92vw, 40vw"` : ` srcset="/img/${m.img}-p.webp ${Math.round(m.w >= m.h ? 760 : 760 * m.w / m.h)}w, /img/${m.img}.webp ${m.w}w" sizes="(max-width:700px) 92vw, 46vw"`} width="${m.w}" height="${m.h}" alt="${esc([m.a, m.t].filter(Boolean).join(', '))}, ${esc(m.k.n)}" loading="lazy"><b>${esc(m.t)}</b>${m.a ? `<span>${esc(m.a)}</span>` : ''}<i>${esc(m.k.n)}${cid && !m.k.n.includes(cidade[m.k.c].n) ? ', ' + cidade[m.k.c].n : ''}<br>${quando(m)}</i></a>`;
+const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}" href="${esc(m.u)}"${/^\//.test(m.u) ? '' : ' target="_blank" rel="noopener"'} style="--ar:${(m.w / m.h).toFixed(3)}"><img src="${m.src || '/img/' + m.img + '-p.webp'}"${m.src ? ` srcset="${m.src} 760w, ${m.src2} 1600w" sizes="(max-width:700px) 92vw, 40vw"` : ` srcset="/img/${m.img}-p.webp ${Math.round(m.w >= m.h ? 760 : 760 * m.w / m.h)}w, /img/${m.img}.webp ${m.w}w" sizes="(max-width:700px) 92vw, 46vw"`} width="${m.w}" height="${m.h}" alt="${esc([m.a, m.t].filter(Boolean).join(', '))}, ${esc(m.k.n)}" loading="lazy"><b>${esc(m.t)}</b>${m.a ? `<span>${esc(m.a)}</span>` : ''}<i>${esc(m.k.n)}${cid && !m.k.n.includes(cidade[m.k.c].n) ? ', ' + cidade[m.k.c].n : ''}<br>${quando(m)}</i></a>`;
 
 (async () => {
   /* São Paulo: só o necessário do acervo público; sem rede, usa a última cópia */
@@ -80,6 +80,20 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" href="${esc(m.u)}"${/^\
     try { const h = process.env.BR_LOCAL ? fs.readFileSync(`${process.env.BR_LOCAL}/${p}${q}.html`, 'utf8') : await (await fetch(`${SP}/br/${p}${q}.html`, { signal: AbortSignal.timeout(20000) })).text(); if (h.length < 6000 || !h.includes(certo) || !h.includes('</html>')) throw 0; fs.mkdirSync(p + q, { recursive: true }); fs.writeFileSync(para, h); } catch (e) { console.log('::warning::fica a cópia anterior de /' + p + q + '/'); }
     if (fs.existsSync(para)) servidas.push(q); })));
 
+  /* Artistas: a lista e uma página por nome, com as mostras de todas as cidades. Vêm prontas da pasta br/artistas do vernissages-sp
+     (BR_LOCAL aponta para ela; no GitHub o site.yml baixa antes). Sem a pasta, ficam as páginas já publicadas. */
+  const artes = [];
+  for (const [, p] of LING) {
+    const de = process.env.BR_LOCAL ? `${process.env.BR_LOCAL}/${p}artistas` : ''; let ruim = 0;
+    if (de && fs.existsSync(de)) for (const f of fs.readdirSync(de)) {
+      if (f === 'base.css') { fs.mkdirSync('artistas', { recursive: true }); fs.copyFileSync(`${de}/${f}`, 'artistas/base.css'); continue; } if (!/^[a-z0-9-]+\.html$/.test(f)) continue;
+      const k = f === 'index.html' ? '' : f.slice(0, -5) + '/', h = fs.readFileSync(`${de}/${f}`, 'utf8'); if (!h.includes(`<link rel="canonical" href="${SITE}/${p}artistas/${k}">`) || !h.includes('</html>')) { ruim++; continue; }
+      fs.mkdirSync(`${p}artistas/${k}`, { recursive: true }); fs.writeFileSync(`${p}artistas/${k}index.html`, h);
+    }
+    if (ruim) console.log(`::warning::${ruim} páginas de artista com defeito, ficam as anteriores`);
+  }
+  if (fs.existsSync('artistas/index.html')) artes.push('artistas/', ...fs.readdirSync('artistas').filter(k => fs.existsSync(`artistas/${k}/index.html`) && !fs.readFileSync(`artistas/${k}/index.html`, 'utf8').includes('content="noindex')).map(k => `artistas/${k}/`));
+
   for (const c of cids.filter(x => !x.fora)) {
     const cs = D.casas.filter(k => k.c === c.s), tem = k => c.l.filter(m => m.v === k.id), sem = c.l.filter(m => !m.w);
     /* o nome da cidade veste a mesma obra da abertura da home */
@@ -99,13 +113,13 @@ ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h
   for (const c of D.cidades.filter(x => !x.fora && !cids.some(y => y.s === x.s))) { fs.mkdirSync(c.s, { recursive: true }); fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `${c.n} | Vernissages`, desc: `Exposições em ${c.n}.`, url: `/${c.s}/`, corpo: `<h1 class="cabe"><span>${c.n}</span></h1><p class="sb">Nenhuma mostra confirmada hoje. <a href="/">Veja as outras cidades</a>.</p>`, cls: 'c' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"')); }
   fs.writeFileSync('404.html', pagina({ t: 'Página não encontrada | Vernissages', desc: 'Exposições em cartaz no Brasil.', url: '/', corpo: `<h1 class="cabe"><span>Não achei</span></h1><p class="sb">Essa página não existe. <a href="/">Veja o que está em cartaz</a>.</p>`, cls: 'c' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
   const mapa = (u, alt) => `<url><loc>${SITE}${u}</loc><lastmod>${hoje}</lastmod>${alt === undefined ? '' : alterna(alt).replace(/<link /g, '<xhtml:link ').replace(/">/g, '"/>')}</url>`;
-  fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...['', ...new Set(servidas)].flatMap(q => LING.map(([, p]) => mapa('/' + p + (q ? q + '/' : ''), q ? q + '/' : ''))), ...cids.filter(c => !c.fora).map(c => mapa(`/${c.s}/`))].join('\n')}\n</urlset>\n`);
+  fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...['', ...new Set(servidas)].flatMap(q => LING.map(([, p]) => mapa('/' + p + (q ? q + '/' : ''), q ? q + '/' : ''))), ...artes.flatMap(q => LING.filter(([, p]) => fs.existsSync(p + q + 'index.html')).map(([, p]) => mapa('/' + p + q, q))), ...cids.filter(c => !c.fora).map(c => mapa(`/${c.s}/`))].join('\n')}\n</urlset>\n`);
   gravarCartoes();
   fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
   fs.writeFileSync('icone.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#fff"/><path d="M7 11h16l9 31 9-31h16L41 55H23z" fill="#0a0a0a"/></svg>');
   console.log(`${cids.length} cidades, ${nT} mostras: ` + cids.map(c => `${c.s} ${c.q}`).join(', '));
 
-  function linha(m) { return `<li><a href="${esc(m.u)}" target="_blank" rel="noopener"><b>${esc(m.t)}</b><span>${esc(m.a || '')}</span><span>${esc(m.k.n)}</span><span>${quando(m)}</span></a></li>`; }
+  function linha(m) { return `<li id="mostra-${slug(m.t)}"><a href="${esc(m.u)}" target="_blank" rel="noopener"><b>${esc(m.t)}</b><span>${esc(m.a || '')}</span><span>${esc(m.k.n)}</span><span>${quando(m)}</span></a></li>`; }
   /* quebra a lista em fileiras que fecham na margem: escolhe os cortes que deixam as alturas mais parecidas */
   function filas(l) {
     const T = 3.1, n = l.length, best = [0], de = [0];

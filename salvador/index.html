@@ -476,7 +476,7 @@ footer .peq a{color:inherit}.visits{margin:0}
       <a href="#espacos" data-go="espacos">Espaços</a>
     </nav>
     <nav class="n-sec" aria-label="Mais páginas">
-      
+      <a href="/artistas/">Artistas</a>
      
       <a href="/editais/">Editais</a>
     </nav>
@@ -559,7 +559,7 @@ footer .peq a{color:inherit}.visits{margin:0}
 <footer>
 <div class="fl"><p>Exposições em Salvador, todo dia.</p><nav aria-label="Rodapé">
     <a href="#agenda">Agenda</a>
-    <a href="/editais/">Editais</a><a href="#divulgue" data-act="form">Divulgue</a>
+    <a href="/artistas/">Artistas</a><a href="/editais/">Editais</a><a href="#divulgue" data-act="form">Divulgue</a>
   </nav></div>
 <div class="fg"><a href="#" aria-label="Vernissages Salvador, início">Vernissages Salvador</a></div>
 <div class="fp"><span class="updft">Agenda revista em <span id="upd"></span>. Confirme com a casa antes de sair. <a href="https://vernissagessp.com.br/robo.html">Fontes e robô</a></span><div><span class="lg"><a href="/#cidades">Outras cidades</a></span><a href="https://instagram.com/vernissagessp" target="_blank" rel="me noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div></div>
@@ -1505,7 +1505,8 @@ function renderImersivas(){
   document.getElementById('imersivasLista').innerHTML=IM.map(x=>'<div class="row"><b>'+esc(x.t)+'</b><span>'+esc(x.v)+(x.b?' · '+esc(x.b):'')+(x.fim?' · até '+dm(x.fim):'')+' · '+esc(x.valor||'ingresso a confirmar')+'</span></div>').join('');
 }
 
-/* ================= MODAIS ================= */
+const sl=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' e ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+addEventListener('load',()=>{const h=(location.hash.match(/^#mostra-(.+)/)||[])[1];if(!h)return;const e=expos.find(x=>sl(x.t)===h)||expos.find(x=>sl(x.t).startsWith(h));if(e)fichaMostra(e.k);});
 const modal=document.getElementById('modal'),modalBg=document.getElementById('modalBg');
 function abreModal(html){modal.innerHTML='<button type="button" class="close" data-act="fechar" aria-label="Fechar">&times;</button>'+html;modalBg.style.display='flex';if(lenis)lenis.stop();modal.scrollTop=0;}
 function fechaModal(){modalBg.style.display='none';if(lenis)lenis.start();}
@@ -1553,6 +1554,7 @@ function fichaMostra(id){
   modal.querySelectorAll('.rc[data-u]').forEach(aplicaRC);
 }
 function fichaArtista(name){
+  const s=sl(name); if(s&&!/^coletiva$| e outr[oa]s$/i.test(name)){location.href='/artistas/'+s+'/';return;}
   const shows=expos.filter(e=>(e.a||'').split(', ').includes(name));
   const links=[['Google',gsearch(name+' artista')],['Obras','https://www.google.com/search?tbm=isch&q='+encodeURIComponent(name+' artista obras')],['Instagram',gsearch(name+' artista instagram')],['Wikipédia','https://pt.wikipedia.org/w/index.php?search='+encodeURIComponent(name)]]
     .map(l=>'<a class="bt'+(l[0]==='Instagram'?' ico" aria-label="Instagram" title="Instagram':'')+'" target="_blank" rel="noopener" href="'+esc(l[1])+'">'+(l[0]==='Instagram'?ICO_IG:l[0])+'</a>').join('');

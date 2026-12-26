@@ -23,7 +23,7 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     T('<script data-goatcounter', `<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter`); T('<script defer src="medir.js"></script>', `<script defer src="${SP}/medir.js"></script>`);
     T('src="logo.js"', 'src="/molde/logo.js"'); T('src="envio.js"', 'src="/molde/envio.js"'); T(/(["'(])fontes\//g, (_, a) => a + '/fontes/');
     /* textos e atalhos */
-    T(/ <a href="arquivo\.html">Acervo<\/a>|<a href="arquivo\.html">Acervo<\/a>/g, ''); T(/<a href="artistas\.html">Artistas<\/a>/g, ''); T(/<a href="editais\.html">Editais<span[^>]*><\/span><\/a>/g, '<a href="/editais/">Editais</a>'); T('<a href="editais.html">Editais</a>', '<a href="/editais/">Editais</a>'); T('href="robo.html"', `href="${SP}/robo.html"`);
+    T(/ <a href="arquivo\.html">Acervo<\/a>|<a href="arquivo\.html">Acervo<\/a>/g, ''); T(/<a href="artistas\.html">Artistas<\/a>/g, '<a href="/artistas/">Artistas</a>'); T(/<a href="editais\.html">Editais<span[^>]*><\/span><\/a>/g, '<a href="/editais/">Editais</a>'); T('<a href="editais.html">Editais</a>', '<a href="/editais/">Editais</a>'); T('href="robo.html"', `href="${SP}/robo.html"`);
     T(/<span class="lg" role="group"[\s\S]*?<\/span>/g, `<span class="lg"><a href="/#cidades">Outras cidades</a></span>`);
     T('Galerias, aberturas e roteiros de arte em São Paulo', `Galerias, museus e exposições ${em}`); T('Exposições em São Paulo, todo dia.', `Exposições ${emc}, todo dia.`); T("', São Paulo')", `', ${c.n}')`); T(/ O estudo FGV\/ArteRef[\s\S]*?não foi publicada\./, ''); T('Principais galerias ativas verificadas e espaços institucionais.', 'Galerias e espaços institucionais verificados.'); T(/ Endereços marcados com ~ são aproximados; confirme/, ' Confirme'); T('https://vernissagessp.com.br/\'', `${SITE}${url}'`); T("' · Zona '", "' · '");
     if (nome.length > 15) T('title="Voltar ao topo">Vernissages SP</b>', `title="Voltar ao topo">${curto}</b>`); /* nome comprido não cabe na barra do celular */
@@ -38,6 +38,9 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     /* a casa ainda não tem página própria no nacional: o nome não finge que tem */
     T(/const casaLink=\(v,cls\)=>.*\n/, "const casaLink=(v,cls)=>'<span class=\"'+(cls||'')+'\">'+esc(v.name)+'</span>';\n");
     T(/endLink\(v(?:,'[^']*')?\)\+\(v\.b\?'(<span>, | · |, )'\+/g, x => x.replace('v.b?', 'v.b&&v.addr?')); 
+    /* nome de artista leva para a página dele; #mostra-<título> (vindo da página do artista) abre a ficha da mostra */
+    T('function fichaArtista(name){', "function fichaArtista(name){\n  const s=sl(name); if(s&&!/^coletiva$| e outr[oa]s$/i.test(name)){location.href='/artistas/'+s+'/';return;}");
+    T('/* ================= MODAIS ================= */', "const sl=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,' e ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');\naddEventListener('load',()=>{const h=(location.hash.match(/^#mostra-(.+)/)||[])[1];if(!h)return;const e=expos.find(x=>sl(x.t)===h)||expos.find(x=>sl(x.t).startsWith(h));if(e)fichaMostra(e.k);});");
     /* mapa abre no miolo da cidade */
     const ks = casas.filter(k => !k.cid && mostras.some(m => m.v === k.id)), md = i => ks.map(k => k.ll[i]).sort((a, b) => a - b)[ks.length >> 1], la = md(0), lo = md(1), ds = ks.map(k => Math.hypot(k.ll[0] - la, k.ll[1] - lo)).sort((a, b) => a - b), r = Math.max(ds[Math.floor(ds.length * .75)], .012);
     const z = Math.min(13.6, Math.max(10.4, Math.log2(360 / (r * 2.9))));
