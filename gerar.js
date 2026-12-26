@@ -66,13 +66,18 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" href="${esc(m.u)}"${/^\
 
   /* fotos boas do país inteiro, uma cidade depois da outra */
   const mistura = (l, n) => { const g = {}; l.forEach(m => (g[m.k.c] = g[m.k.c] || []).push(m)); const f = Object.values(g).sort((a, b) => b.length - a.length), r = [], v = new Set(); for (let i = 0; r.length < n && f.some(x => x[i]); i++) for (const x of f) if (x[i] && r.length < n && !v.has(x[i].k.id)) { v.add(x[i].k.id); r.push(x[i]); } return r; };
-  const comFoto = cids.flatMap(c => c.f), novas = mistura(comFoto.filter(m => m.ini && dias(m.ini) <= 0 && dias(m.ini) > -32).sort((a, b) => !!b.fim - !!a.fim || (a.ini < b.ini ? 1 : -1)), 13), ja = new Set(novas);
-  const fim = mistura(comFoto.filter(m => !ja.has(m) && m.fim && !m.mes && dias(m.fim) <= 21).sort((a, b) => a.fim < b.fim ? -1 : 1), 9);
+  /* a viagem: oito paradas, com as obras mais novas de cada cidade numa fileira só */
+  const ROTA = ['sao-paulo', 'rio-de-janeiro', 'belo-horizonte', 'brasilia', 'salvador', 'recife', 'curitiba', 'porto-alegre'], usadas = new Set();
+  const paradas = ROTA.map(s => cids.find(c => c.s === s)).filter(c => c && c.f.length > 2).map(c => { const v = new Set(), r = []; let soma = 0;
+    const cp = cidade[c.s].capa ? c.capa : null, l = [...(cp ? [cp] : []), ...c.f.filter(m => m !== cp).sort((a, b) => !!b.fim - !!a.fim || ((a.ini || '') < (b.ini || '') ? 1 : -1))];
+    for (const passo of [0, 1]) for (const m of l) { const p = m.w / m.h; if (r.includes(m) || (soma > 3 && r.length > 2) || r.length > 3 || (!passo && (v.has(m.k.id) || p > 2.1)) || (r.length && soma + p > 4.4)) continue; v.add(m.k.id); r.push(m); usadas.add(m); soma += p; }
+    return `<section class="vc" data-c="${c.s}"><h2 class="cabe"><a href="${url(c)}">${c.n}</a></h2><div class="fi">${r.map(m => obra(m, '', 0)).join('')}</div><p><a href="${url(c)}">Ver as ${c.q} mostras</a></p></section>`; });
+  const comFoto = cids.flatMap(c => c.f), fim = mistura(comFoto.filter(m => !usadas.has(m) && m.fim && !m.mes && dias(m.fim) <= 21).sort((a, b) => a.fim < b.fim ? -1 : 1), 9);
   const faixa = (t, l) => l.length > 2 ? `<section class="cs"><h2>${t}</h2>${filas(l).map(f => `<div class="fi">${f.map(m => obra(m, '', 1)).join('')}</div>`).join('')}</section>` : '';
-  const home = `${mapa('')}<div class="at-t"><h1>Arte em cartaz no&nbsp;Brasil</h1><p>${nT} mostras em ${cids.length} cidades</p><form class="at-b" role="search"><input type="search" placeholder="Cidade, galeria ou artista" aria-label="Buscar cidade, galeria ou artista" autocomplete="off"><ul></ul></form></div></section>
-${faixa('Acabou de abrir', novas)}${faixa('Últimos dias', fim)}
+  const home = `<div class="vj">${mapa('')}</section><div class="v0"><div class="at-t"><h1>Arte em cartaz no&nbsp;Brasil</h1><p>${nT} mostras em ${cids.length} cidades</p><form class="at-b" role="search"><input type="search" placeholder="Cidade, galeria ou artista" aria-label="Buscar cidade, galeria ou artista" autocomplete="off"><ul></ul></form></div></div>${paradas.join('')}</div>
+${faixa('Últimos dias', fim)}
 <section class="ci" id="cidades"><h2>Cidades</h2><ul>${cids.slice().sort((a, b) => b.q - a.q).map(c => `<li><a href="${url(c)}">${c.n}<sup>${c.q}</sup></a></li>`).join('')}</ul></section>`;
-  fs.writeFileSync('index.html', pagina({ t: 'Vernissages: exposições de arte em cartaz no Brasil', desc: `Onde ver arte em ${cids.length} cidades brasileiras: ${cids.slice(0, 5).map(c => c.n).join(', ')} e outras. Mostras em cartaz, endereço e data de término.`, url: '/', corpo: home, og: 'capa-mapa', cls: 'h', extra: MLCSS, fim: '<script src="/atlas.js" defer></script>' }));
+  fs.writeFileSync('index.html', pagina({ t: 'Vernissages: exposições de arte em cartaz no Brasil', desc: `Onde ver arte em ${cids.length} cidades brasileiras: ${cids.slice(0, 5).map(c => c.n).join(', ')} e outras. Mostras em cartaz, endereço e data de término.`, url: '/', corpo: home, og: 'capa-viagem', cls: 'h', extra: MLCSS, fim: '<script src="/atlas.js" defer></script>' }));
 
   for (const c of cids.filter(x => !x.fora)) {
     const cs = D.casas.filter(k => k.c === c.s), tem = k => c.l.filter(m => m.v === k.id), sem = c.l.filter(m => !m.w);
