@@ -39,13 +39,15 @@ if (require.main === module) (async () => {
   const doms = new Set(), casas = [...D.casas.map(c => ({ k: c.id, n: c.n, c: c.c, site: c.site, ler: c.ler })), ...JSON.parse(fs.readFileSync('buscar.json', 'utf8'))].filter(c => { if (!c.site || /instagram|linktr|facebook/.test(c.site)) return false; const d = c.ler || new URL(c.site).hostname; return !doms.has(d) && doms.add(d); });
   const tmp = path.join(require('os').tmpdir(), 'garimpo-' + process.pid); fs.writeFileSync(tmp + '-e.json', JSON.stringify(casas));
   try { console.log(execFileSync(process.execPath, [path.join(__dirname, 'buscador.js'), tmp + '-e.json', tmp + '-s.json', process.argv[2] || '240'], { env: { ...process.env, SP_LOCAL: SP } }).toString().trim());
-    for (const c of JSON.parse(fs.readFileSync(tmp + '-s.json', 'utf8'))) for (const m of c.m) if (m.t && !tem(m.t) && !achados.some(x => R.mesmoTitulo(x.t, m.t))) achados.push({ de: c.n, cidade: c.c, t: m.t, ini: m.ini, fim: m.fim, u: m.u, ...(m.ded ? { ano: 'deduzido' } : {}) }); } catch (e) { console.log('buscador:', e.message.slice(0, 200)); }
+    for (const c of JSON.parse(fs.readFileSync(tmp + '-s.json', 'utf8'))) for (const m of c.m) if (m.t && !tem(m.t) && !achados.some(x => R.mesmoTitulo(x.t, m.t))) achados.push({ de: c.n, cidade: c.c, t: m.t, ini: m.ini, fim: m.fim, u: m.u, ...(m.a ? { a: m.a } : {}), ...(m.ini && m.fim && !m.ded ? { certo: 1 } : {}), ...(m.sd ? { semdata: 1 } : {}), ...(m.ded ? { ano: 'deduzido' } : {}) }); } catch (e) { console.log('buscador:', e.message.slice(0, 200)); }
   const r = importa(D, lote, HOJE), lin = l => l.map(x => JSON.stringify(x)).join(',\n');
   if (r.mostras) fs.writeFileSync('dados.json', `{\n"cidades":[\n${lin(D.cidades)}\n],\n"casas":[\n${lin(D.casas)}\n],\n"mostras":[\n${lin(D.mostras)}\n]}\n`);
   let V = []; try { V = JSON.parse(fs.readFileSync('achados.json', 'utf8')); } catch (e) { /* primeira ronda */ }
   const velho = new Map(V.map(x => [x.u + x.t, x])), fica = achados.map(x => ({ visto: (velho.get(x.u + x.t) || {}).visto || HOJE, ...((velho.get(x.u + x.t) || {}).nao ? { nao: 1 } : {}), ...x }));
   /* o que um site não respondeu hoje continua na lista até vencer; "nao": 1 marca o que já foi conferido e recusado */
   V.forEach(x => { if (!fica.some(y => y.u === x.u && y.t === x.t) && (!x.fim || x.fim >= HOJE) && !tem(x.t)) fica.push(x); });
+  /* primeiro o que tem começo e fim escritos na página; por último o que veio sem data */
+  const peso = x => (x.nao ? 9 : 0) + (x.certo ? 0 : x.semdata ? 2 : 1); fica.sort((x, y) => peso(x) - peso(y) || String(x.cidade || '').localeCompare(String(y.cidade || '')));
   fs.writeFileSync('achados.json', '[\n' + fica.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');
-  console.log(`${r.mostras} entraram sozinhas; ${fica.filter(x => !x.nao).length} para conferir em achados.json`); process.exit(0);
+  console.log(`${r.mostras} entraram sozinhas; ${fica.filter(x => !x.nao).length} para conferir em achados.json, ${fica.filter(x => !x.nao && x.certo).length} com começo e fim`); process.exit(0);
 })();
