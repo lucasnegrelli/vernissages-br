@@ -24,7 +24,9 @@
 {"s":"londrina","n":"Londrina","uf":"PR","ll":[-23.311,-51.16],"z":12,"lado":"d"},
 {"s":"votorantim","n":"Votorantim","uf":"SP","ll":[-23.538,-47.442],"z":12,"lado":"d"},
 {"s":"campinas","n":"Campinas","uf":"SP","ll":[-22.906,-47.06],"z":12,"lado":"d"},
-{"s":"santos","n":"Santos","uf":"SP","ll":[-23.968,-46.328],"z":13,"lado":"d"}
+{"s":"santos","n":"Santos","uf":"SP","ll":[-23.968,-46.328],"z":13,"lado":"d"},
+{"s":"ribeirao-preto","n":"Ribeirão Preto","uf":"SP","ll":[-21.19,-47.81],"z":13,"lado":"d"},
+{"s":"campina-grande","n":"Campina Grande","uf":"PB","ll":[-7.224,-35.877],"z":13,"lado":"d"}
 ],
 "casas":[
 {"id":"mar","ler":"https://museudeartedorio.org.br/exposicoes/atuais/","c":"rio-de-janeiro","n":"Museu de Arte do Rio","end":"Praça Mauá, 5, Centro","ll":[-22.8964,-43.18182],"site":"https://museudeartedorio.org.br/"},
@@ -181,7 +183,9 @@
 {"id":"mmgv","c":"belo-horizonte","n":"Museu Minas Gerais Vale","end":"Praça da Liberdade, 640, Savassi","ll":[-19.9317,-43.9377],"site":"https://museuminasgeraisvale.org/"},
 {"id":"pinasantos","c":"santos","n":"Pinacoteca Benedicto Calixto","end":"Avenida Bartholomeu de Gusmão, 15, Boqueirão","ll":[-23.97324,-46.32221],"site":"https://www.turismosantos.com.br/"},
 {"id":"casavidro","c":"campinas","n":"Museu da Cidade, Casa de Vidro","end":"Avenida Doutor Heitor Penteado, 2145, Parque Taquaral","ll":[-22.86684,-47.04681],"site":"https://campinas.com.br/"},
-{"id":"vao","c":"rio-de-janeiro","n":"Galeria VÃO, Sesc RJ","end":"Avenida Presidente Vargas, 62, Centro","ll":[-22.90002,-43.17654],"site":"https://cultura.sescrio.org.br/"}
+{"id":"vao","c":"rio-de-janeiro","n":"Galeria VÃO, Sesc RJ","end":"Avenida Presidente Vargas, 62, Centro","ll":[-22.90002,-43.17654],"site":"https://cultura.sescrio.org.br/"},
+{"id":"guarnierirp","gal":1,"c":"ribeirao-preto","n":"Galeria Marcelo Guarnieri","end":"Rua Nélio Guimarães, 1290, Alto da Boa Vista","ll":[-21.20106,-47.80969],"site":"https://www.galeriamarceloguarnieri.com.br/"},
+{"id":"maccg","c":"campina-grande","n":"Museu de Arte e Ciência de Campina Grande","end":"Rua João Lélis, 581, Catolé","ll":[-7.23123,-35.874],"site":"https://museumaccg.org.br/"}
 ],
 "mostras":[
 {"v":"mar","t":"Nossa Vida Bantu","ini":"2025-05-31","fim":"2027-02-28","u":"https://museudeartedorio.org.br/programacao/nossa-vida-bantu/","img":"nossa-vida-bantu-mar","w":1600,"h":1321,"cor":[1,0.51,0.06]},
@@ -398,5 +402,10 @@
 {"v":"pinasantos","t":"Mandala: Geometria da Harmonia","a":"Sérgio R. Yplinsky","ini":"2026-12-05","fim":"2027-02-28","u":"http://www.turismosantos.com.br/pt-br/eventos/s%C3%A9rgio-r-yplinsky-%E2%80%93-mandala-geometria-da-harmonia"},
 {"v":"pinasantos","t":"Entre a memória e a matéria","a":"Pedro Leão de Moura","ini":"2026-12-05","fim":"2027-02-28","u":"http://www.turismosantos.com.br/pt-br/eventos/entre-mem%C3%B3ria-e-mat%C3%A9ria"},
 {"v":"casavidro","t":"Paisagem, mero artifício","a":"Aline Moreno e Corina Ishikura","ini":"2026-11-14","fim":"2027-01-08","u":"https://campinas.com.br/agenda/paisagem-mero-artificio-nova-mostra-no-museu-da-cidade-explora-territorio-e-memoria/","img":"paisagem-mero-artificio-casavidro","w":1200,"h":720,"cor":[1,0.44,0.06]},
-{"v":"vao","t":"Picasso: A Construção de um Gênio","a":"Pablo Picasso","ini":"2026-12-22","fim":"2027-02-14","u":"https://cultura.sescrio.org.br/projetos/picasso-a-construcao-de-um-genio","img":"picasso-a-construcao-de-um-genio-vao","w":1000,"h":666,"cor":[1,0.45,0.06]}
+{"v":"vao","t":"Picasso: A Construção de um Gênio","a":"Pablo Picasso","ini":"2026-12-22","fim":"2027-02-14","u":"https://cultura.sescrio.org.br/projetos/picasso-a-construcao-de-um-genio","img":"picasso-a-construcao-de-um-genio-vao","w":1000,"h":666,"cor":[1,0.45,0.06]},
+{"v":"guarnierirp","t":"João Bez Batti","a":"João Bez Batti","ini":"2026-11-06","fim":"2027-01-30","u":"https://www.galeriamarceloguarnieri.com.br/joao-bez-batti-rp-2026","img":"joao-bez-batti-guarnierirp","w":2400,"h":1600,"cor":[1,0.59,0.06]},
+{"v":"guarnierirp","t":"Autorretrato","a":"Deli Sampaio","ini":"2026-11-06","fim":"2027-01-30","u":"https://www.galeriamarceloguarnieri.com.br/deli-sampaio-autorretrato","img":"autorretrato-deli-sampaio-guarnierirp","w":2400,"h":1600,"cor":[0.06,0.69,1]},
+{"v":"maccg","t":"À Luz: A poesia do encontro","a":"Nayra Bezerra","ini":"2026-12-04","fim":"2027-02-28","u":"https://museumaccg.org.br/noticia/a-luz-a-poesia-do-nascimento-pelas-lentes-da-fotografia-em-nova-exposicao-do-mac/","img":"a-luz-a-poesia-do-encontro-maccg","w":800,"h":533,"cor":[1,0.39,0.06]},
+{"v":"mamrio","t":"Projeto parquinho","a":"Andréa Hygino","ini":"2026-10-17","fim":"2027-03-14","u":"https://mam.rio/programacao/andrea-hygino/","img":"projeto-parquinho-mamrio","w":1024,"h":683,"cor":[1,0.39,0.06]},
+{"v":"misce","t":"Oríkì de Instrução: Como Falar com a Natureza","a":"Ayrson Heráclito","ini":"2026-12-10","fim":"2027-04-04","u":"https://mis-ce.org.br/exposicoes/oriki-de-instrucao-como-falar-com-a-natureza/","img":"oriki-de-instrucao-misce","w":1024,"h":683,"cor":null}
 ]}
