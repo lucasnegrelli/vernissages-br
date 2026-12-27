@@ -1,0 +1,4 @@
+const a = require('assert'), { importa, igual } = require('./importa.js');
+const D = { cidades: [{ s: 'x' }], casas: [{ id: 'k', c: 'x', n: 'Casa' }], mostras: [{ v: 'k', t: 'Revelações', u: 'u' }] };
+const r = importa(D, { casas: [{ id: 'z', c: 'nada', n: 'Z', ll: [0, 0] }], mostras: [{ v: 'k', t: 'revelacoes', u: 'u' }, { v: 'k', t: 'Nova', u: 'u', fim: '2020-01-01' }, { v: 'k', t: 'Boa', a: '', u: 'u', fim: '2027-01-01' }, { v: 'k', t: 'Torta', u: 'u', ini: '2027-02-01', fim: '2027-01-01' }], corrige: [{ v: 'k', t: 'Revelações', ini: '2026-12-11' }] }, '2026-12-26');
+a.equal(r.mostras, 1); a.equal(r.casas, 0); a.equal(r.corrigidas, 1); a.equal(r.fora.length, 4); a.equal(D.mostras[0].ini, '2026-12-11'); a(!('a' in D.mostras[1])); a(igual('Arte Pará', 'arte para')); console.log('importa: ok');
