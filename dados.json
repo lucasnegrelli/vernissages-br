@@ -23,7 +23,8 @@
 {"s":"campo-grande","n":"Campo Grande","uf":"MS","ll":[-20.464,-54.616],"z":12,"lado":"d"},
 {"s":"londrina","n":"Londrina","uf":"PR","ll":[-23.311,-51.16],"z":12,"lado":"d"},
 {"s":"votorantim","n":"Votorantim","uf":"SP","ll":[-23.538,-47.442],"z":12,"lado":"d"},
-{"s":"campinas","n":"Campinas","uf":"SP","ll":[-22.906,-47.06],"z":12,"lado":"d"}
+{"s":"campinas","n":"Campinas","uf":"SP","ll":[-22.906,-47.06],"z":12,"lado":"d"},
+{"s":"santos","n":"Santos","uf":"SP","ll":[-23.968,-46.328],"z":13,"lado":"d"}
 ],
 "casas":[
 {"id":"mar","ler":"https://museudeartedorio.org.br/exposicoes/atuais/","c":"rio-de-janeiro","n":"Museu de Arte do Rio","end":"Praça Mauá, 5, Centro","ll":[-22.8964,-43.18182],"site":"https://museudeartedorio.org.br/"},
@@ -177,7 +178,10 @@
 {"id":"mhl","c":"londrina","n":"Museu Histórico de Londrina","end":"Rua Benjamin Constant, 900, Centro","ll":[-23.30824,-51.15958],"site":"https://sites.uel.br/museu/"},
 {"id":"danint","gal":1,"c":"votorantim","n":"Dan Galeria Interior","end":"Avenida Ireno da Silva Venâncio, 199","ll":[-23.54374,-47.45992],"site":"https://www.dangaleria.com.br/"},
 {"id":"convivencia","c":"campinas","n":"Centro de Convivência Cultural","end":"Praça Imprensa Fluminense, s/n, Cambuí","ll":[-22.8953,-47.0542],"site":"https://campinas.com.br/"},
-{"id":"mmgv","c":"belo-horizonte","n":"Museu Minas Gerais Vale","end":"Praça da Liberdade, 640, Savassi","ll":[-19.9317,-43.9377],"site":"https://museuminasgeraisvale.org/"}
+{"id":"mmgv","c":"belo-horizonte","n":"Museu Minas Gerais Vale","end":"Praça da Liberdade, 640, Savassi","ll":[-19.9317,-43.9377],"site":"https://museuminasgeraisvale.org/"},
+{"id":"pinasantos","c":"santos","n":"Pinacoteca Benedicto Calixto","end":"Avenida Bartholomeu de Gusmão, 15, Boqueirão","ll":[-23.97324,-46.32221],"site":"https://www.turismosantos.com.br/"},
+{"id":"casavidro","c":"campinas","n":"Museu da Cidade, Casa de Vidro","end":"Avenida Doutor Heitor Penteado, 2145, Parque Taquaral","ll":[-22.86684,-47.04681],"site":"https://campinas.com.br/"},
+{"id":"vao","c":"rio-de-janeiro","n":"Galeria VÃO, Sesc RJ","end":"Avenida Presidente Vargas, 62, Centro","ll":[-22.90002,-43.17654],"site":"https://cultura.sescrio.org.br/"}
 ],
 "mostras":[
 {"v":"mar","t":"Nossa Vida Bantu","ini":"2025-05-31","fim":"2027-02-28","u":"https://museudeartedorio.org.br/programacao/nossa-vida-bantu/","img":"nossa-vida-bantu-mar","w":1600,"h":1321,"cor":[1,0.51,0.06]},
@@ -389,5 +393,10 @@
 {"v":"danint","t":"Ordenar para Desordenar","a":"Alexandre Frangioni, Laerte Ramos e Sang Won Sung","ini":"2026-11-21","fim":"2027-03-20","u":"https://artrio.com/agenda-cultural/dan-galeria-interior-ordenar-para-desordenar-arte-como-transformacao-coletiva","img":"ordenar-para-desordenar-danint","w":1119,"h":540,"cor":[1,0.74,0.06]},
 {"v":"convivencia","t":"A Pintura Intempestiva de Egas Francisco","a":"Egas Francisco","ini":"2026-11-06","fim":"2027-02-13","u":"https://campinas.com.br/agenda/exposicao-a-pintura-intempestiva-de-egas-francisco-no-centro-de-convivencia-cultural/","img":"a-pintura-intempestiva-de-egas-francisco-convivencia","w":1200,"h":720,"cor":[1,0.39,0.06]},
 {"v":"mmgv","t":"Brasil: Terra Indígena","ini":"2026-12-09","fim":"2027-08-16","u":"https://museuminasgeraisvale.org/2026/12/16/brasil-terra-indigena/","img":"brasil-terra-indigena-mmgv","w":1235,"h":773,"cor":[1,0.35,0.06]},
-{"v":"mmgv","t":"O que se abre por dentro","a":"Thatiane Mendes, Pedro Milagres e Sarah Coeli","ini":"2026-12-09","fim":"2027-12-09","u":"https://museuminasgeraisvale.org/2026/12/16/exposicao-o-que-se-abre-por-dentro/","img":"o-que-se-abre-por-dentro-mmgv","w":1230,"h":776,"cor":[1,0.5,0.06]}
+{"v":"mmgv","t":"O que se abre por dentro","a":"Thatiane Mendes, Pedro Milagres e Sarah Coeli","ini":"2026-12-09","fim":"2027-12-09","u":"https://museuminasgeraisvale.org/2026/12/16/exposicao-o-que-se-abre-por-dentro/","img":"o-que-se-abre-por-dentro-mmgv","w":1230,"h":776,"cor":[1,0.5,0.06]},
+{"v":"pinasantos","t":"A Consagração da Primeira Década","a":"Claudio Tozzi","ini":"2026-12-05","fim":"2027-02-28","u":"http://www.turismosantos.com.br/pt-br/eventos/claudio-tozzi-%E2%80%93-consagra%C3%A7%C3%A3o-da-primeira-d%C3%A9cada"},
+{"v":"pinasantos","t":"Mandala: Geometria da Harmonia","a":"Sérgio R. Yplinsky","ini":"2026-12-05","fim":"2027-02-28","u":"http://www.turismosantos.com.br/pt-br/eventos/s%C3%A9rgio-r-yplinsky-%E2%80%93-mandala-geometria-da-harmonia"},
+{"v":"pinasantos","t":"Entre a memória e a matéria","a":"Pedro Leão de Moura","ini":"2026-12-05","fim":"2027-02-28","u":"http://www.turismosantos.com.br/pt-br/eventos/entre-mem%C3%B3ria-e-mat%C3%A9ria"},
+{"v":"casavidro","t":"Paisagem, mero artifício","a":"Aline Moreno e Corina Ishikura","ini":"2026-11-14","fim":"2027-01-08","u":"https://campinas.com.br/agenda/paisagem-mero-artificio-nova-mostra-no-museu-da-cidade-explora-territorio-e-memoria/","img":"paisagem-mero-artificio-casavidro","w":1200,"h":720,"cor":[1,0.44,0.06]},
+{"v":"vao","t":"Picasso: A Construção de um Gênio","a":"Pablo Picasso","ini":"2026-12-22","fim":"2027-02-14","u":"https://cultura.sescrio.org.br/projetos/picasso-a-construcao-de-um-genio","img":"picasso-a-construcao-de-um-genio-vao","w":1000,"h":666,"cor":[1,0.45,0.06]}
 ]}
