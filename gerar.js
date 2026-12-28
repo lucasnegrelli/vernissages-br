@@ -21,6 +21,13 @@ const GLOBO = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" str
 
 const cidadeSP = require('./cidade.js')({ SITE, SP, hoje, esc, MES });
 const CSS = fs.readFileSync('estilo.css', 'utf8'), CSSN = fs.readFileSync('sistema.css', 'utf8');
+/* imagem da prévia do link: cartoes.js (igual ao do vernissages-sp) desenha, aqui só se diz o que vai nela */
+const { cartao, gravar: gravarCartoes } = require('./cartoes.js'), temFoto = l => l.filter(i => i && fs.existsSync(`img/${i}.webp`)).map(i => `img/${i}.webp`);
+const metaOg = u => u ? `<meta property="og:image" content="${SITE}/${u}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : '';
+/* topo e rodapé nas três línguas; só a home e as páginas de serviço existem em inglês e espanhol */
+const TOPO = { pt: ['Cidades', 'Artistas', 'Editais', 'Para galerias', 'Para artistas', 'Divulgue', 'Exposições pelo Brasil, cidade por cidade.', 'Datas conforme divulgação das casas. Confirme antes de sair. Imagens: divulgação das casas.', 'Fontes e robô'], en: ['Cities', 'Artists', 'Open calls', 'For galleries', 'For artists', 'Submit', 'Exhibitions across Brazil, city by city.', 'Dates as published by each venue. Check before you go. Images: courtesy of the venues.', 'Sources and bot'], es: ['Ciudades', 'Artistas', 'Convocatorias', 'Para galerías', 'Para artistas', 'Difunde', 'Exposiciones por Brasil, ciudad por ciudad.', 'Fechas según cada espacio. Confirma antes de salir. Imágenes: cortesía de los espacios.', 'Fuentes y robot'] };
+const LING = [['pt', '', 'pt-BR', 'Português'], ['en', 'en/', 'en', 'English'], ['es', 'es/', 'es', 'Español']];
+const alterna = (rel) => [...LING.map(([, p, h]) => [h, p]), ['x-default', '']].map(([h, p]) => `<link rel="alternate" hreflang="${h}" href="${SITE}/${p}${rel}">`).join('');
 /* topo e fim de toda página feita aqui. O menu é o mesmo do vernissages-sp (menu.css e menu.js vêm de lá, por br/) */
 if (process.env.BR_LOCAL) for (const f of ['menu.css', 'menu.js']) if (fs.existsSync(process.env.BR_LOCAL + '/' + f)) fs.copyFileSync(process.env.BR_LOCAL + '/' + f, f);
 const MENU = { pt: ['Menu', 'Agenda', 'Serviços', 'Língua'], en: ['Menu', 'Calendar', 'Services', 'Language'], es: ['Menú', 'Agenda', 'Servicios', 'Idioma'] };
