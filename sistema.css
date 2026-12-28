@@ -25,7 +25,7 @@ dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-
 #galerias h2{white-space:nowrap}#galerias .gr>:first-child{position:relative;z-index:1}
 /* rodapé: para onde ir, o nome de margem a margem e a linha miúda */
 .fim{margin-top:var(--p);padding:0!important}.fim a{text-decoration:none}.fim .gr a:hover,.fim small a:hover{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}.fim nav{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--c);line-height:1.62;margin-top:-.32em}.fim nav.x>span{text-box:normal}.fim nav a{display:block;width:max-content}.fim .gr>p{max-width:16em}
-.fg{display:block;margin:var(--p) var(--g) 0;white-space:nowrap;overflow:hidden}.fg i{display:inline-block;font-style:normal;font-weight:800;letter-spacing:-.06em;line-height:.98;margin-left:-.02em;padding-right:.06em}
+.fg{display:block;margin:var(--p) var(--g) 0;white-space:nowrap}.fg i{display:inline-block;font-style:normal;font-weight:800;text-transform:uppercase;letter-spacing:-.065em;line-height:.8;margin-left:-.004em}
 .fp{display:flex;align-items:center;gap:8px 28px;margin:20px var(--g) 0;padding-bottom:28px;color:#8c8c8c}.fp small{font-size:inherit;margin-right:auto}.fp .lg{display:flex;gap:14px}.fp .lg [aria-current],.fp a:hover{color:#fff}.fp svg{display:block;width:22px;height:22px}
 @media(max-width:800px){.fim .gr>p{display:none}.fim nav.x{margin-top:0}.fp{font-size:14px;flex-wrap:wrap}.fp small{flex-basis:100%}.fp .ig{margin-left:auto}}
 section.gr{padding-top:var(--p)}.ne section.gr{padding-bottom:0}
