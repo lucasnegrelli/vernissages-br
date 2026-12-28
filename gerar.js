@@ -189,3 +189,9 @@ ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h
   function corta(s) { return s.length < 165 ? s : s.slice(0, 160).replace(/[\s,(]+\S*$/, '') + '…'; }
   function qtd(c) { return c.q + (c.q === 1 ? ' mostra' : ' mostras'); }
 })();
+
+/* mostra recusada (ano ou lugar errado) não deixa página para trás; roda no fim, depois que tudo foi escrito */
+process.on('exit', () => { for (const r of fs.existsSync('recusadas.json') ? JSON.parse(fs.readFileSync('recusadas.json', 'utf8')) : []) {
+  const k = JSON.parse(fs.readFileSync('dados.json', 'utf8')).casas.find(x => x.id === r.v); if (!k) continue;
+  for (const l of ['', 'en/', 'es/']) { const d = `${l}${k.c}/${slug(k.n)}/${slug(r.t)}`; if (fs.existsSync(d + '/index.html')) fs.rmSync(d, { recursive: true }); }
+} });
