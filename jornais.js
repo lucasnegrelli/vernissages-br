@@ -49,7 +49,7 @@ const publicada = h => { const m = h.match(/(?:article:published_time|datePublis
 /* uma notícia lida: devolve a mostra ou null */
 function noticia(h, x, casas, hoje) {
   const pub = publicada(h) || x.pub; if (pub && (pub > hoje || Date.parse(hoje) - Date.parse(pub) > 120 * DIA)) return null;
-  const art = (h.match(/<article\b[\s\S]*<\/article>/i) || [h])[0], tit = ent((h.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"]*?)["']\s*\/?>/i) || [])[1] || x.t), corpo = tit + '\n' + texto(art).slice(0, 9000), n = nomeDe(corpo), t = n || tit.split(/\s+[|–-]\s+/)[0].trim(), fim = fimDe(corpo, pub, hoje);
+  const art = (h.match(/<article\b[\s\S]*<\/article>/i) || [h])[0], tit = ent((h.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"]*?)["']\s*\/?>/i) || [])[1] || x.t), corpo = tit + '\n' + texto(art).slice(0, 9000), n = nomeDe(corpo), t = n || (ARTE.test(tit) || !ARTE.test(x.t) ? tit.split(/\s+[|–-]\s+/)[0] : x.t.replace(/^exposi[çc][ãa]o\s*[:–-]\s*/i, '')).trim(), /* título da página às vezes é só o nome do site */ fim = fimDe(corpo, pub, hoje);
   if (!t || !fim || fim < hoje) return null; const k = casaDe(corpo, casas); return { t, fim, ...(pub ? { pub } : {}), u: x.u, ...(n ? {} : { semnome: 1 }), ...(k ? { v: k.id, casa: k.n } : {}) };
 }
 /* o intervalo que o site pede no robots.txt, em segundos */

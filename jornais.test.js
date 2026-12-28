@@ -7,4 +7,5 @@ a.equal(J.casaDe('no Museu de Arte de Goiânia', [{ id: 'mag', n: 'Museu de Arte
 const n = J.noticia('<meta property="article:published_time" content="2026-12-10T10:00"><article><h1>Mostra</h1><p>A exposição <em>Resíduo Capital</em> fica até 28 de janeiro.</p></article>', { u: 'u', t: 'Mostra' }, [], '2026-12-28'); a.equal(n.t, 'Resíduo Capital'); a.equal(n.fim, '2027-01-28');
 a.equal(J.noticia('<meta property="article:published_time" content="2025-12-10T10:00"><article>exposição “X Y Z” até 28 de janeiro</article>', { u: 'u', t: 'Mostra' }, [], '2026-12-28'), null);
 a.equal(J.intervalo('user-agent: *\ndisallow:\ncrawl-delay: 60'), 60); a.equal(J.intervalo('User-agent: outro\nCrawl-delay: 9\n\nUser-agent: *\nDisallow: /x'), 0);
+a.equal(J.noticia('<meta property="og:title" content="Sesc-SC"><article>Publicado em 20/10/2026. Visitação até 26 de fevereiro.</article>', { u: 'u', t: 'Exposição: A Reinvenção da Natureza' }, [], '2026-12-28').t, 'A Reinvenção da Natureza');
 console.log('jornais: ok'); process.exit(0);
