@@ -1048,8 +1048,8 @@ function renderHero(){
   { const h2=el.querySelector('h2'); if(h2){ const mw=Math.max(5,...String(f.t||'').split(/[\s\-—:·\/]+/).map(w=>w.length)); h2.style.setProperty('--mw',mw); } }
   medeTopo();
   const hero=el.querySelector('.hero');
-  if(imgOk){const g=leve(f.img,'g');corDaObra(g);montaHeroImg(g,hero);carregaImgMarca('/img/letra/recife.webp');}
-  else{hero.querySelector('figure').classList.add('ok');carregaImgMarca('/img/letra/recife.webp');}
+  if(imgOk){const g=leve(f.img,'g');corDaObra(g);montaHeroImg(g,hero);carregaImgMarca(f.img==='/img/colecao-irmaos-alves-mepe.webp'?'/img/letra/recife.webp':g);}
+  else{hero.querySelector('figure').classList.add('ok');carregaImgMarca(null);}
 }
 
 

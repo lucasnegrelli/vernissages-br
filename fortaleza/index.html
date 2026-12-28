@@ -1048,8 +1048,8 @@ function renderHero(){
   { const h2=el.querySelector('h2'); if(h2){ const mw=Math.max(5,...String(f.t||'').split(/[\s\-—:·\/]+/).map(w=>w.length)); h2.style.setProperty('--mw',mw); } }
   medeTopo();
   const hero=el.querySelector('.hero');
-  if(imgOk){const g=leve(f.img,'g');corDaObra(g);montaHeroImg(g,hero);carregaImgMarca('/img/letra/fortaleza.webp');}
-  else{hero.querySelector('figure').classList.add('ok');carregaImgMarca('/img/letra/fortaleza.webp');}
+  if(imgOk){const g=leve(f.img,'g');corDaObra(g);montaHeroImg(g,hero);carregaImgMarca(f.img==='/img/voce-e-eu-e-os-outros-pinace.webp'?'/img/letra/fortaleza.webp':g);}
+  else{hero.querySelector('figure').classList.add('ok');carregaImgMarca(null);}
 }
 
 
