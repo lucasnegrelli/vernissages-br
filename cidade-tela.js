@@ -5,7 +5,7 @@ var pa=document.querySelector('.pa'),A=[].slice.call(pa.children),S=[].slice.cal
 function arruma(){
   var W=pa.clientWidth-parseFloat(getComputedStyle(pa).paddingLeft)*2,g=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--c'))||20,v=A.filter(function(a){return !a.hidden});
   var cel=innerWidth<801,alvo=cel?W*.62:Math.min(340,innerHeight*.42)*(innerWidth>1700?1.25:1),lim=cel?2:6,curto=r===''&&!todas,cortes=[],n=v.length,R=v.map(function(a){return Math.max(.62,+a.style.getPropertyValue('--ar'))}),best=[0],de=[0];
-  for(var i=1;i<=n;i++){best[i]=1e9;for(var j=Math.max(0,i-lim);j<i;j++){var s=0;for(var k=j;k<i;k++)s+=R[k];var h=(W-g*(i-j-1))/s,c=best[j]+Math.pow(Math.log(h/alvo),2);if(c<best[i]){best[i]=c;de[i]=j}}}
+  for(var i=1;i<=n;i++){best[i]=1e9;for(var j=Math.max(0,i-lim);j<i;j++){var s=0;for(var k=j;k<i;k++)s+=R[k];var h=(W-g*(i-j-1))/s,c=best[j]+Math.pow(Math.log(h/alvo),2)+(cel&&i-j===2&&Math.min(R[j],R[j+1])/s<.4?2:0);if(c<best[i]){best[i]=c;de[i]=j}}}
   if(cel)g=12;for(i=n;i>0;i=de[i]){cortes.unshift(i);s=0;for(k=de[i];k<i;k++)s+=R[k];h=Math.min((W-g*(i-de[i]-1))/s,alvo*1.5);for(k=de[i];k<i;k++){v[k].style.flex='none';v[k].style.width=Math.floor(h*R[k]*100)/100-.02+'px'}}
   /* sem região escolhida, só as primeiras fileiras; o resto abre no botão */
   var ate=curto?cortes[Math.min(cortes.length,cel?5:4)-1]:n;v.forEach(function(a,i){a.classList.toggle('px',i>=ate)});var sf=document.querySelector('.sf');if(sf)sf.hidden=curto;mais.hidden=!curto
