@@ -225,7 +225,8 @@
 {"id":"zoravia","c":"porto-alegre","n":"Galeria Zoravia Bettiol","end":"Rua Paradiso Biacchi, 109, Ipanema","ll":[-30.13135,-51.23342],"gal":1},
 {"id":"pmm","c":"porto-alegre","n":"Parque Mascarenhas de Moraes","end":"Bairro Humaitá","ll":[-29.98447,-51.18943]},
 {"id":"berlin","c":"florianopolis","n":"Galeria Berlin","end":"Rua Victor Konder, 409, Centro","ll":[-27.58973,-48.54579],"gal":1},
-{"id":"camera","c":"florianopolis","n":"Espaço Cultural Câmera Criativa","end":"Rua Anita Garibaldi, 120, Centro","ll":[-27.59832,-48.54526]}
+{"id":"camera","c":"florianopolis","n":"Espaço Cultural Câmera Criativa","end":"Rua Anita Garibaldi, 120, Centro","ll":[-27.59832,-48.54526]},
+{"id":"atal","gal":1,"c":"campinas","n":"AT|AL|609","end":"Rua Antônio Lapa, 609, Cambuí","ll":[-22.89935,-47.04875]}
 ],
 "mostras":[
 {"v":"mar","t":"Nossa Vida Bantu","ini":"2025-05-31","fim":"2027-02-28","u":"https://museudeartedorio.org.br/programacao/nossa-vida-bantu/","img":"nossa-vida-bantu-mar","w":1600,"h":1321,"cor":[1,0.51,0.06]},
@@ -497,5 +498,6 @@
 {"v":"pmm","t":"Palafitas Emocionais","a":"Rogério Pessôa","ini":"2026-11-07","fim":"2027-01-31","u":"https://dasartes.com.br/agenda/rogerio-pessoa-parque-mascarenhas-de-moraes/"},
 {"v":"berlin","t":"Embruxados e Desterrados","a":"Susano Correia","ini":"2026-12-02","fim":"2027-02-20","u":"https://dasartes.com.br/agenda/susano-correia-galeria-berlin/","img":"embruxados-e-desterrados-berlin","w":1200,"h":1600,"cor":null},
 {"v":"camera","t":"Restos das Alegorias do Carnaval: Cabeças Vão Rolar","a":"Maurício Mau Mau","ini":"2026-11-28","fim":"2027-01-18","u":"https://dasartes.com.br/agenda/mauricio-mau-mau-espaco-cultural-camera-criativa/","img":"restos-das-alegorias-do-carnaval-cabecas-vao-rolar-camera","w":1600,"h":1066,"cor":[0.06,0.6,1]},
-{"v":"fama","t":"A Força do Diálogo: Nuno Ramos e Marcos Amaro","a":"Nuno Ramos, Marcos Amaro","ini":"2026-03-14","fim":"2027-11-01","u":"https://famamuseu.org.br/nuno-ramos-e-marcos-amaro-abrem-mostra-no-museu-fama/","img":"a-forca-do-dialogo-nuno-ramos-e-marcos-amaro-fama","w":1600,"h":1200,"cor":null}
+{"v":"fama","t":"A Força do Diálogo: Nuno Ramos e Marcos Amaro","a":"Nuno Ramos, Marcos Amaro","ini":"2026-03-14","fim":"2027-11-01","u":"https://famamuseu.org.br/nuno-ramos-e-marcos-amaro-abrem-mostra-no-museu-fama/","img":"a-forca-do-dialogo-nuno-ramos-e-marcos-amaro-fama","w":1600,"h":1200,"cor":null},
+{"v":"atal","t":"Na Prensa","ini":"2026-12-02","fim":"2027-02-19","u":"https://dasartes.com.br/agenda/na-prensa-atal609/","img":"na-prensa-atal","w":1600,"h":1200,"cor":[1,0.77,0.06]}
 ]}
