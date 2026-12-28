@@ -7,6 +7,8 @@ const fs = require('fs'), D = JSON.parse(fs.readFileSync('dados.json', 'utf8'));
 const liso = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const igual = (a, b) => { const x = liso(a), y = liso(b); return x === y || (Math.min(x.length, y.length) > 7 && (x.startsWith(y) || y.startsWith(x))); };
 const iso = d => !d || (/^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(new Date(d)));
+/* recusadas.json: mostras já conferidas e tiradas (ano errado, lugar errado). Não voltam. */
+const RECUSADAS = fs.existsSync(__dirname + '/recusadas.json') ? JSON.parse(fs.readFileSync(__dirname + '/recusadas.json', 'utf8')) : [];
 function importa(D, L, hoje = new Date().toISOString().slice(0, 10)) {
   const r = { cidades: 0, casas: 0, mostras: 0, corrigidas: 0, fora: [] };
   for (const c of L.cidades || []) if (!D.cidades.some(x => x.s === c.s)) { D.cidades.push(c); r.cidades++; }
@@ -16,7 +18,7 @@ function importa(D, L, hoje = new Date().toISOString().slice(0, 10)) {
     D.casas.push(k); r.casas++;
   }
   for (const m of L.mostras || []) {
-    const porque = !D.casas.some(x => x.id === m.v) ? 'casa desconhecida' : !m.t || !m.u ? 'sem título ou fonte' : !iso(m.ini) || !iso(m.fim) || (m.ini && m.fim && m.ini > m.fim) ? 'data errada' : m.fim && m.fim < hoje ? 'encerrada' : D.mostras.some(x => x.v === m.v && igual(x.t, m.t)) ? 'já está' : '';
+    const porque = !D.casas.some(x => x.id === m.v) ? 'casa desconhecida' : !m.t || !m.u ? 'sem título ou fonte' : !iso(m.ini) || !iso(m.fim) || (m.ini && m.fim && m.ini > m.fim) ? 'data errada' : m.fim && m.fim < hoje ? 'encerrada' : RECUSADAS.some(x => x.v === m.v && igual(x.t, m.t)) ? 'já recusada' : D.mostras.some(x => x.v === m.v && igual(x.t, m.t)) ? 'já está' : '';
     if (porque) { r.fora.push(porque + ': ' + m.t); continue; }
     const n = {}; for (const c in m) if (m[c] !== '' && m[c] != null) n[c] = m[c];
     D.mostras.push(n); r.mostras++;

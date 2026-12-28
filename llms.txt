@@ -1,6 +1,6 @@
 # Vernissages
 
-> Guia gratuito das exposições de arte em cartaz no Brasil: 405 mostras em 35 cidades, atualizado todo dia. Datas conforme divulgação das casas; confirmar antes de visitar.
+> Guia gratuito das exposições de arte em cartaz no Brasil: 401 mostras em 35 cidades, atualizado todo dia. Datas conforme divulgação das casas; confirmar antes de visitar.
 
 ## Páginas
 
@@ -172,7 +172,7 @@
 - [Em Nome Próprio: Autoras](https://vernissages.com.br/florianopolis/instituto-collaco-paulo/em-nome-proprio-autoras/), Coletiva. Instituto Collaço Paulo, Rua Desembargador Pedro Silva, 2568, Coqueiros. Término não divulgado.
 - [Victor Meirelles: Fragmentos](https://vernissages.com.br/florianopolis/museu-victor-meirelles/victor-meirelles-fragmentos/), Victor Meirelles. Museu Victor Meirelles, Rua Victor Meirelles, 59, Centro. Término não divulgado.
 
-## Brasília (18)
+## Brasília (15)
 
 - [Corpos-Territórios: cuidados e bem-viver indígena](https://vernissages.com.br/brasilia/ccbb-brasilia/corpos-territorios-cuidados-e-bem-viver-indigena/). CCBB Brasília, SCES, Trecho 2, Lote 22. Até 10 de janeiro de 2027.
 - [Mamáfrica](https://vernissages.com.br/brasilia/museu-de-arte-de-brasilia/mamafrica/). Museu de Arte de Brasília, Setor de Hotéis e Turismo Norte, Trecho 1. Até 10 de janeiro de 2027.
@@ -181,8 +181,6 @@
 - [Tátil](https://vernissages.com.br/brasilia/museu-nacional-da-republica/tatil/). Museu Nacional da República, Setor Cultural Sul, Lote 2. Até 17 de janeiro de 2027.
 - [Octávio Araújo Centenário](https://vernissages.com.br/brasilia/galeria-de-arte-oto-reifschneider/octavio-araujo-centenario/), Octávio Araújo. Galeria de Arte Oto Reifschneider, CLN 302, Bloco E, Loja 41, Asa Norte. Até 20 de janeiro de 2027.
 - [Biombo](https://vernissages.com.br/brasilia/decurators/biombo/), Maria Cosme. DeCurators, CLN 412, Bloco C, Sala 12, Asa Norte. Até 27 de janeiro de 2027.
-- [Nilda Neves](https://vernissages.com.br/brasilia/museu-nacional-da-republica/nilda-neves/), Nilda Neves. Museu Nacional da República, Setor Cultural Sul, Lote 2. Até 28 de janeiro de 2027.
-- [Lelé da Cuca](https://vernissages.com.br/brasilia/museu-nacional-da-republica/lele-da-cuca/). Museu Nacional da República, Setor Cultural Sul, Lote 2. Até 28 de janeiro de 2027.
 - [Vik Muniz: A Olho Nu](https://vernissages.com.br/brasilia/ccbb-brasilia/vik-muniz-a-olho-nu/), Vik Muniz. CCBB Brasília, SCES, Trecho 2, Lote 22. Até 31 de janeiro de 2027.
 - [Meu Brasil Interior](https://vernissages.com.br/brasilia/caixa-cultural-brasilia/meu-brasil-interior/), Roxinha Lisboa. Caixa Cultural Brasília, SBS Quadra 4, Lotes 3/4, Asa Sul. Até 31 de janeiro de 2027.
 - [Tcha-tcha-tcha](https://vernissages.com.br/brasilia/cerrado-cultural/tcha-tcha-tcha/), Nuno Ramos. Cerrado Cultural, SHIS QI 5, Chácara 10, Lago Sul. Até 31 de janeiro de 2027.
@@ -191,7 +189,6 @@
 - [Memórias da Utopia](https://vernissages.com.br/brasilia/museu-de-arte-de-brasilia/memorias-da-utopia/). Museu de Arte de Brasília, Setor de Hotéis e Turismo Norte, Trecho 1. Até 21 de fevereiro de 2027.
 - [Arquétipos Afroindígena](https://vernissages.com.br/brasilia/museu-nacional-da-republica/arquetipos-afroindigena/), Josafá Neves. Museu Nacional da República, Setor Cultural Sul, Lote 2. Até 21 de fevereiro de 2027.
 - [Sou o Outro do Outro](https://vernissages.com.br/brasilia/teatro-nacional-claudio-santoro/sou-o-outro-do-outro/), Es Devlin. Teatro Nacional Claudio Santoro, Setor Cultural Norte, Via N2. Até 2 de março de 2027.
-- [Aos ventos que hão de vir](https://vernissages.com.br/brasilia/museu-nacional-da-republica/aos-ventos-que-hao-de-vir/). Museu Nacional da República, Setor Cultural Sul, Lote 2. Até 7 de julho de 2027.
 
 ## Salvador (15)
 
@@ -211,10 +208,9 @@
 - [Foto Síntese](https://vernissages.com.br/salvador/mac-bahia/foto-sintese/). MAC Bahia, Rua da Graça, 284, Graça. Término não divulgado.
 - [Corpo, Cor e Vertigem](https://vernissages.com.br/salvador/paulo-darze-galeria/corpo-cor-e-vertigem/), Mestre Dicinho. Paulo Darzé Galeria, Rua Doutor Chrysippo de Aguiar, 8, Corredor da Vitória. Término não divulgado.
 
-## Recife (16)
+## Recife (15)
 
 - [How Do I Feel Today?](https://vernissages.com.br/recife/galeria-janete-costa/how-do-i-feel-today/), Nathalie Edenburg. Galeria Janete Costa, Avenida Boa Viagem, Parque Dona Lindu, Boa Viagem. Até 3 de janeiro de 2027.
-- [Silvas e Selva](https://vernissages.com.br/recife/galeria-janete-costa/silvas-e-selva/), Roberto Ploeg. Galeria Janete Costa, Avenida Boa Viagem, Parque Dona Lindu, Boa Viagem. Até 3 de janeiro de 2027.
 - [Onde o céu e o mar se tocam](https://vernissages.com.br/recife/garrido-galeria/onde-o-ceu-e-o-mar-se-tocam/). Garrido Galeria, Rua Samuel de Farias, 245, Casa Forte. Até 9 de janeiro de 2027.
 - [Degas/Borges](https://vernissages.com.br/recife/instituto-ricardo-brennand/degas-borges/), Edgar Degas, Sofia Borges. Instituto Ricardo Brennand, Alameda Antônio Brennand, Várzea. Até 10 de janeiro de 2027.
 - [Cafi: Um Olhar Brasileiro](https://vernissages.com.br/recife/caixa-cultural-recife/cafi-um-olhar-brasileiro/), Cafi. Caixa Cultural Recife, Avenida Alfredo Lisboa, 505, Recife Antigo. Até 17 de janeiro de 2027.
@@ -307,7 +303,7 @@
 - [Expedição Amazônia](https://vernissages.com.br/belem/centro-cultural-banco-da-amazonia/expedicao-amazonia/), Roberto Burle Marx. Centro Cultural Banco da Amazônia, Avenida Presidente Vargas, 800, Campina. Até 24 de janeiro de 2027.
 - [Lágrimas de São Pedro](https://vernissages.com.br/belem/caixa-cultural-belem/lagrimas-de-sao-pedro/), Vinícius S.A.. Caixa Cultural Belém, Avenida Marechal Hermes, Armazém 6A, Reduto. Até 24 de janeiro de 2027.
 - [Arte Pará 2026](https://vernissages.com.br/belem/museu-do-estado-do-para/arte-para-2026/). Museu do Estado do Pará, Praça Dom Pedro II, Cidade Velha. Até 30 de janeiro de 2027.
-- [Fluxos](https://vernissages.com.br/belem/centro-cultural-banco-da-amazonia/fluxos/), Miguel Chikaoka. Centro Cultural Banco da Amazônia, Avenida Presidente Vargas, 800, Campina. Término não divulgado.
+- [Fluxos](https://vernissages.com.br/belem/centro-cultural-banco-da-amazonia/fluxos/), Miguel Chikaoka. Centro Cultural Banco da Amazônia, Avenida Presidente Vargas, 800, Campina. Até 14 de fevereiro de 2027.
 
 ## São Luís (2)
 
