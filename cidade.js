@@ -47,7 +47,6 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     T(/<span class="lg" role="group"[\s\S]*?<\/span>/g, '');
     T('Galerias, aberturas e roteiros de arte em São Paulo', `Galerias, museus e exposições ${em}`); T('Exposições em São Paulo, todo dia.', `Exposições ${emc}, todo dia.`); T("', São Paulo')", `', ${c.n}')`); T(/ O estudo FGV\/ArteRef[\s\S]*?não foi publicada\./, ''); T('Principais galerias ativas verificadas e espaços institucionais.', 'Galerias e espaços institucionais verificados.'); T(/ Endereços marcados com ~ são aproximados; confirme/, ' Confirme'); T('https://vernissagessp.com.br/\'', `${SITE}${url}'`); T("' · Zona '", "' · '");
     if (nome.length > 15) T('title="Voltar ao topo">Vernissages SP</b>', `title="Voltar ao topo">${curto}</b>`); /* nome comprido não cabe na barra do celular */
-    T(/<(span|div)[^>]*id="visits"[\s\S]*?<\/\1>/, '');
     T('Vernissages SP', nome, 1); T('VERNISSAGES SP', nome.toUpperCase(), 1); T('href="/limpar.html"', 'href="/"');
     /* datas: o que a casa não divulgou aparece como não divulgado */
     T("if(e.ini>HOJE) return 'opening';", "if(e.sai&&e.sai<HOJE) return 'past';if(e.ini>HOJE) return 'opening';"); T('const datasE=e=>', 'const datasE=e=>e.ql?e.ql.toLowerCase():'); T("const tagE=e=>", "const tagE=e=>e.ql&&e.st!=='opening'?e.ql:"); T('ini:e.ini,fim:e.fim,auto:true', 'ini:e.ql&&e.fim?0:e.ini,fim:e.fim,auto:true');
@@ -69,7 +68,6 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     const z = Math.min(13.6, Math.max(10.4, Math.log2(360 / (r * 2.9))));
     /* no computador o painel cobre a direita: o miolo da cidade vai um pouco para a esquerda */
     T('center:[-46.645,-23.555],zoom:12.2', `center:[${lo.toFixed(4)}+(innerWidth>900?innerWidth*.13*${(360 / (512 * 2 ** z)).toFixed(8)}:0),${la.toFixed(4)}],zoom:${z.toFixed(1)}`);
-    T(/\/\* contador de visitas \(Abacus[\s\S]*?\.catch\(\(\)=>\{\}\);\}/, '');
     if (mostras.length < 6) T('</head>', PEQUENA + '</head>');
     return h;
   };
