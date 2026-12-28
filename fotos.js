@@ -4,7 +4,7 @@ const D = JSON.parse(fs.readFileSync('dados.json', 'utf8')), slug = t => t.norma
 (async () => {
   for (const m of D.mostras) {
     if (!m.f) continue;
-    const nome = slug(m.t) + '-' + m.v, b = await sharp(path.join(process.argv[2], m.f)).rotate().toBuffer();
+    const nome = slug(m.t) + '-' + m.v, b = await sharp(path.resolve(process.argv[2], m.f)).rotate().toBuffer();
     const g = await sharp(b).resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(`img/${nome}.webp`);
     await sharp(b).resize({ width: 760, height: 760, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(`img/${nome}-p.webp`);
     m.img = nome; m.w = g.width; m.h = g.height; delete m.f;

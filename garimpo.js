@@ -35,6 +35,21 @@ function dasartes(h) {
     return { casa: p.slice(1).join('|').trim(), t: p[0].trim(), onde: (uf.filter(x => x[0] < m.index).at(-1) || [])[1] || '', ini: iso(d[0]), fim: iso(d[1]), u: m[1] };
   }).filter(m => m.t && m.fim && !vi.has(m.u) && vi.add(m.u));
 }
+/* agenda da ARTE!Brasileiros: cada evento traz um bloco de dados com nome, começo, fim, endereço e foto */
+const COMECO = /^(?:exposi[çc][ãa]o|mostra|instala[çc][ãa]o)(?: individual| coletiva| permanente| imersiva)?\s*[:"“]?\s*/i;
+const doBrasil = o => / - [A-Z]{2}\b|— [A-Z]{2}\b|, [A-Z]{2}\b|\bbrasil\b/i.test(o) && !/m[ée]xico|germany|portugal|usa|france|italia/i.test(o);
+function brasileiros(h) {
+  const dec = s => s.replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&amp;/g, '&'), vi = new Set(), L = [];
+  for (const m of h.matchAll(/"@id": "event_\d+_\d+",([\s\S]*?)<\/script>/g)) {
+    const b = m[1], g = (k, x = b) => dec((x.match(new RegExp('"' + k + '":\\s*"([^"]*)"')) || [])[1] || '').trim(), iso = s => { const x = s.match(/(\d{4})-(\d+)-(\d+)/); return x ? x[1] + '-' + x[2].padStart(2, '0') + '-' + x[3].padStart(2, '0') : ''; };
+    const l = b.slice(b.indexOf('"location"')), u = g('url'); if (!u || vi.has(u)) continue; vi.add(u);
+    const nome = g('name').replace(COMECO, ''), q = nome.match(/^(.+?)["”]\s*,?\s*de (.+)$/);
+    L.push({ casa: g('name', l), t: (q ? q[1] : nome).replace(/["”]\s*$/, '').replace(/^["“]/, '').trim(), ...(q ? { a: q[2].trim() } : {}), onde: g('streetAddress', l), ini: iso(g('startDate')), fim: iso(g('endDate')), u, img: g('image') });
+  }
+  return L.filter(m => m.t && m.fim && doBrasil(m.onde));
+}
+/* exposições que os expositores da SP-Arte publicam no site da feira */
+const sparte = j => (j.exhibitions || []).map(m => { const iso = s => (s || '').split('/').reverse().join('-'), p = (m.name_pt || '').split(/:\s+/); return { casa: (m.local || '').split(/ — |, /)[0], t: m.name_pt || '', ...(p.length === 2 ? { a: p[0] } : {}), onde: m.local || '', ini: iso(m.date_init), fim: iso(m.date_end), u: 'https://www.sp-arte.com/exposicoes/' + m.slug_pt }; }).filter(m => m.t && /^\d{4}-/.test(m.fim));
 /* já temos: título parecido na mesma cidade, ou o nome do artista numa mostra que acaba no mesmo dia */
 const lso = s => R.norm(s || '').replace(/[^a-z0-9]+/g, ' ').trim();
 function temos(base, m, cidade) {
@@ -43,7 +58,7 @@ function temos(base, m, cidade) {
 /* o que o buscador traz e não é mostra: palco, cinema, sobra de página, endereço no lugar do nome */
 const LIXO = /\b(?:teatr|cinema|filmes?\b|espet[áa]cul|m[úu]sica no museu|oficina|curso|palestra|recesso|calend[áa]rio|selecione|fornecido por|f[óo]rum|visita mediada|educativo|pres[ée]pio)|^(?:rua|avenida|av\.|pra[çc]a) .*\d|^(?:google|window|the other|artistas?|exposi[çc](?:ão|ões)|\d+ obras)$/i, SITELIXO = /google\.com|joomlic|ingressosccbb|\/(?:cinema|teatro|cenicas|musica)-|\/wp-content\//i;
 const lixo = m => LIXO.test(m.t) || SITELIXO.test(m.u);
-module.exports = { periodo, artrio, mesma, dasartes, temos, lixo };
+module.exports = { brasileiros, sparte, periodo, artrio, mesma, dasartes, temos, lixo };
 if (require.main === module) (async () => {
   const D = JSON.parse(fs.readFileSync('dados.json', 'utf8')), cid = Object.fromEntries(D.casas.map(k => [k.id, k.c])), tudo = D.mostras.map(m => ({ t: m.t, a: [m.a, m.ar].filter(Boolean).join(' '), fim: m.fim, c: cid[m.v] })); try { tudo.push(...JSON.parse(fs.readFileSync('sp.json', 'utf8')).l.map(m => ({ t: m.t, a: m.a, fim: m.fim, c: 'sao-paulo' }))); } catch (e) { /* sem SP hoje */ }
   const tem = (m, c) => temos(tudo, m, c), achados = [], lote = { mostras: [] };
@@ -54,10 +69,11 @@ if (require.main === module) (async () => {
     for (const m of artrio(await r.text(), HOJE)) { if (vi.has(m.u) || tem(m)) continue; vi.add(m.u); if (/s[aã]o paulo/i.test(m.onde)) continue;
       const k = D.casas.find(k => mesma(k, m.onde)); if (k) lote.mostras.push({ v: k.id, t: m.t, a: m.a, ini: m.ini, fim: m.fim, u: m.u }); else achados.push({ de: 'ArtRio', ...m }); }
   } catch (e) { console.log('ArtRio:', e.message); } }
-  try {
-    const r = await fetch('https://dasartes.com.br/agenda/', { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error('HTTP ' + r.status);
-    for (const m of dasartes(await r.text())) if (m.fim >= HOJE && !tem(m) && !lixo(m)) achados.push({ de: 'Dasartes', certo: 1, ...m });
-  } catch (e) { console.log('Dasartes:', e.message); }
+  for (const [de, u, le] of [['Dasartes', 'https://dasartes.com.br/agenda/', dasartes], ['ARTE!Brasileiros', 'https://artebrasileiros.com.br/agenda/', brasileiros], ['SP-Arte', 'https://www.sp-arte.com/get/exhibition', x => sparte(JSON.parse(x))]]) try {
+    if (!await R.permitido(u)) throw new Error('robots.txt não deixa');
+    const r = await fetch(u, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const l = le(await r.text()), novas = l.filter(m => m.fim >= HOJE && !tem(m) && !lixo(m) && !achados.some(x => R.mesmoTitulo(x.t, m.t) && x.fim === m.fim)); novas.forEach(m => achados.push({ de, certo: 1, ...m })); console.log(de + ': ' + l.length + ' na agenda, ' + novas.length + ' que não temos');
+  } catch (e) { console.log(de + ':', e.message); }
   const jor = path.join(require('os').tmpdir(), 'jornais-' + process.pid + '.json');
   try { console.log(execFileSync(process.execPath, [path.join(__dirname, 'jornais.js'), jor, '60'], { env: { ...process.env, SP_LOCAL: SP } }).toString().trim());
     for (const m of JSON.parse(fs.readFileSync(jor, 'utf8'))) if (!tem(m, m.cidade) && !lixo(m) && !achados.some(x => R.mesmoTitulo(x.t, m.t))) achados.push(m);

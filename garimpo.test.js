@@ -1,4 +1,4 @@
-const a = require('assert'), { periodo, artrio, mesma, dasartes, temos, lixo } = require('./garimpo.js'), H = '2026-12-26';
+const a = require('assert'), { brasileiros, sparte, periodo, artrio, mesma, dasartes, temos, lixo } = require('./garimpo.js'), H = '2026-12-26';
 a.deepEqual(periodo('15.DEC - 21.FEB', H), { ini: '2026-12-15', fim: '2027-02-21' });
 a.deepEqual(periodo('14.JAN - 31.JAN', H), { ini: '2027-01-14', fim: '2027-01-31' });
 a.deepEqual(periodo('03.OCT - 30.DEC', H), { ini: '2026-10-03', fim: '2026-12-30' }); a.equal(periodo('15.DEC', H), null);
@@ -10,4 +10,7 @@ a.deepEqual(dasartes(c), [{ casa: 'Cerrado Galeria', t: 'Flavio Lima', onde: 'Go
 const B = [{ t: 'Arte em Movimento', a: 'Juarez Machado', fim: '2027-01-31', c: 'florianopolis' }, { t: 'Pedra, papel e tesouro', a: 'Flavio Lima', fim: '2027-02-20', c: 'goiania' }];
 a(!temos(B, { t: 'Estuário em Movimento', fim: '2027-01-14' }, 'aracaju')); a(temos(B, { t: 'Arte em Movimento', fim: '2027-01-31' }, 'florianopolis')); a(temos(B, { t: 'Flavio Lima', fim: '2027-02-20' })); a(!temos(B, { t: 'Flavio Lima', fim: '2027-05-20' }));
 a(lixo({ t: 'Magic Meryl', u: 'https://ingressosccbb.com.br/cinema-x' })); a(lixo({ t: 'Praça da Liberdade, 640, Savassi', u: 'https://x.org/' })); a(!lixo({ t: 'Corda Bamba', u: 'https://x.org/a' }));
+const ev = '"@id": "event_1_0","name": "Exposição &quot;Do alto da pedra&quot; de Sergio Lucena","url": "https://artebrasileiros.com.br/evento/x/","startDate": "2026-11-18T10:00","endDate": "2027-1-16T18:00","image":"i.jpg","location":[{"name":"Simões de Assis","address":{"streetAddress":"Alameda Lorena, 2050, São Paulo - SP"}}]</script>';
+a.deepEqual(brasileiros(ev), [{ casa: 'Simões de Assis', t: 'Do alto da pedra', a: 'Sergio Lucena', onde: 'Alameda Lorena, 2050, São Paulo - SP', ini: '2026-11-18', fim: '2027-01-16', u: 'https://artebrasileiros.com.br/evento/x/', img: 'i.jpg' }]); a.equal(brasileiros(ev.replace('São Paulo - SP', 'Sindelfingen, Germany')).length, 0);
+a.equal(sparte({ exhibitions: [{ name_pt: 'Ana: Mar', slug_pt: 'ana-mar', date_init: '27/11/2026', date_end: '04/04/2027', local: 'MASP, Av. Paulista' }] })[0].fim, '2027-04-04');
 console.log('garimpo: ok');
