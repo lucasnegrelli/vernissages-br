@@ -26,7 +26,8 @@
 {"s":"campinas","n":"Campinas","uf":"SP","ll":[-22.906,-47.06],"z":12,"lado":"d"},
 {"s":"santos","n":"Santos","uf":"SP","ll":[-23.968,-46.328],"z":13,"lado":"d"},
 {"s":"ribeirao-preto","n":"Ribeirão Preto","uf":"SP","ll":[-21.19,-47.81],"z":13,"lado":"d"},
-{"s":"campina-grande","n":"Campina Grande","uf":"PB","ll":[-7.224,-35.877],"z":13,"lado":"d"}
+{"s":"campina-grande","n":"Campina Grande","uf":"PB","ll":[-7.224,-35.877],"z":13,"lado":"d"},
+{"s":"palmas","n":"Palmas","uf":"TO","ll":[-10.184,-48.333],"z":12,"lado":"d"}
 ],
 "casas":[
 {"id":"mar","ler":"https://museudeartedorio.org.br/exposicoes/atuais/","c":"rio-de-janeiro","n":"Museu de Arte do Rio","end":"Praça Mauá, 5, Centro","ll":[-22.8964,-43.18182],"site":"https://museudeartedorio.org.br/"},
@@ -188,7 +189,16 @@
 {"id":"maccg","c":"campina-grande","n":"Museu de Arte e Ciência de Campina Grande","end":"Rua João Lélis, 581, Catolé","ll":[-7.23123,-35.874],"site":"https://museumaccg.org.br/"},
 {"id":"macgo","c":"goiania","n":"MAC Goiás","end":"Centro Cultural Oscar Niemeyer, Residencial Alphaville Flamboyant","ll":[-16.71113,-49.22848],"site":"https://goias.gov.br/cultura/"},
 {"id":"decurators","gal":1,"c":"brasilia","n":"DeCurators","end":"CLN 412, Bloco C, Sala 12, Asa Norte","ll":[-15.74734,-47.88234]},
-{"id":"caixace","c":"fortaleza","n":"Caixa Cultural Fortaleza","end":"Avenida Pessoa Anta, 287, Praia de Iracema","ll":[-3.7206,-38.52047],"site":"https://www.instagram.com/caixaculturalfortaleza/"}
+{"id":"caixace","c":"fortaleza","n":"Caixa Cultural Fortaleza","end":"Avenida Pessoa Anta, 287, Praia de Iracema","ll":[-3.7206,-38.52047],"site":"https://www.instagram.com/caixaculturalfortaleza/"},
+{"id":"cora","c":"goiania","n":"Vila Cultural Cora Coralina","end":"Rua 23, esquina com Rua 3, Setor Central","ll":[-16.67686,-49.2614],"site":"https://goias.gov.br/cultura/"},
+{"id":"leoromano","c":"goiania","n":"Galeria Léo Romano","end":"Rua 132, 503, Setor Sul","ll":[-16.69058,-49.25956],"gal":1},
+{"id":"oto","c":"brasilia","n":"Galeria de Arte Oto Reifschneider","end":"CLN 302, Bloco E, Loja 41, Asa Norte","ll":[-15.78109,-47.88682],"gal":1},
+{"id":"cal","c":"brasilia","n":"Casa da Cultura da América Latina","end":"SCS Quadra 4, Bloco A, 170, Edifício Anápolis","ll":[-15.79714,-47.88853]},
+{"id":"folclore","c":"rio-de-janeiro","n":"Museu de Folclore Edison Carneiro","end":"Rua do Catete, 179, Catete","ll":[-22.92658,-43.17634]},
+{"id":"ferrao","c":"salvador","n":"Solar Ferrão","end":"Rua Gregório de Matos, 45, Pelourinho","ll":[-12.97242,-38.50825]},
+{"id":"bell","c":"florianopolis","n":"Sala Lindolf Bell","end":"Avenida Governador Irineu Bornhausen, 5600, Agronômica","ll":[-27.5778,-48.52585]},
+{"id":"sescpalmas","c":"palmas","n":"Galeria de Artes Sesc Palmas","end":"502 Norte, Avenida LO-16","ll":[-10.16071,-48.32115]},
+{"id":"caixapa","c":"belem","n":"Caixa Cultural Belém","end":"Avenida Marechal Hermes, Armazém 6A, Reduto","ll":[-1.44392,-48.49541]}
 ],
 "mostras":[
 {"v":"mar","t":"Nossa Vida Bantu","ini":"2025-05-31","fim":"2027-02-28","u":"https://museudeartedorio.org.br/programacao/nossa-vida-bantu/","img":"nossa-vida-bantu-mar","w":1600,"h":1321,"cor":[1,0.51,0.06]},
@@ -428,5 +438,16 @@
 {"v":"dragao","t":"Arraias nadando no céu","a":"Kulumym-Açu","ini":"2026-11-07","u":"https://mais.opovo.com.br/jornal/vidaearte/2026/10/27/exposicao-gratuita-sobre-arraias-une-multiplas-linguagens-no-mac.html"},
 {"v":"dragao","t":"Livre pra Caralho","a":"Blecaute","ini":"2026-11-07","u":"https://mais.opovo.com.br/jornal/vidaearte/2026/11/05/cinco-artistas-cearenses-reunidos-em-mostra-gratuita-sobre-fortaleza.html"},
 {"v":"dragao","t":"Arquivo Vivo: A Pintura dos Vaga-Lumes","a":"Sabyne Cavalcanti","ini":"2026-11-07","u":"https://mais.opovo.com.br/jornal/vidaearte/2026/11/05/cinco-artistas-cearenses-reunidos-em-mostra-gratuita-sobre-fortaleza.html"},
-{"v":"dragao","t":"Práticas do Mistério","a":"Marcos Martins, Ziel Karapotó","u":"https://www.opovo.com.br/noticias/especialpublicitario/culturaemmovimento/2026/12/25/arte-em-movimento-confira-dicas-de-exposicoes-gratuitas-para-visitar-em-fortaleza.html"}
+{"v":"dragao","t":"Práticas do Mistério","a":"Marcos Martins, Ziel Karapotó","u":"https://www.opovo.com.br/noticias/especialpublicitario/culturaemmovimento/2026/12/25/arte-em-movimento-confira-dicas-de-exposicoes-gratuitas-para-visitar-em-fortaleza.html"},
+{"v":"cora","t":"REVER: imagem e reflexão","a":"Vik Muniz","ini":"2026-10-06","fim":"2027-01-31","u":"https://goias.gov.br/cultura/vila-cultural-cora-coralina-abre-tres-exposicoes-simultaneas-a-partir-de-6-de-outubro/"},
+{"v":"cora","t":"Das paisagens, dessas que vêm aos lábios","a":"Anália Moraes, Maria Andrade e Raquel Garbelotti","ini":"2026-10-06","fim":"2027-01-31","u":"https://goias.gov.br/cultura/vila-cultural-cora-coralina-abre-tres-exposicoes-simultaneas-a-partir-de-6-de-outubro/"},
+{"v":"leoromano","t":"Dinheiro Vivo","a":"Vik Muniz","ini":"2026-10-06","fim":"2027-01-31","u":"https://ohoje.com/2026/10/06/obras-de-vik-muniz-chegam-a-goiania-com-a-exposicao-dinheiro-vivo/","img":"dinheiro-vivo-leoromano","w":548,"h":622,"cor":[1,0.64,0.06]},
+{"v":"oto","t":"Octávio Araújo Centenário","a":"Octávio Araújo","ini":"2026-11-20","fim":"2027-01-20","u":"https://www.correiobraziliense.com.br/divirtasemais/2026/11/7540494-surreal-e-detalhista-gravuras-de-octavio-araujo-exploram-mundo-curioso.html","img":"octavio-araujo-centenario-oto","w":675,"h":450,"cor":null},
+{"v":"cal","t":"Foto Central: Território da Fotografia no DF e Entorno","ini":"2026-11-19","fim":"2027-02-12","u":"https://www.correiobraziliense.com.br/divirtasemais/2026/11/7538287-fotografia-historica-e-contemporanea-de-brasilia-ganha-exposicao-na-cal.html","img":"foto-central-territorio-da-fotografia-no-df-e-ento-cal","w":675,"h":450,"cor":[1,0.35,0.06]},
+{"v":"folclore","t":"Entre Mares, Rios e Florestas: Ofícios Quilombolas no Pará e no Maranhão","fim":"2027-08-27","u":"https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/exposicao-no-rio-traz-historia-de-quilombos-do-para-e-do-maranhao","img":"entre-mares-rios-e-florestas-oficios-quilombolas-n-folclore","w":1600,"h":800,"cor":[1,0.43,0.06]},
+{"v":"mepe","t":"Ancestralidade em Matriz: Orixás","a":"Marisa Varella","ini":"2026-12-10","fim":"2027-01-17","u":"https://revistacontinente.com.br/secoes/artes-visuais/artista-plastica-marisa-varella-doa-27-litogravuras-ao-mepe","img":"ancestralidade-em-matriz-orixas-mepe","w":1220,"h":1024,"cor":null},
+{"v":"ferrao","t":"Estirão de Légua","a":"Zulmí Nascimento","fim":"2027-02-04","u":"http://www.ba.gov.br/ipac/noticias/2026-12/10153/museus-do-estado-divulgam-programacao-semanal-e-horarios-especiais-de-fim-de"},
+{"v":"bell","t":"Raízes e Reflexos: a Arte de Santa Catarina","ini":"2026-11-10","fim":"2027-01-28","u":"https://cultura.sc.gov.br/noticias/1419-noticias-lindolf-bell/26637-exposicao-raizes-e-reflexos-a-arte-de-santa-catarina-chega-a-segunda-edicao-no-cic"},
+{"v":"sescpalmas","t":"Resíduo Capital","a":"Cláudio Montanari, Léo Perotto e Rogério Koehler","ini":"2026-12-04","fim":"2027-01-28","u":"https://conexaoto.com.br/2026/11/27/galeria-de-artes-do-sesc-em-palmas-recebe-exposicao-coletiva-residuo-capital"},
+{"v":"caixapa","t":"Lágrimas de São Pedro","a":"Vinícius S.A.","fim":"2027-01-24","u":"https://diariodopara.com.br/belem/exposicao-lagrimas-de-sao-pedro-chega-a-belem-com-chuva-de-7-mil-gotas/","ini":"2026-10-07","img":"lagrimas-de-sao-pedro-caixapa","w":1140,"h":768,"cor":[0.06,0.61,1]}
 ]}

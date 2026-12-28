@@ -2,7 +2,8 @@
 /* garimpo.js — a ronda diária por mostra nova fora de São Paulo. Só regra, sem IA.
    1. Lê a agenda da ArtRio (Rio, RS, BA e interior).
    2. Roda o buscador.js nos sites das casas do cadastro e de buscar.json (casas que ainda não temos).
-   3. Tira o que já está no ar, aqui ou em São Paulo, e guarda o resto em achados.json, para conferir foto e endereço.
+   3. Lê a agenda da Dasartes (uma página só por dia: o site pede um minuto entre leituras) e as notícias de jornais.json.
+   4. Tira o que já está no ar, aqui ou em São Paulo, e guarda o resto em achados.json, para conferir foto e endereço.
    Entra sozinha no cadastro só a mostra da ArtRio em casa que já temos, no mesmo endereço, com começo e fim. Vai sem foto.
    Uso: node garimpo.js [segundos]     (SP_LOCAL = pasta do vernissages-sp) */
 'use strict';
@@ -25,27 +26,52 @@ function artrio(h, hoje) {
 }
 /* mesma casa: a rua e o número do nosso cadastro aparecem no endereço da ArtRio */
 const mesma = (k, onde) => { const e = R.norm(k.end).match(/^(?:rua|avenida|av|praca|estrada|largo)\.?\s+(.+?),\s*(\d+)/), o = R.norm(onde).replace(/[.,]/g, ' ').replace(/\s+/g, ' '); return !!e && o.includes(e[1].split(' ').slice(-1)[0]) && new RegExp('\\b' + e[2] + '\\b').test(o); };
-module.exports = { periodo, artrio, mesma };
+/* agenda da Dasartes: cada cartão traz "Mostra | Casa", as datas e o estado. Às vezes a "mostra" é só o nome do artista. */
+function dasartes(h) {
+  const dec = s => s.replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim(), iso = s => { const m = (s || '').match(/(\d\d)\/(\d\d)\/(\d\d)/); return m ? `20${m[3]}-${m[2]}-${m[1]}` : ''; };
+  const uf = [...h.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(m => [m.index, m[1].replace(/<[^>]+>/g, '').trim()]), vi = new Set();
+  return [...h.matchAll(/<div class="post-box[^"]*">\s*<a href="([^"]+\/agenda\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(m => {
+    const p = dec((m[2].match(/<h1>([\s\S]*?)<\/h1>/) || [])[1] || '').split('|'), d = ((m[2].match(/<strong>([^<]+)/) || [])[1] || '').split('à');
+    return { casa: p.slice(1).join('|').trim(), t: p[0].trim(), onde: (uf.filter(x => x[0] < m.index).at(-1) || [])[1] || '', ini: iso(d[0]), fim: iso(d[1]), u: m[1] };
+  }).filter(m => m.t && m.fim && !vi.has(m.u) && vi.add(m.u));
+}
+/* já temos: título parecido na mesma cidade, ou o nome do artista numa mostra que acaba no mesmo dia */
+const lso = s => R.norm(s || '').replace(/[^a-z0-9]+/g, ' ').trim();
+function temos(base, m, cidade) {
+  const n = lso(m.t); return base.some(x => (!cidade || !x.c || x.c === cidade) && (R.mesmoTitulo(x.t, m.t) && (cidade && x.c || !m.fim || !x.fim || x.fim === m.fim) || m.fim && x.fim === m.fim && n.length > 5 && (' ' + lso(x.t + ' ' + (x.a || '')) + ' ').includes(' ' + n + ' ')));
+}
+/* o que o buscador traz e não é mostra: palco, cinema, sobra de página, endereço no lugar do nome */
+const LIXO = /\b(?:teatr|cinema|filmes?\b|espet[áa]cul|m[úu]sica no museu|oficina|curso|palestra|recesso|calend[áa]rio|selecione|fornecido por|f[óo]rum|visita mediada|educativo|pres[ée]pio)|^(?:rua|avenida|av\.|pra[çc]a) .*\d|^(?:google|window|the other|artistas?|exposi[çc](?:ão|ões)|\d+ obras)$/i, SITELIXO = /google\.com|joomlic|ingressosccbb|\/(?:cinema|teatro|cenicas|musica)-|\/wp-content\//i;
+const lixo = m => LIXO.test(m.t) || SITELIXO.test(m.u);
+module.exports = { periodo, artrio, mesma, dasartes, temos, lixo };
 if (require.main === module) (async () => {
-  const D = JSON.parse(fs.readFileSync('dados.json', 'utf8')), tudo = D.mostras.map(m => m.t); try { tudo.push(...JSON.parse(fs.readFileSync('sp.json', 'utf8')).l.map(m => m.t)); } catch (e) { /* sem SP hoje */ }
-  const tem = t => tudo.some(x => R.mesmoTitulo(x, t)), achados = [], lote = { mostras: [] };
+  const D = JSON.parse(fs.readFileSync('dados.json', 'utf8')), cid = Object.fromEntries(D.casas.map(k => [k.id, k.c])), tudo = D.mostras.map(m => ({ t: m.t, a: [m.a, m.ar].filter(Boolean).join(' '), fim: m.fim, c: cid[m.v] })); try { tudo.push(...JSON.parse(fs.readFileSync('sp.json', 'utf8')).l.map(m => ({ t: m.t, a: m.a, fim: m.fim, c: 'sao-paulo' }))); } catch (e) { /* sem SP hoje */ }
+  const tem = (m, c) => temos(tudo, m, c), achados = [], lote = { mostras: [] };
   const m0 = new Date(HOJE + 'T12:00:00Z'), m1 = new Date(m0); m1.setUTCMonth(m1.getUTCMonth() + 1, 1); const vi = new Set();
   for (const d of [m0, m1]) for (const uf of ['', '&cf_newsletter_local=RJ']) { try {
     const u = `https://artrio.com/agenda-cultural?year=${d.getUTCFullYear()}&month=${d.getUTCMonth() + 1}${uf}`; if (!await R.permitido(u)) break;
     const r = await fetch(u, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('HTTP ' + r.status);
-    for (const m of artrio(await r.text(), HOJE)) { if (vi.has(m.u) || tem(m.t)) continue; vi.add(m.u); if (/s[aã]o paulo/i.test(m.onde)) continue;
+    for (const m of artrio(await r.text(), HOJE)) { if (vi.has(m.u) || tem(m)) continue; vi.add(m.u); if (/s[aã]o paulo/i.test(m.onde)) continue;
       const k = D.casas.find(k => mesma(k, m.onde)); if (k) lote.mostras.push({ v: k.id, t: m.t, a: m.a, ini: m.ini, fim: m.fim, u: m.u }); else achados.push({ de: 'ArtRio', ...m }); }
   } catch (e) { console.log('ArtRio:', e.message); } }
+  try {
+    const r = await fetch('https://dasartes.com.br/agenda/', { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error('HTTP ' + r.status);
+    for (const m of dasartes(await r.text())) if (m.fim >= HOJE && !tem(m) && !lixo(m)) achados.push({ de: 'Dasartes', certo: 1, ...m });
+  } catch (e) { console.log('Dasartes:', e.message); }
+  const jor = path.join(require('os').tmpdir(), 'jornais-' + process.pid + '.json');
+  try { console.log(execFileSync(process.execPath, [path.join(__dirname, 'jornais.js'), jor, '60'], { env: { ...process.env, SP_LOCAL: SP } }).toString().trim());
+    for (const m of JSON.parse(fs.readFileSync(jor, 'utf8'))) if (!tem(m, m.cidade) && !lixo(m) && !achados.some(x => R.mesmoTitulo(x.t, m.t))) achados.push(m);
+  } catch (e) { console.log('jornais:', e.message.split('\n')[0]); }
   const doms = new Set(), casas = [...D.casas.map(c => ({ k: c.id, n: c.n, c: c.c, site: c.site, ler: c.ler })), ...JSON.parse(fs.readFileSync('buscar.json', 'utf8'))].filter(c => { if (!c.site || /instagram|linktr|facebook/.test(c.site)) return false; const d = c.ler || new URL(c.site).hostname; return !doms.has(d) && doms.add(d); });
   const tmp = path.join(require('os').tmpdir(), 'garimpo-' + process.pid); fs.writeFileSync(tmp + '-e.json', JSON.stringify(casas));
   try { console.log(execFileSync(process.execPath, [path.join(__dirname, 'buscador.js'), tmp + '-e.json', tmp + '-s.json', process.argv[2] || '240'], { env: { ...process.env, SP_LOCAL: SP } }).toString().trim());
-    for (const c of JSON.parse(fs.readFileSync(tmp + '-s.json', 'utf8'))) for (const m of c.m) if (m.t && !tem(m.t) && !achados.some(x => R.mesmoTitulo(x.t, m.t))) achados.push({ de: c.n, cidade: c.c, t: m.t, ini: m.ini, fim: m.fim, u: m.u, ...(m.a ? { a: m.a } : {}), ...(m.ini && m.fim && !m.ded ? { certo: 1 } : {}), ...(m.sd ? { semdata: 1 } : {}), ...(m.ded ? { ano: 'deduzido' } : {}) }); } catch (e) { console.log('buscador:', e.message.slice(0, 200)); }
+    for (const c of JSON.parse(fs.readFileSync(tmp + '-s.json', 'utf8'))) for (const m of c.m) if (m.t && !lixo(m) && !tem(m, c.c) && !achados.some(x => R.mesmoTitulo(x.t, m.t))) achados.push({ de: c.n, cidade: c.c, t: m.t, ini: m.ini, fim: m.fim, u: m.u, ...(m.a ? { a: m.a } : {}), ...(m.ini && m.fim && !m.ded ? { certo: 1 } : {}), ...(m.sd ? { semdata: 1 } : {}), ...(m.ded ? { ano: 'deduzido' } : {}) }); } catch (e) { console.log('buscador:', e.message.slice(0, 200)); }
   const r = importa(D, lote, HOJE), lin = l => l.map(x => JSON.stringify(x)).join(',\n');
   if (r.mostras) fs.writeFileSync('dados.json', `{\n"cidades":[\n${lin(D.cidades)}\n],\n"casas":[\n${lin(D.casas)}\n],\n"mostras":[\n${lin(D.mostras)}\n]}\n`);
   let V = []; try { V = JSON.parse(fs.readFileSync('achados.json', 'utf8')); } catch (e) { /* primeira ronda */ }
   const velho = new Map(V.map(x => [x.u + x.t, x])), fica = achados.map(x => ({ visto: (velho.get(x.u + x.t) || {}).visto || HOJE, ...((velho.get(x.u + x.t) || {}).nao ? { nao: 1 } : {}), ...x }));
   /* o que um site não respondeu hoje continua na lista até vencer; "nao": 1 marca o que já foi conferido e recusado */
-  V.forEach(x => { if (!fica.some(y => y.u === x.u && y.t === x.t) && (!x.fim || x.fim >= HOJE) && !tem(x.t)) fica.push(x); });
+  V.forEach(x => { if (!fica.some(y => y.u === x.u && y.t === x.t) && (!x.fim || x.fim >= HOJE) && !tem(x, x.cidade) && !lixo(x)) fica.push(x); });
   /* primeiro o que tem começo e fim escritos na página; por último o que veio sem data */
   const peso = x => (x.nao ? 9 : 0) + (x.certo ? 0 : x.semdata ? 2 : 1); fica.sort((x, y) => peso(x) - peso(y) || String(x.cidade || '').localeCompare(String(y.cidade || '')));
   fs.writeFileSync('achados.json', '[\n' + fica.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');

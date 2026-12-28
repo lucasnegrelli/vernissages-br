@@ -1,5 +1,5 @@
 name: garimpo
-# Todo dia, antes do site ser montado: lê a agenda da ArtRio e os sites das casas de fora de São Paulo. Sem IA.
+# Todo dia, antes do site ser montado: lê a agenda da ArtRio, a da Dasartes, as notícias dos jornais de jornais.json e os sites das casas de fora de São Paulo. Sem IA.
 # O que acha fica em achados.json para conferir foto e endereço; só entra sozinha mostra da ArtRio em casa que já temos.
 on:
   schedule: [{cron: '40 6 * * *'}]
@@ -9,14 +9,14 @@ concurrency: {group: site}
 jobs:
   ronda:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - name: Leitor de sites (mora no vernissages-sp)
         run: git clone -q --depth 1 --filter=blob:none --sparse https://github.com/lucasnegrelli/vernissages-sp "$RUNNER_TEMP/sp" && echo "SP_LOCAL=$RUNNER_TEMP/sp" >> "$GITHUB_ENV"
-      - run: for t in leitor garimpo importa; do node $t.test.js || exit 1; done
+      - run: for t in leitor garimpo importa jornais; do node $t.test.js || exit 1; done
       - run: node garimpo.js 300
       - name: Guardar
         run: |

@@ -1,0 +1,10 @@
+const a = require('assert'), J = require('./jornais.js');
+a(J.deArte('Exposição reúne obras de Antônio Poteiro')); a(!J.deArte('Exposição de carros antigos')); a(!J.deArte('Mostra de cinema francês')); a(!J.deArte('Vik Muniz leiloa quadro'));
+a.equal(J.fimDe('A visitação segue até 4 de abril, de graça.', '2026-11-26'), '2027-04-04'); a.equal(J.fimDe('em cartaz até o dia 14 de janeiro de 2027', '2026-12-10'), '2027-01-14');
+a.equal(J.fimDe('de 4 de dezembro de 2026 a 28 de janeiro de 2027', '2026-11-27'), '2027-01-28'); a.equal(J.fimDe('até 4 de abril', '', '2026-12-28'), ''); a.equal(J.fimDe('até 4 de abril de 2027', '', '2026-12-28'), '2027-04-04'); a.equal(J.fimDe('aberta das 9h às 17h', '2026-12-01'), '');
+a.equal(J.nomeDe('Goiânia recebe a exposição “A Invenção do Mundo”, de Poteiro. A mostra “A Invenção do Mundo” é grátis. “É lindo”, disse.'), 'A Invenção do Mundo'); a.equal(J.nomeDe('Sem nenhum nome'), '');
+a.equal(J.casaDe('no Museu de Arte de Goiânia', [{ id: 'mag', n: 'Museu de Arte de Goiânia' }, { id: 'x', n: 'Museu' }]).id, 'mag');
+const n = J.noticia('<meta property="article:published_time" content="2026-12-10T10:00"><article><h1>Mostra</h1><p>A exposição <em>Resíduo Capital</em> fica até 28 de janeiro.</p></article>', { u: 'u', t: 'Mostra' }, [], '2026-12-28'); a.equal(n.t, 'Resíduo Capital'); a.equal(n.fim, '2027-01-28');
+a.equal(J.noticia('<meta property="article:published_time" content="2025-12-10T10:00"><article>exposição “X Y Z” até 28 de janeiro</article>', { u: 'u', t: 'Mostra' }, [], '2026-12-28'), null);
+a.equal(J.intervalo('user-agent: *\ndisallow:\ncrawl-delay: 60'), 60); a.equal(J.intervalo('User-agent: outro\nCrawl-delay: 9\n\nUser-agent: *\nDisallow: /x'), 0);
+console.log('jornais: ok'); process.exit(0);
