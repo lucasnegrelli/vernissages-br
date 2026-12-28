@@ -4,6 +4,24 @@
 const fs = require('fs');
 const NOME = { 'rio-de-janeiro': ['RJ', 'no Rio de Janeiro', 'no Rio'], 'belo-horizonte': ['BH', 'em Belo Horizonte', 'em BH'], recife: ['Recife', 'no Recife', 'no Recife'] };
 const limpa = f => fs.readFileSync(f, 'utf8').replace(/\r/g, '');
+/* cidade com menos de seis mostras: o mesmo desenho, sem as seções que só fazem sentido com volume (números, filtros, lista de espaços).
+   O destaque não se repete na agenda, e as fotos dela vão de margem a margem na mesma altura */
+const PEQUENA = `<style>#tempo,#filtros,#espacos,#agenda .cab span,#agenda .cab .bt,.nav a[href="#espacos"],.barra-fixa a[href="#espacos"],.painel .info{display:none!important}
+#mapaCanvas{height:min(70svh,600px)!important;min-height:0!important}.painel{max-height:calc(min(70svh,600px) - 60px)!important;overflow:auto}#agenda{padding-top:clamp(48px,5vw,84px)}
+.hero:has(.capa) .fg{display:none!important}.hero:has(.capa){display:block;height:auto!important;min-height:0!important;padding-bottom:clamp(28px,3vw,48px)}
+.tambem{border:0!important;padding-top:0!important}.tambem ul{columns:auto!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 24px}.tambem li button,.tambem li b{font-size:clamp(19px,1.7vw,28px)!important;line-height:1.1;letter-spacing:-.03em}.tambem li span,.tambem li small{font-size:15px!important;letter-spacing:0;line-height:1.35}
+@media(min-width:801px){#grade{display:flex;gap:clamp(12px,1.4vw,24px)}#grade .item{flex:none;margin:0!important;padding:0!important;transform:none!important;max-width:none}#grade .rc{width:100%;max-width:none;aspect-ratio:auto}}</style>
+<script>addEventListener('DOMContentLoaded',function(){var A=document.getElementById('agenda');if(!A)return;
+function lim(s){return (s||'').toLowerCase().replace(/[^a-z0-9à-ú]+/g,'')}
+function f(){var h=document.querySelector('#hero h2'),n=lim(h&&h.textContent),g=document.getElementById('grade');if(!n)return;
+[].forEach.call(A.querySelectorAll('.item'),function(x){var y=x.querySelector('h3');if(y&&lim(y.textContent)===n)x.remove()});
+[].forEach.call(A.querySelectorAll('.tambem li'),function(x){var b=x.querySelector('b')||x;if(lim(b.textContent)===n)x.remove()});
+var c=A.querySelector('.cab h2');if(c&&c.textContent!=='Também em cartaz')c.textContent='Também em cartaz';
+var L=A.querySelector('.tambem');if(L){var q=L.querySelectorAll('li').length,s=L.querySelectorAll('h4 span')[1];if(!q)L.remove();else{if(s&&s.textContent!==''+q)s.textContent=q;if(!A.querySelector('.item'))L.querySelector('h4').style.display='none'}}
+A.style.display=A.querySelector('.item,.tambem li')?'':'none';
+if(!g||innerWidth<801)return;var I=[].slice.call(g.querySelectorAll('.item')),W=g.clientWidth,gap=parseFloat(getComputedStyle(g).columnGap)||20,r=I.map(function(x){var y=x.querySelector('.rc');return y?parseFloat(getComputedStyle(y).getPropertyValue('--ar'))||.8:.8}),t=r.reduce(function(a,b){return a+b},0),w=W-gap*(I.length-1),H=Math.min(w/t,innerHeight*.66);
+I.forEach(function(x,i){x.style.width=Math.floor(w*r[i]/t)+'px';var y=x.querySelector('.rc');if(y)y.style.height=H+'px'})}
+f();new MutationObserver(f).observe(A,{childList:true,subtree:true});addEventListener('resize',f);A.addEventListener('load',function(){setTimeout(f,60)},true)});</script>`;
 module.exports = ({ SITE, SP, hoje, esc, MES }) => {
   const M = limpa('molde/home-sp.txt'), J = x => JSON.stringify(x).replace(/</g, '\\u003c');
   return (c, casas, mostras, { desc, ld }) => {
@@ -52,6 +70,7 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     /* no computador o painel cobre a direita: o miolo da cidade vai um pouco para a esquerda */
     T('center:[-46.645,-23.555],zoom:12.2', `center:[${lo.toFixed(4)}+(innerWidth>900?innerWidth*.13*${(360 / (512 * 2 ** z)).toFixed(8)}:0),${la.toFixed(4)}],zoom:${z.toFixed(1)}`);
     T(/\/\* contador de visitas \(Abacus[\s\S]*?\.catch\(\(\)=>\{\}\);\}/, '');
+    if (mostras.length < 6) T('</head>', PEQUENA + '</head>');
     return h;
   };
 };
