@@ -1,6 +1,8 @@
 /* Gera o site nacional a partir de dados.json. Sem dependência e sem IA: node gerar.js
    Mostra que passou da data some sozinha. São Paulo vem do acervo público do Vernissages SP. */
 const fs = require('fs');
+/* formulário abre na própria página: nenhum link dele sai para o site de São Paulo */
+const grava = fs.writeFileSync; fs.writeFileSync = (f, h, ...r) => grava(f, /\.html$/.test(f) && typeof h === 'string' ? h.replace(/href="https:\/\/vernissagessp\.com\.br\/(?:en\/|es\/)?#divulgue"/g, 'href="#divulgue"') : h, ...r);
 const SITE = 'https://vernissages.com.br', SP = 'https://vernissagessp.com.br';
 const D = JSON.parse(fs.readFileSync('dados.json', 'utf8')), J = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
 const hoje = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
