@@ -22,8 +22,11 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     T('<script data-goatcounter', `<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter`); T('<script defer src="medir.js"></script>', `<script defer src="${SP}/medir.js"></script>`);
     T('src="logo.js"', 'src="/molde/logo.js"'); T('src="envio.js"', 'src="/molde/envio.js"'); T(/(["'(])fontes\//g, (_, a) => a + '/fontes/');
     /* textos e atalhos */
-    T(/ <a href="arquivo\.html">Acervo<\/a>|<a href="arquivo\.html">Acervo<\/a>/g, ''); T(/<a href="artistas\.html">Artistas<\/a>/g, '<a href="/artistas/">Artistas</a>'); T(/<a href="editais\.html">Editais<span[^>]*><\/span><\/a>/g, '<a href="/editais/">Editais</a>'); T('<a href="editais.html">Editais</a>', '<a href="/editais/">Editais</a>'); T('href="robo.html"', `href="${SP}/robo.html"`);
-    T(/<span class="lg" role="group"[\s\S]*?<\/span>/g, `<span class="lg"><a href="/#cidades">Outras cidades</a></span>`);
+    /* menu geral: igual ao de todas as páginas, com a cidade no primeiro item */
+    T(/\s*<a href="arquivo\.html">Acervo<\/a>/g, ''); T('https://vernissages.com.br/#cidades', '/#cidades', 1); T(/https:\/\/vernissages\.com\.br\/(artistas|editais|para-galerias|para-artistas)\/"/g, (_, p) => '/' + p + '/"');
+    T(/<a data-cidade href="[^"]*" aria-current="page">São Paulo<\/a>/, `<a data-cidade data-aqui href="${url}" aria-current="page">${c.n}</a>`); T('href="menu.css"', 'href="/menu.css"'); T('src="menu.js"', 'src="/menu.js"');
+    T('href="robo.html"', `href="${SP}/robo.html"`);
+    T(/<span class="lg" role="group"[\s\S]*?<\/span>/g, '');
     T('Galerias, aberturas e roteiros de arte em São Paulo', `Galerias, museus e exposições ${em}`); T('Exposições em São Paulo, todo dia.', `Exposições ${emc}, todo dia.`); T("', São Paulo')", `', ${c.n}')`); T(/ O estudo FGV\/ArteRef[\s\S]*?não foi publicada\./, ''); T('Principais galerias ativas verificadas e espaços institucionais.', 'Galerias e espaços institucionais verificados.'); T(/ Endereços marcados com ~ são aproximados; confirme/, ' Confirme'); T('https://vernissagessp.com.br/\'', `${SITE}${url}'`); T("' · Zona '", "' · '");
     if (nome.length > 15) T('title="Voltar ao topo">Vernissages SP</b>', `title="Voltar ao topo">${curto}</b>`); /* nome comprido não cabe na barra do celular */
     T(/<(span|div)[^>]*id="visits"[\s\S]*?<\/\1>/, '');
@@ -38,7 +41,7 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     T(/const casaLink=\(v,cls\)=>.*\n/, "const casaLink=(v,cls)=>v.pag?'<a class=\"'+(cls||'')+'\" style=\"color:inherit\" href=\"'+v.pag+'\">'+esc(v.name)+'</a>':'<span class=\"'+(cls||'')+'\">'+esc(v.name)+'</span>';\n");
     T(/endLink\(v(?:,'[^']*')?\)\+\(v\.b\?'(<span>, | · |, )'\+/g, x => x.replace('v.b?', 'v.b&&v.addr?')); 
     /* nome de artista leva para a página dele; #mostra-<título> (vindo da página do artista) abre a ficha da mostra */
-    T('function fichaArtista(name){', "function fichaArtista(name){\n  const s=sl(name); if(s&&!/^coletiva$| e outr[oa]s$/i.test(name)){location.href='/artistas/'+s+'/';return;}");
+    T(/  const s=name\.normalize[^\n]*\n/, "  const s=sl(name); if(s&&!/^coletiva$| e outr[oa]s$/i.test(name)){location.href='/artistas/'+s+'/';return;}\n");
     T('/* ================= MODAIS ================= */', "const sl=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,' e ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');\naddEventListener('load',()=>{const h=(location.hash.match(/^#mostra-(.+)/)||[])[1];if(!h)return;const e=expos.find(x=>sl(x.t)===h)||expos.find(x=>sl(x.t).startsWith(h));if(e)fichaMostra(e.k);});");
     /* o logo veste a mesma obra limpa e em alta da abertura da home; a folga em cima é para o acento não ser cortado */
     const LE = JSON.parse(fs.readFileSync('letra.json', 'utf8'))[c.s]; if (LE && casas.length && mostras.some(m => m.img === LE.img)) { T('carregaImgMarca(g);', `carregaImgMarca('/img/letra/${c.s}.webp');`); T('carregaImgMarca(null);', `carregaImgMarca('/img/letra/${c.s}.webp');`); }
@@ -48,7 +51,7 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     const z = Math.min(13.6, Math.max(10.4, Math.log2(360 / (r * 2.9))));
     /* no computador o painel cobre a direita: o miolo da cidade vai um pouco para a esquerda */
     T('center:[-46.645,-23.555],zoom:12.2', `center:[${lo.toFixed(4)}+(innerWidth>900?innerWidth*.13*${(360 / (512 * 2 ** z)).toFixed(8)}:0),${la.toFixed(4)}],zoom:${z.toFixed(1)}`);
-    T(/\/\* contador de visitas \(Abacus[\s\S]*?\.catch\(\(\)=>\{\}\);\}/, ''); T(/ poe\(\(D\.editais[\s\S]*?\.catch\(\(\)=>\{\}\);\}/, '}');
+    T(/\/\* contador de visitas \(Abacus[\s\S]*?\.catch\(\(\)=>\{\}\);\}/, '');
     return h;
   };
 };

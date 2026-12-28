@@ -21,42 +21,35 @@ const GLOBO = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" str
 
 const cidadeSP = require('./cidade.js')({ SITE, SP, hoje, esc, MES });
 const CSS = fs.readFileSync('estilo.css', 'utf8'), CSSN = fs.readFileSync('sistema.css', 'utf8');
-/* moldura do sistema novo: topo em dois grupos, menu do celular e o fim, no preto */
-const MENU = { pt: ['Menu', 'Fechar', 'Agenda', 'Serviços', 'Língua'], en: ['Menu', 'Close', 'Calendar', 'Services', 'Language'], es: ['Menú', 'Cerrar', 'Agenda', 'Servicios', 'Idioma'] };
-function moldura(L, { ling = '', marca = true, atual = '' } = {}) {
-  const px = L === 'pt' ? '' : L + '/', W = TOPO[L], U = MENU[L], a = (u, n) => `<a href="${u}"${atual && u.endsWith('/' + atual + '/') ? ' aria-current="page"' : ''}>${n}</a>`;
-  const um = [a(`/${px}#cidades`, W[0]), a(`/${px}artistas/`, W[1]), a(`/${px}editais/`, W[2])].join(''), dois = [a(`/${px}para-galerias/`, W[3]), a(`/${px}para-artistas/`, W[4])].join('') + `<a data-act="form" href="${SP}/${px}#divulgue">${W[5]}</a>`;
-  const li = ling === '' ? '' : `<span class="li" role="group" aria-label="${U[4]}">${LING.map(([l, p, h, n]) => `<a href="/${p}${ling === true ? '' : ling}" hreflang="${h}" lang="${h}" title="${n}"${l === L ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</span>`;
-  return { topo: `<header><nav aria-label="${U[2]}">${marca ? `<a class="ma" href="/${px}">Vernissages</a>` : ''}${um}</nav><nav aria-label="${U[3]}">${dois}${li}</nav><button type="button" class="ab">${U[0]}</button></header>`,
-    menu: `<dialog class="mn" aria-label="${U[0]}"><button type="button">${U[1]}</button><div class="g">${um}</div><div class="p">${dois}${li}</div></dialog>`,
+/* topo e fim de toda página feita aqui. O menu é o mesmo do vernissages-sp (menu.css e menu.js vêm de lá, por br/) */
+if (process.env.BR_LOCAL) for (const f of ['menu.css', 'menu.js']) if (fs.existsSync(process.env.BR_LOCAL + '/' + f)) fs.copyFileSync(process.env.BR_LOCAL + '/' + f, f);
+const MENU = { pt: ['Menu', 'Agenda', 'Serviços', 'Língua'], en: ['Menu', 'Calendar', 'Services', 'Language'], es: ['Menú', 'Agenda', 'Servicios', 'Idioma'] };
+const CAB = '<link rel="stylesheet" href="/menu.css"><script defer src="/menu.js"></script>';
+function moldura(L, { ling = false, marca = true, cid = null } = {}) {
+  const px = L === 'pt' ? '' : L + '/', W = TOPO[L], U = MENU[L];
+  const li = ling ? `<span class="lg" role="group" aria-label="${U[3]}">${LING.map(([l, p, h, n]) => `<a href="/${p}" hreflang="${h}" lang="${h}" title="${n}"${l === L ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</span>` : '';
+  return { topo: `<header class="${marca ? 'topo ' : ''}mg"><div class="m1">${marca ? `<a class="logo" href="/${px}">Vernissages</a>` : ''}<nav aria-label="${U[1]}"><a data-cidade ${cid ? `data-aqui href="/${cid.s}/" aria-current="page">${cid.n}` : `href="${SP}/${px}">São Paulo`}</a><a href="/${px}#cidades">${W[0]}</a><a href="/${px}artistas/">${W[1]}</a><a href="/${px}editais/">${W[2]}</a></nav></div><div class="m2"><nav aria-label="${U[2]}"><a href="/${px}para-galerias/">${W[3]}</a><a href="/${px}para-artistas/">${W[4]}</a><a data-act="form" href="${SP}/${px}#divulgue">${W[5]}</a></nav>${li}</div><button type="button" class="mb">${U[0]}</button></header>`,
     fim: `<footer class="fim"><small style="font-size:inherit">${W[7]} <a href="${SP}/${px}robo.html">${W[8]}</a></small><a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" aria-label="Instagram">${IGI}</a></footer>` };
 }
-/* imagem da prévia do link: cartoes.js (igual ao do vernissages-sp) desenha, aqui só se diz o que vai nela */
-const { cartao, gravar: gravarCartoes } = require('./cartoes.js'), temFoto = l => l.filter(i => i && fs.existsSync(`img/${i}.webp`)).map(i => `img/${i}.webp`);
-const metaOg = u => u ? `<meta property="og:image" content="${SITE}/${u}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : '';
-/* topo e rodapé nas três línguas; só a home e as páginas de serviço existem em inglês e espanhol */
-const TOPO = { pt: ['Cidades', 'Artistas', 'Editais', 'Para galerias', 'Para artistas', 'Divulgue', 'Exposições pelo Brasil, cidade por cidade.', 'Datas conforme divulgação das casas. Confirme antes de sair. Imagens: divulgação das casas.', 'Fontes e robô'], en: ['Cities', 'Artists', 'Open calls', 'For galleries', 'For artists', 'Submit', 'Exhibitions across Brazil, city by city.', 'Dates as published by each venue. Check before you go. Images: courtesy of the venues.', 'Sources and bot'], es: ['Ciudades', 'Artistas', 'Convocatorias', 'Para galerías', 'Para artistas', 'Difunde', 'Exposiciones por Brasil, ciudad por ciudad.', 'Fechas según cada espacio. Confirma antes de salir. Imágenes: cortesía de los espacios.', 'Fuentes y robot'] };
-const LING = [['pt', '', 'pt-BR', 'Português'], ['en', 'en/', 'en', 'English'], ['es', 'es/', 'es', 'Español']];
-const alterna = (rel) => [...LING.map(([, p, h]) => [h, p]), ['x-default', '']].map(([h, p]) => `<link rel="alternate" hreflang="${h}" href="${SITE}/${p}${rel}">`).join('');
-function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = '', L = 'pt', ling = false, novo = false }) {
-  if (novo) { const m = moldura(L, { ling: ling || '', marca: cls !== 'h' }); return `<!DOCTYPE html>
+function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = '', L = 'pt', ling = false, novo = false, aqui = null }) {
+  if (novo) { const m = moldura(L, { ling, marca: cls !== 'h' }); return `<!DOCTYPE html>
 <html lang="${L === 'pt' ? 'pt-BR' : L}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${url}">${ling ? alterna('') : ''}
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${url}"><meta property="og:type" content="website">${metaOg(og)}
-<link rel="icon" href="/icone.svg" type="image/svg+xml"><link rel="preload" href="/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>${extra}
+<link rel="icon" href="/icone.svg" type="image/svg+xml"><link rel="preload" href="/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>${extra}${CAB}
 <style>${CSSN}</style></head><body class="${cls}">
 ${m.topo}
 <main>${corpo.replace('<!--FIM-->', m.fim)}</main>
-${m.menu}<script>(function(){var m=document.querySelector('.mn');document.querySelector('.ab').onclick=function(){m.showModal()};m.onclick=function(e){if(e.target.closest('a,button'))m.close()}})();${js}</script>${fim}<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="${SP}/medir.js"></script></body></html>`; }
+${js ? `<script>${js}</script>` : ''}${fim}<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="${SP}/medir.js"></script></body></html>`; }
   const px = L === 'pt' ? '' : L + '/', W = TOPO[L], li = ling ? `<span class="li" role="group" aria-label="Língua">${LING.map(([l, p, h, n]) => `<a href="/${p}" hreflang="${h}" lang="${h}" title="${n}"${l === L ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</span>` : '';
   const cid = D.cidades.map(c => `<a href="${c.fora ? c.fora.replace(/\/$/, '') + '/' + px : '/' + c.s + '/'}">${c.n}</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="${L === 'pt' ? 'pt-BR' : L}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${url}">${ling ? alterna('') : ''}
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${url}"><meta property="og:type" content="website">${metaOg(og)}
-<link rel="icon" href="/icone.svg" type="image/svg+xml"><link rel="preload" href="/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>${extra}
+<link rel="icon" href="/icone.svg" type="image/svg+xml"><link rel="preload" href="/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>${extra}${CAB}
 <style>${CSS}</style></head><body class="${cls}">
-<header><a class="lg" href="/${px}">Vernissages</a><nav><a href="/${px}#cidades">${W[0]}</a><a href="/${px}artistas/">${W[1]}</a><a href="/${px}editais/">${W[2]}</a><a href="/${px}para-galerias/">${W[3]}</a><a href="/${px}para-artistas/">${W[4]}</a><a class="bt" href="${SP}/${px}#divulgue">${W[5]}</a>${li}</nav></header>
+${moldura(L, { ling, cid: aqui }).topo}
 <main>${corpo}</main>
 <footer><div class="fl"><p>${W[6]}</p><nav>${cid}</nav></div><div class="fg cabe"><a href="/${px}">Vernissages</a></div>
 <div class="fp"><small>${W[7]} <a href="${SP}/${px}robo.html">${W[8]}</a></small>${li}</div></footer>
@@ -102,10 +95,11 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
   const prefs = c => (require('./home.js').PREF[c.s] || []).filter(i => c.l.some(m => m.img === i));
   const curto = { 'rio-de-janeiro': 'RJ', 'belo-horizonte': 'BH' }, ogCid = c => cartao(c.s, { nome: 'Vernissages ' + (curto[c.s] || c.n), caixa: 'alta', obra: 1, logo: 'Vernissages', fotos: temFoto([...prefs(c), (c.capa || {}).img, ...c.l.map(m => m.img)]).filter((x, i, a) => a.indexOf(x) === i).slice(0, 6) });
   const ogHome = cartao('home', { nome: 'Vernissages', caixa: 'alta', obra: 1, fotos: temFoto(['rio-de-janeiro', 'recife', 'salvador', 'brasilia', 'belo-horizonte', 'curitiba', 'fortaleza', 'porto-alegre'].map(s => cids.find(c => c.s === s)).filter(Boolean).map(c => prefs(c)[0] || (c.capa || {}).img)).slice(0, 6) });
-  /* editais que a página de editais mostra hoje, lidos dela mesma, para a home nunca apontar para link que já saiu de lá */
-  function listaEditais(p) { let h = ''; for (const f of [process.env.BR_LOCAL && `${process.env.BR_LOCAL}/${p}editais.html`, `${p}editais/index.html`]) if (!h && f && fs.existsSync(f)) h = fs.readFileSync(f, 'utf8'); const j = h.match(/<script type="application\/json" id="lista">([\s\S]*?)<\/script>/); return j ? JSON.parse(j[1]).filter(e => !e.p || e.p >= hoje) : []; }
+  /* editais abertos hoje, da mesma lista da página de editais (br/abertos.json do vernissages-sp); sem ela, a cópia de ontem */
+  if (process.env.BR_LOCAL && fs.existsSync(process.env.BR_LOCAL + '/abertos.json')) { const l = J(process.env.BR_LOCAL + '/abertos.json'); if (l && l.length > 5) fs.writeFileSync('abertos.json', JSON.stringify(l)); }
+  const editais = (J('abertos.json') || []).filter(e => !e.p || e.p >= hoje);
   /* home nas três línguas */
-  for (const [L, p] of LING) { if (p) fs.mkdirSync(p, { recursive: true }); fs.writeFileSync(p + 'index.html', pagina({ url: '/' + p, cls: 'h', novo: true, og: ogHome, L, ling: true, ...require('./home.js')({ cids, url: c => c.fora ? c.fora.replace(/\/$/, '') + '/' + p : `/${c.s}/`, esc, SP, nT, hoje, L, editais: listaEditais(p) }) })); }
+  for (const [L, p] of LING) { if (p) fs.mkdirSync(p, { recursive: true }); fs.writeFileSync(p + 'index.html', pagina({ url: '/' + p, cls: 'h', novo: true, og: ogHome, L, ling: true, ...require('./home.js')({ cids, url: c => c.fora ? c.fora.replace(/\/$/, '') + '/' + p : `/${c.s}/`, esc, SP, nT, hoje, L, editais }) })); }
   /* endereços que só levam a outro: a prévia virou a home, e São Paulo mora no vernissagessp.com.br */
   const atalho = (de, para, nome) => { fs.mkdirSync(de, { recursive: true }); fs.writeFileSync(de + '/index.html', `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${nome}</title><link rel="canonical" href="${para}"><script>location.replace(${JSON.stringify(para)}+location.search+location.hash)</script><meta http-equiv="refresh" content="0; url=${para}"></head><body><a href="${para}">${nome}</a></body></html>\n`); };
   atalho('previa', SITE + '/', 'Vernissages'); for (const s of ['sao-paulo', 'sp']) atalho(s, SP + '/', 'Vernissages SP'); atalho('rj', SITE + '/rio-de-janeiro/', 'Vernissages RJ');
@@ -150,7 +144,7 @@ ${sem.length ? `<section class="tb${c.f.length ? '' : ' so'}">${c.f.length ? '<h
     fs.mkdirSync(c.s, { recursive: true });
     /* cidade com programação cheia usa a home do Vernissages SP; as pequenas ficam na página simples */
     if (c.q > 5) { fs.writeFileSync(`${c.s}/index.html`, cidadeSP({ ...c, capa0: (c.capa || {}).img, og: metaOg(ogCid(c)) }, cs, c.l, { ld, desc: corta(`${c.l.slice(0, 3).map(m => `${m.t} (${m.k.n})`).join(', ')} e mais. O que está em cartaz em ${c.n}, com mapa, endereço e data de término.`) })); continue; }
-    fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `Exposições em cartaz em ${c.n} | Vernissages`, desc: corta(`${c.l.slice(0, 3).map(m => `${m.t} (${m.k.n})`).join(', ')} e mais. Veja o que está em cartaz em ${c.n}, com endereço e data de término.`), url: `/${c.s}/`, corpo, og: ogCid(c), cls: 'c', extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` }));
+    fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `Exposições em cartaz em ${c.n} | Vernissages`, desc: corta(`${c.l.slice(0, 3).map(m => `${m.t} (${m.k.n})`).join(', ')} e mais. Veja o que está em cartaz em ${c.n}, com endereço e data de término.`), url: `/${c.s}/`, corpo, og: ogCid(c), aqui: c, cls: 'c', extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` }));
   }
   /* cidade que ficou sem mostra confirmada não some do endereço: avisa e leva para o mapa */
   for (const c of D.cidades.filter(x => !x.fora && !cids.some(y => y.s === x.s))) { fs.mkdirSync(c.s, { recursive: true }); fs.writeFileSync(`${c.s}/index.html`, pagina({ t: `${c.n} | Vernissages`, desc: `Exposições em ${c.n}.`, url: `/${c.s}/`, corpo: `<h1 class="cabe"><span>${c.n}</span></h1><p class="sb">Nenhuma mostra confirmada hoje. <a href="/">Veja as outras cidades</a>.</p>`, cls: 'c' }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"')); }
