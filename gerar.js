@@ -30,13 +30,15 @@ const LING = [['pt', '', 'pt-BR', 'Português'], ['en', 'en/', 'en', 'English'],
 const alterna = (rel) => [...LING.map(([, p, h]) => [h, p]), ['x-default', '']].map(([h, p]) => `<link rel="alternate" hreflang="${h}" href="${SITE}/${p}${rel}">`).join('');
 /* topo e fim de toda página feita aqui. O menu é o mesmo do vernissages-sp (menu.css e menu.js vêm de lá, por br/) */
 if (process.env.BR_LOCAL) for (const f of ['menu.css', 'menu.js']) if (fs.existsSync(process.env.BR_LOCAL + '/' + f)) fs.copyFileSync(process.env.BR_LOCAL + '/' + f, f);
-const MENU = { pt: ['Menu', 'Agenda', 'Serviços', 'Língua'], en: ['Menu', 'Calendar', 'Services', 'Language'], es: ['Menú', 'Agenda', 'Servicios', 'Idioma'] };
+const MENU = { pt: ['Menu', 'Agenda', 'Serviços', 'Língua', 'Rodapé'], en: ['Menu', 'Calendar', 'Services', 'Language', 'Footer'], es: ['Menú', 'Agenda', 'Servicios', 'Idioma', 'Pie de página'] };
+/* o formulário abre aqui mesmo; as frases dele em inglês e espanhol são as do vernissages-sp */
+const FORM = L => `${L === 'pt' ? '' : `<script src="${SP}/${L}/tela.js"></script>`}<script defer src="${SP}/envio.js"></script><script defer src="${SP}/divulgue.js"></script>`;
 const CAB = '<link rel="stylesheet" href="/menu.css"><script defer src="/menu.js"></script>';
 function moldura(L, { ling = false, marca = true, cid = null } = {}) {
   const px = L === 'pt' ? '' : L + '/', W = TOPO[L], U = MENU[L];
   const li = ling ? `<span class="lg" role="group" aria-label="${U[3]}">${LING.map(([l, p, h, n]) => `<a href="/${p}" hreflang="${h}" lang="${h}" title="${n}"${l === L ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</span>` : '';
-  return { topo: `<header class="${marca ? 'topo ' : ''}mg"><div class="m1">${marca ? `<a class="logo" href="/${px}">Vernissages</a>` : ''}<nav aria-label="${U[1]}"><a data-cidade ${cid ? `data-aqui href="/${cid.s}/" aria-current="page">${cid.n}` : `href="${SP}/${px}">São Paulo`}</a><a href="/${px}#cidades">${W[0]}</a><a href="/${px}artistas/">${W[1]}</a><a href="/${px}editais/">${W[2]}</a></nav></div><div class="m2"><nav aria-label="${U[2]}"><a href="/${px}para-galerias/">${W[3]}</a><a href="/${px}para-artistas/">${W[4]}</a><a data-act="form" href="${SP}/${px}#divulgue">${W[5]}</a></nav>${li}</div><button type="button" class="mb">${U[0]}</button></header>`,
-    fim: `<footer class="fim"><small style="font-size:inherit">${W[7]} <a href="${SP}/${px}robo.html">${W[8]}</a></small><a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" aria-label="Instagram">${IGI}</a></footer>` };
+  return { topo: `<header class="${marca ? 'topo ' : ''}mg"><div class="m1">${marca ? `<a class="logo" href="/${px}">Vernissages</a>` : ''}<nav aria-label="${U[1]}"><a data-cids href="/${px}#cidades">${W[0]}</a><a href="/${px}artistas/">${W[1]}</a><a href="/${px}editais/">${W[2]}</a></nav></div><div class="m2"><nav aria-label="${U[2]}"><a href="/${px}para-galerias/">${W[3]}</a><a href="/${px}para-artistas/">${W[4]}</a><a data-act="form" href="#divulgue">${W[5]}</a></nav>${li}</div><button type="button" class="mb">${U[0]}</button></header>`,
+    fim: `<footer class="fim"><div class="gr"><p class="x">${W[6]}</p><nav class="x" aria-label="${U[4]}"><span><a href="/${px}#cidades">${W[0]}</a><a href="/${px}artistas/">${W[1]}</a><a href="/${px}editais/">${W[2]}</a></span><span><a href="/${px}para-galerias/">${W[3]}</a><a href="/${px}para-artistas/">${W[4]}</a><a data-act="form" href="#divulgue">${W[5]}</a></span></nav></div><a class="fg cabe" href="/${px}" aria-label="Vernissages"><i>Vernissages</i></a><div class="fp"><small>${W[7]} <a href="${SP}/${px}robo.html">${W[8]}</a></small>${li}<a class="ig" href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" aria-label="Instagram">${IGI}</a></div></footer>` };
 }
 function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = '', L = 'pt', ling = false, novo = false, aqui = null }) {
   if (novo) { const m = moldura(L, { ling, marca: cls !== 'h' }); return `<!DOCTYPE html>
@@ -47,7 +49,7 @@ function pagina({ t, desc, url, corpo, og, js = '', cls = '', extra = '', fim = 
 <style>${CSSN}</style></head><body class="${cls}">
 ${m.topo}
 <main>${corpo.replace('<!--FIM-->', m.fim)}</main>
-${js ? `<script>${js}</script>` : ''}${fim}<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="${SP}/medir.js"></script></body></html>`; }
+<script>${CABE}${js}</script>${fim}${FORM(L)}<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="${SP}/medir.js"></script></body></html>`; }
   const px = L === 'pt' ? '' : L + '/', W = TOPO[L], li = ling ? `<span class="li" role="group" aria-label="Língua">${LING.map(([l, p, h, n]) => `<a href="/${p}" hreflang="${h}" lang="${h}" title="${n}"${l === L ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</span>` : '';
   const cid = D.cidades.map(c => `<a href="${c.fora ? c.fora.replace(/\/$/, '') + '/' + px : '/' + c.s + '/'}">${c.n}</a>`).join('');
   return `<!DOCTYPE html>
@@ -60,7 +62,7 @@ ${moldura(L, { ling, cid: aqui }).topo}
 <main>${corpo}</main>
 <footer><div class="fl"><p>${W[6]}</p><nav>${cid}</nav></div><div class="fg cabe"><a href="/${px}">Vernissages</a></div>
 <div class="fp"><small>${W[7]} <a href="${SP}/${px}robo.html">${W[8]}</a></small>${li}</div></footer>
-<script>${CABE}${js}</script>${fim}<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="${SP}/medir.js"></script></body></html>`;
+<script>${CABE}${js}</script>${fim}${FORM(L)}<script>window.goatcounter={path:function(p){return '/br'+p}}</script><script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="${SP}/medir.js"></script></body></html>`;
 }
 /* palavra grande de margem a margem */
 const CABE = `(function(){var e=[].slice.call(document.querySelectorAll('.cabe'));function f(){e.forEach(function(x){var i=x.firstElementChild||x;x.style.fontSize='100px';var w=i.getBoundingClientRect().width;if(w)x.style.fontSize=(100*x.clientWidth/w*.992).toFixed(2)+'px'})}f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f)})();`;
@@ -96,6 +98,8 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
 
   const cids = D.cidades.map(c => { const l = c.fora ? spm : da(c.s), n = l.length, f = l.filter(m => m.w);
     return { ...c, l, q: n, f, capa: f.find(m => m.img && m.img === c.capa) || f[0] }; }).filter(c => c.q);
+  /* lista do menu (menu.js), nos dois sites: mais mostras primeiro */
+  fs.writeFileSync('cidades.json', JSON.stringify([...cids].sort((a, b) => b.q - a.q || a.n.localeCompare(b.n, 'pt')).map(c => ({ s: c.s, n: c.n, q: c.q, ...(c.fora ? { f: c.fora } : {}) }))));
   const nT = cids.reduce((s, c) => s + c.q, 0), url = c => c.fora || `/${c.s}/`;
 
   /* obras escolhidas à mão (home.js), só as que seguem em cartaz */
@@ -125,14 +129,14 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
     const de = process.env.BR_LOCAL ? `${process.env.BR_LOCAL}/${p}artistas` : ''; let ruim = 0;
     if (de && fs.existsSync(de)) for (const f of fs.readdirSync(de)) {
       if (f === 'base.css') { fs.mkdirSync('artistas', { recursive: true }); fs.copyFileSync(`${de}/${f}`, 'artistas/base.css'); continue; } if (!/^[a-z0-9-]+\.html$/.test(f)) continue;
-      const k = f === 'index.html' ? '' : f.slice(0, -5) + '/', h = fs.readFileSync(`${de}/${f}`, 'utf8'); if (!h.includes(`<link rel="canonical" href="${SITE}/${p}artistas/${k}">`) || !h.includes('</html>')) { ruim++; continue; }
+      const k = f === 'index.html' ? '' : f.slice(0, -5) + '/', h = fs.readFileSync(`${de}/${f}`, 'utf8'); if (!h.includes('<body data-mudou') && !h.includes(`<link rel="canonical" href="${SITE}/${p}artistas/${k}">`) || !h.includes('</html>')) { ruim++; continue; }
       fs.mkdirSync(`${p}artistas/${k}`, { recursive: true }); fs.writeFileSync(`${p}artistas/${k}index.html`, h);
     }
     /* nome que saiu do cadastro (era título de coleção, dupla que virou dois) não deixa página para trás */
     if (de && fs.existsSync(de) && fs.existsSync(`${p}artistas`)) { const ha = new Set(fs.readdirSync(de)); if (ha.size > 500) for (const k of fs.readdirSync(`${p}artistas`)) if (fs.existsSync(`${p}artistas/${k}/index.html`) && !ha.has(k + '.html')) fs.rmSync(`${p}artistas/${k}`, { recursive: true }); }
     if (ruim) console.log(`::warning::${ruim} páginas de artista com defeito, ficam as anteriores`);
   }
-  if (fs.existsSync('artistas/index.html')) artes.push('artistas/', ...fs.readdirSync('artistas').filter(k => fs.existsSync(`artistas/${k}/index.html`) && !fs.readFileSync(`artistas/${k}/index.html`, 'utf8').includes('content="noindex')).map(k => `artistas/${k}/`));
+  if (fs.existsSync('artistas/index.html')) artes.push('artistas/', ...fs.readdirSync('artistas').filter(k => fs.existsSync(`artistas/${k}/index.html`) && !/content="noindex|<body data-mudou/.test(fs.readFileSync(`artistas/${k}/index.html`, 'utf8'))).map(k => `artistas/${k}/`));
 
   artes.push(...new Set(proprias));
 

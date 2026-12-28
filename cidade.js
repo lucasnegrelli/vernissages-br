@@ -24,7 +24,7 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     /* textos e atalhos */
     /* menu geral: igual ao de todas as páginas, com a cidade no primeiro item */
     T(/\s*<a href="arquivo\.html">Acervo<\/a>/g, ''); T('https://vernissages.com.br/#cidades', '/#cidades', 1); T(/https:\/\/vernissages\.com\.br\/(artistas|editais|para-galerias|para-artistas)\/"/g, (_, p) => '/' + p + '/"');
-    T(/<a data-cidade href="[^"]*" aria-current="page">São Paulo<\/a>/, `<a data-cidade data-aqui href="${url}" aria-current="page">${c.n}</a>`); T('href="menu.css"', 'href="/menu.css"'); T('src="menu.js"', 'src="/menu.js"');
+    T('href="menu.css"', 'href="/menu.css"'); T('src="menu.js"', 'src="/menu.js"');
     T('href="robo.html"', `href="${SP}/robo.html"`);
     T(/<span class="lg" role="group"[\s\S]*?<\/span>/g, '');
     T('Galerias, aberturas e roteiros de arte em São Paulo', `Galerias, museus e exposições ${em}`); T('Exposições em São Paulo, todo dia.', `Exposições ${emc}, todo dia.`); T("', São Paulo')", `', ${c.n}')`); T(/ O estudo FGV\/ArteRef[\s\S]*?não foi publicada\./, ''); T('Principais galerias ativas verificadas e espaços institucionais.', 'Galerias e espaços institucionais verificados.'); T(/ Endereços marcados com ~ são aproximados; confirme/, ' Confirme'); T('https://vernissagessp.com.br/\'', `${SITE}${url}'`); T("' · Zona '", "' · '");
