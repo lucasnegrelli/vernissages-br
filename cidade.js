@@ -50,7 +50,7 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     T('Vernissages SP', nome, 1); T('VERNISSAGES SP', nome.toUpperCase(), 1); T('href="/limpar.html"', 'href="/"');
     /* datas: o que a casa não divulgou aparece como não divulgado */
     T("if(e.ini>HOJE) return 'opening';", "if(e.sai&&e.sai<HOJE) return 'past';if(e.ini>HOJE) return 'opening';"); T('const datasE=e=>', 'const datasE=e=>e.ql?e.ql.toLowerCase():'); T("const tagE=e=>", "const tagE=e=>e.ql&&e.st!=='opening'?e.ql:"); T('ini:e.ini,fim:e.fim,auto:true', 'ini:e.ql&&e.fim?0:e.ini,fim:e.fim,auto:true');
-    T("EXPOS.filter(e=>e.ini&&e.ini<=HOJE&&(!e.fim||e.fim>=HOJE)&&vByName[e.v])", "EXPOS.filter(e=>!(e.ini>HOJE)&&(e.fim||e.sai||'9')>=HOJE&&vByName[e.v])"); T('pc(e.ini<t0?t0:e.ini)', 'pc(!e.ini||e.ini<t0?t0:e.ini)');
+    T("unicas(EXPOS).filter(e=>e.ini&&e.ini<=HOJE&&(!e.fim||e.fim>=HOJE)&&vByName[e.v])", "unicas(EXPOS).filter(e=>!(e.ini>HOJE)&&(e.fim||e.sai||'9')>=HOJE&&vByName[e.v])"); T('pc(e.ini<t0?t0:e.ini)', 'pc(!e.ini||e.ini<t0?t0:e.ini)');
     T("+gr+'</b><span>de '+tot+' espaços com entrada gratuita</span>", `+tot+'</b><span>espaços ${em.replace(/^em /, 'em ')}</span>`); T(":(v.tipo==='galeria'?{g:true}:{conf:true})", ':{conf:true}'); T("if(g.conf)return '<span class=\"tagp\">A confirmar</span>';", "if(g.conf)return '';"); T('id="freeBtn"', 'id="freeBtn" hidden'); T('<select id="zonaSel"', '<select id="zonaSel" hidden');
     /* fotos: -p é a leve, sem sufixo é a grande */
     T(/const leve=\(u,d\)=>.*\n/, "const leve=(u,d)=>d==='p'?String(u||'').replace(/\\.webp$/,'-p.webp'):u;\n"); T(/const origDe=u=>\{.*\n/, "const origDe=u=>/-p\\.webp$/.test(u||'')?u.replace('-p.webp','.webp'):'';\n");

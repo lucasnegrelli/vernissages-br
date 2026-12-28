@@ -76,7 +76,7 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
   let sp; try { const pega = async f => { const r = await fetch(SP + f, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw 0; return r; };
     const [a, js] = [await (await pega('/acervo.json')).json(), await (await pega('/dados.js')).text()], onde = {};
     for (const x of js.matchAll(/name:"((?:[^"\\]|\\.)*)"([^\n]*?)lat:(-?[\d.]+),\s*lng:(-?[\d.]+)/g)) onde[x[1]] = { ll: [+x[3], +x[4]], end: (x[2].match(/addr:"([^"]*)"/) || [])[1] || '' };
-    const l = a.expos.filter(e => e.ini && e.ini <= hoje && (e.fim ? e.fim >= hoje : dias(e.ini) > -120)).map(e => ({ t: e.a ? e.t.replace(/ [—–|] .*$/, '') : e.t, a: e.a, v: e.v, ini: e.ini, fim: e.fim, img: /^img\//.test(e.img || '') ? e.img : '', id: e.id }));
+    const l = a.expos.filter(e => e.ini && e.ini <= hoje && (e.fim ? e.fim >= hoje : dias(e.ini) > -120)).filter((e, i, l) => !e.junto || l.findIndex(x => x.junto === e.junto) === i /* uma mostra em duas casas conta uma vez */).map(e => ({ t: e.a ? e.t.replace(/ [—–|] .*$/, '') : e.t, a: e.a, v: e.v, ini: e.ini, fim: e.fim, img: /^img\//.test(e.img || '') ? e.img : '', id: e.junto || e.id }));
     sp = { l, onde }; if (l.length > 20 && Object.keys(onde).length > 40) fs.writeFileSync('sp.json', JSON.stringify(sp)); else throw 0;
   } catch (e) { sp = J('sp.json'); }
   const SC = J('sp-cor.json') || {}, spk = Object.entries(sp.onde).map(([n, k]) => ({ id: 'sp:' + n, c: 'sao-paulo', n, ...k })), spi = Object.fromEntries(spk.map(k => [k.n, k]));
