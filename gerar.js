@@ -106,7 +106,7 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
 
   /* obras escolhidas à mão (home.js), só as que seguem em cartaz */
   const prefs = c => (require('./home.js').PREF[c.s] || []).filter(i => c.l.some(m => m.img === i));
-  const curto = { 'rio-de-janeiro': 'RJ', 'belo-horizonte': 'BH' }, ogCid = c => cartao(c.s, { nome: 'Vernissages ' + (curto[c.s] || c.n), caixa: 'alta', obra: 1, logo: 'Vernissages', fotos: temFoto([...prefs(c), (c.capa || {}).img, ...c.l.map(m => m.img)]).filter((x, i, a) => a.indexOf(x) === i).slice(0, 6) });
+  const curto = require('./cidade.js').CURTO, ogCid = c => cartao(c.s, { nome: 'Vernissages ' + (curto[c.s] || c.n), caixa: 'alta', obra: 1, logo: 'Vernissages', fotos: temFoto([...prefs(c), (c.capa || {}).img, ...c.l.map(m => m.img)]).filter((x, i, a) => a.indexOf(x) === i).slice(0, 6) });
   const ogHome = cartao('home', { nome: 'Vernissages', caixa: 'alta', obra: 1, fotos: temFoto(['rio-de-janeiro', 'recife', 'salvador', 'brasilia', 'belo-horizonte', 'curitiba', 'fortaleza', 'porto-alegre'].map(s => cids.find(c => c.s === s)).filter(Boolean).map(c => prefs(c)[0] || (c.capa || {}).img)).slice(0, 6) });
   /* editais abertos hoje, da mesma lista da página de editais (br/abertos.json do vernissages-sp); sem ela, a cópia de ontem */
   if (process.env.BR_LOCAL && fs.existsSync(process.env.BR_LOCAL + '/abertos.json')) { const l = J(process.env.BR_LOCAL + '/abertos.json'); if (l && l.length > 5) fs.writeFileSync('abertos.json', JSON.stringify(l)); }

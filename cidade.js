@@ -2,6 +2,9 @@
    Para trazer uma versão nova da home de SP, copie index.html (como home-sp.txt), logo.js e envio.js para molde/ e rode node gerar.js.
    Se o molde mudar num ponto que esta página troca, o gerador para e diz qual, em vez de publicar errado. */
 const fs = require('fs');
+/* nome curto no logo: só apelido ou sigla que todo mundo já usa. O nome inteiro continua no título, na linha ao lado do menu e nas listas.
+   CG fica de fora (é Campina Grande e Campo Grande), e Ribeirão é Preto, não Pires (Lucas, 28/12/2026) */
+const CURTO = { 'rio-de-janeiro': 'RJ', 'belo-horizonte': 'BH', 'sao-caetano-do-sul': 'SCS', 'porto-alegre': 'POA', 'florianopolis': 'Floripa', 'joao-pessoa': 'JP', 'ribeirao-preto': 'Ribeirão', 'nova-friburgo': 'Friburgo' };
 const NOME = { 'rio-de-janeiro': ['RJ', 'no Rio de Janeiro', 'no Rio'], 'belo-horizonte': ['BH', 'em Belo Horizonte', 'em BH'], recife: ['Recife', 'no Recife', 'no Recife'] };
 const limpa = f => fs.readFileSync(f, 'utf8').replace(/\r/g, '');
 /* cidade com menos de seis mostras: o mesmo desenho, sem as seções que só fazem sentido com volume (números, filtros, lista de espaços).
@@ -25,7 +28,7 @@ f();new MutationObserver(f).observe(A,{childList:true,subtree:true});addEventLis
 module.exports = ({ SITE, SP, hoje, esc, MES }) => {
   const M = limpa('molde/home-sp.txt'), J = x => JSON.stringify(x).replace(/</g, '\\u003c');
   return (c, casas, mostras, { desc, ld }) => {
-    let h = M; const [curto, em, emc] = NOME[c.s] || [c.n, 'em ' + c.n, 'em ' + c.n], nome = 'Vernissages ' + curto, url = `/${c.s}/`;
+    let h = M; const [, em, emc] = NOME[c.s] || [c.n, 'em ' + c.n, 'em ' + c.n], curto = CURTO[c.s] || c.n, nome = 'Vernissages ' + curto, url = `/${c.s}/`;
     const T = (a, b, todos) => { if (a instanceof RegExp ? !a.test(h) : !h.includes(a)) throw new Error('molde mudou: ' + a); if (a instanceof RegExp) { a.lastIndex = 0; h = h.replace(a, typeof b === 'function' ? b : () => b); } else h = todos ? h.split(a).join(b) : h.replace(a, () => b); };
     /* dados */
     const venues = casas.map(k => { const p = (k.end || '').split(', '), u = p.length > 1 ? p[p.length - 1] : '', b = (k.cid !== c.n && k.cid) || (/^(\d|sala|loja|casa|lote|trecho|bloco|chácara)/i.test(u) || !u ? c.n : u), ig = (k.site || '').match(/instagram\.com\/([\w.]+)/);
@@ -73,3 +76,5 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     return h;
   };
 };
+
+module.exports.CURTO = CURTO;
