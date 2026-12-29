@@ -25,11 +25,7 @@ T.forEach(function(x){x.animate([{opacity:1},{opacity:0}],{duration:260,fill:'fo
 /* as fotos sobem de dentro da moldura quando aparecem; sem script, já estão lá */
 function sobe(f){if(calmo)return;[].forEach.call(f.querySelectorAll('img'),function(x,i){x.animate([{transform:'translateY(101%)'},{transform:'none'}],{duration:1100,delay:Math.min(i,4)*80,easing:SAI,fill:'backwards'})})}
 if(!calmo){var ve=new IntersectionObserver(function(L){L.forEach(function(e){if(e.isIntersecting){ve.unobserve(e.target);e.target.style.visibility='';sobe(e.target)}})},{rootMargin:'0px 0px -12% 0px'});[].forEach.call(document.querySelectorAll('.fl:not([hidden]),.la'),function(x){if(x.getBoundingClientRect().top>innerHeight)ve.observe(x)})}
-/* rolagem com peso, só na roda do mouse; no toque e no trackpad fica a do aparelho */
-if(!calmo&&matchMedia('(hover:hover) and (pointer:fine)').matches){var al=0,at=0,rod=0,ult=0;function anda(z){var d=Math.min(50,z-ult);ult=z;at+=(al-at)*(1-Math.exp(-d/115));if(Math.abs(al-at)<.6)at=al;scrollTo(0,at);if(at!==al)requestAnimationFrame(anda);else rod=0}
-function vai(y){al=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,y));if(!rod){rod=1;at=scrollY;ult=performance.now();requestAnimationFrame(anda)}}
-addEventListener('wheel',function(e){if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest&&e.target.closest('.re')&&re.scrollHeight>re.clientHeight)return;var d=e.deltaMode===1?e.deltaY*36:e.deltaY;if(!rod&&Math.abs(d)<50)return;e.preventDefault();vai((rod?al:scrollY)+d)},{passive:false});
-addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.hash.length<2)return;var q=document.querySelector(a.hash);if(q){e.preventDefault();vai(q.getBoundingClientRect().top+scrollY)}});addEventListener('keydown',function(){rod&&(al=at)});addEventListener('mousedown',function(){rod&&(al=at)})}
+/* a rolagem com peso mora no menu.js, igual em todas as páginas */
 [].forEach.call(document.querySelectorAll('.co button'),function(b,i,T){b.onclick=function(){[].forEach.call(T,function(x,j){x.setAttribute('aria-pressed',i===j)});$('#qual').textContent=$('.q2').textContent=b.textContent;[].forEach.call(document.querySelectorAll('#galerias .fl'),function(f,j){f.hidden=i!==j;if(i===j)sobe(f)})}});
 ob.onclick=function(e){if(foi){e.preventDefault();foi=0}};
 var mexeu=0;function para(){mexeu=Date.now()}
