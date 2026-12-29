@@ -25,9 +25,31 @@ A.style.display=A.querySelector('.item,.tambem li')?'':'none';
 if(!g||innerWidth<801)return;var I=[].slice.call(g.querySelectorAll('.item')),W=g.clientWidth,gap=parseFloat(getComputedStyle(g).columnGap)||20,r=I.map(function(x){var y=x.querySelector('.rc');return y?parseFloat(getComputedStyle(y).getPropertyValue('--ar'))||.8:.8}),t=r.reduce(function(a,b){return a+b},0),w=W-gap*(I.length-1),H=Math.min(w/t,innerHeight*.66);
 I.forEach(function(x,i){x.style.width=Math.floor(w*r[i]/t)+'px';var y=x.querySelector('.rc');if(y)y.style.height=H+'px'})}
 f();new MutationObserver(f).observe(A,{childList:true,subtree:true});addEventListener('resize',f);A.addEventListener('load',function(){setTimeout(f,60)},true)});</script>`;
+/* a mesma página em inglês e espanhol. Frases e regras vêm do vernissages-sp (br/i18n); sem elas, fica a versão já publicada */
+function lingua(h, { titulo, desc, lista, n, s, SITE, SP, esc }) {
+  const D = (process.env.BR_LOCAL || '') + '/i18n/'; if (!process.env.BR_LOCAL || !fs.existsSync(D + 'en.json')) { if (!lingua.avisou) console.log('::warning::cidades em inglês e espanhol: fica a cópia anterior'); lingua.avisou = 1; return {}; }
+  const path = require('path'), motor = require(path.resolve(D + 'motor.js')), P = require(path.resolve(D + 'pagina.js')), sai = {};
+  const corta = x => x.length <= 158 ? x : x.slice(0, x.lastIndexOf(' ', 157)).replace(/[,;.(]$/, '') + '…';
+  for (const L of ['en', 'es']) {
+    const en = L === 'en', t = motor(L, JSON.parse(fs.readFileSync(D + L + '.json', 'utf8'))), i = h.indexOf('</head>'); let a = h.slice(0, i), b = h.slice(i);
+    const troca = u => /^\/(?!\/|(?:en|es|img|molde|fontes)\/)(?:$|#|[a-z0-9-]+\/)/.test(u) ? '/' + L + u : u === SP + '/robo.html' ? SP + '/' + L + '/robo.html' : u;
+    const nt = en ? `Art exhibitions in ${n}: what’s on now | Vernissages` : `Exposiciones de arte en ${n}: qué ver ahora | Vernissages`;
+    const nd = corta(en ? `What’s on in ${n}, with map, addresses and closing dates. On view: ${lista} and more.` : `Qué ver en ${n}, con mapa, direcciones y fechas de cierre. En cartel: ${lista} y más.`);
+    const era = 'Exposições em cartaz em ' + n;
+    a = a.replace(/<html lang="[^"]*"/, `<html lang="${L}"`).split(titulo).join(nt).split(desc).join(nd).replace(`<link rel="canonical" href="${SITE}/`, `<link rel="canonical" href="${SITE}/${L}/`).replace(`property="og:url" content="${SITE}/`, `property="og:url" content="${SITE}/${L}/`).replace('content="pt_BR"', `content="${en ? 'en_US' : 'es_ES'}"`)
+      .split('"' + era + '"').join(JSON.stringify(nt.replace(' | Vernissages', ''))).replace(new RegExp('"url":"' + SITE + '/', 'g'), '"url":"' + SITE + '/' + L + '/')
+      .replace('<script>window.DATA=', `<script src="${SP}/${L}/tela.js"></script>\n<script>window.DATA=`).split("'Também em cartaz'").join(JSON.stringify(t('Também em cartaz')));
+    if (!a.includes(nt) || !a.includes('/tela.js"') || !a.includes(`canonical" href="${SITE}/${L}/`)) throw new Error('página de cidade mudou, tradução de ' + s);
+    b = P.traduz(b, L, t, troca, lingua.falta[L]).split("location.href='/artistas/'").join(`location.href='/${L}/artistas/'`);
+    b = b.replace(/<span class="lg[\s\S]*?<\/span>/g, m => m.replace(/ aria-current="true"/g, '').replace(`lang="${L}" title`, `lang="${L}" aria-current="true" title`));
+    sai[L + '/'] = a + b;
+  }
+  return sai;
+}
+lingua.falta = { en: {}, es: {} };
 module.exports = ({ SITE, SP, hoje, esc, MES }) => {
   const M = limpa('molde/home-sp.txt'), J = x => JSON.stringify(x).replace(/</g, '\\u003c');
-  return (c, casas, mostras, { desc, ld }) => {
+  return (c, casas, mostras, { desc, ld, lista }) => {
     let h = M; const [, em, emc] = NOME[c.s] || [c.n, 'em ' + c.n, 'em ' + c.n], curto = CURTO[c.s] || c.n, nome = 'Vernissages ' + curto, url = `/${c.s}/`;
     const T = (a, b, todos) => { if (a instanceof RegExp ? !a.test(h) : !h.includes(a)) throw new Error('molde mudou: ' + a); if (a instanceof RegExp) { a.lastIndex = 0; h = h.replace(a, typeof b === 'function' ? b : () => b); } else h = todos ? h.split(a).join(b) : h.replace(a, () => b); };
     /* dados */
@@ -47,7 +69,7 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     T(/\s*<a href="arquivo\.html">Acervo<\/a>/g, ''); T('https://vernissages.com.br/#cidades', '/#cidades', 1); T(/https:\/\/vernissages\.com\.br\/(artistas|editais|para-galerias|para-artistas|privacidade)\/"/g, (_, p) => '/' + p + '/"');
     T('href="menu.css"', 'href="/menu.css"'); T('src="menu.js"', 'src="/menu.js"');
     T('href="robo.html"', `href="${SP}/robo.html"`);
-    T(/<span class="lg" role="group"[\s\S]*?<\/span>/g, '');
+    T(/<span class="lg" role="group"[\s\S]*?<\/span>/g, x => x.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?/g, (_, l) => `${SITE}/${l || ''}${c.s}/`));
     T('Galerias, aberturas e roteiros de arte em São Paulo', `Galerias, museus e exposições ${em}`); T('Exposições em São Paulo, todo dia.', `Exposições ${emc}, todo dia.`); T("', São Paulo')", `', ${c.n}')`); T(/ O estudo FGV\/ArteRef[\s\S]*?não foi publicada\./, ''); T('Principais galerias ativas verificadas e espaços institucionais.', 'Galerias e espaços institucionais verificados.'); T(/ Endereços marcados com ~ são aproximados; confirme/, ' Confirme'); T('https://vernissagessp.com.br/\'', `${SITE}${url}'`); T("' · Zona '", "' · '");
     if (nome.length > 15) T('title="Voltar ao topo">Vernissages SP</b>', `title="Voltar ao topo">${curto}</b>`); /* nome comprido não cabe na barra do celular */
     T('Vernissages SP', nome, 1); T('VERNISSAGES SP', nome.toUpperCase(), 1); T('href="/limpar.html"', 'href="/"');
@@ -73,8 +95,12 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     /* no computador o painel cobre a direita: o miolo da cidade vai um pouco para a esquerda */
     T('center:[-46.645,-23.555],zoom:12.2', `center:[${lo.toFixed(4)}+(innerWidth>900?innerWidth*.13*${(360 / (512 * 2 ** z)).toFixed(8)}:0),${la.toFixed(4)}],zoom:${z.toFixed(1)}`);
     if (mostras.length < 6) T('</head>', PEQUENA + '</head>');
-    return h;
+    const titulo = `Exposições em cartaz ${em} | Vernissages`;
+    T('<link rel="canonical"', [['pt', ''], ['en', 'en/'], ['es', 'es/'], ['x-default', 'en/']].map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${SITE}/${p}${c.s}/">`).join('') + '\n<link rel="canonical"');
+    return { '': h, ...lingua(h, { titulo, desc: esc(desc), lista: esc(lista), n: c.n, s: c.s, SITE, SP, esc }) };
   };
 };
 
 module.exports.CURTO = CURTO;
+
+module.exports.falta = lingua.falta;
