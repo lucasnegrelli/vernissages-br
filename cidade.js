@@ -44,7 +44,7 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     T('src="logo.js"', 'src="/molde/logo.js"'); T('src="envio.js"', 'src="/molde/envio.js"'); T(/(["'(])fontes\//g, (_, a) => a + '/fontes/');
     /* textos e atalhos */
     /* menu geral: igual ao de todas as páginas, com a cidade no primeiro item */
-    T(/\s*<a href="arquivo\.html">Acervo<\/a>/g, ''); T('https://vernissages.com.br/#cidades', '/#cidades', 1); T(/https:\/\/vernissages\.com\.br\/(artistas|editais|para-galerias|para-artistas)\/"/g, (_, p) => '/' + p + '/"');
+    T(/\s*<a href="arquivo\.html">Acervo<\/a>/g, ''); T('https://vernissages.com.br/#cidades', '/#cidades', 1); T(/https:\/\/vernissages\.com\.br\/(artistas|editais|para-galerias|para-artistas|privacidade)\/"/g, (_, p) => '/' + p + '/"');
     T('href="menu.css"', 'href="/menu.css"'); T('src="menu.js"', 'src="/menu.js"');
     T('href="robo.html"', `href="${SP}/robo.html"`);
     T(/<span class="lg" role="group"[\s\S]*?<\/span>/g, '');
