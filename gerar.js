@@ -120,9 +120,13 @@ const obra = (m, cls = '', cid) => `<a class="ob ${cls}" id="mostra-${slug(m.t)}
 
   /* Editais, Para galerias e Para artistas: montadas em vernissages-sp (nacional.js), onde roda o radar. Fora do ar, fica a cópia de ontem.
      BR_LOCAL=<pasta br/> usa arquivos do computador em vez da rede */
+  /* Para galerias abre com as obras por cor da home (mesma língua); se a home mudar de desenho, a página sai sem elas e avisa */
+  const comCores = (h, p) => { const s = fs.readFileSync(p + 'index.html', 'utf8'), i = s.indexOf('<section id="galerias">'), t = s.slice(i, s.indexOf('</section>', i)), co = (t.match(/<div class="co"[\s\S]*?<\/div>/) || [])[0], fl = t.indexOf('<div class="fl">'), h2 = (t.match(/<h2>([\s\S]*?)<\/h2>/) || [])[1];
+    if (i < 0 || !co || fl < 0 || !h2 || !h.includes('<div id="cores"></div>')) { console.log('::warning::Para galerias sem as obras por cor em /' + p); return h; }
+    return h.replace(/<h1 id="cad[^>]*>[\s\S]*?<\/h1>/, () => '<h1>' + h2.replace(/<br>/g, ' ') + '</h1>').replace('<div id="cores"></div>', () => co + t.slice(fl)); };
   const SERV = ['editais', 'para-galerias', 'para-artistas', 'privacidade', 'acervo'], servidas = [];
   await Promise.all(LING.flatMap(([, p]) => SERV.map(async q => { const para = p + q + '/index.html', certo = `<link rel="canonical" href="${SITE}/${p}${q}/">`;
-    try { const h = process.env.BR_LOCAL ? fs.readFileSync(`${process.env.BR_LOCAL}/${p}${q}.html`, 'utf8') : await (await fetch(`${SP}/br/${p}${q}.html`, { signal: AbortSignal.timeout(20000) })).text(); if (h.length < 6000 || !h.includes(certo) || !h.includes('</html>')) throw 0; fs.mkdirSync(p + q, { recursive: true }); fs.writeFileSync(para, h); } catch (e) { console.log('::warning::fica a cópia anterior de /' + p + q + '/'); }
+    try { const h = process.env.BR_LOCAL ? fs.readFileSync(`${process.env.BR_LOCAL}/${p}${q}.html`, 'utf8') : await (await fetch(`${SP}/br/${p}${q}.html`, { signal: AbortSignal.timeout(20000) })).text(); if (h.length < 6000 || !h.includes(certo) || !h.includes('</html>')) throw 0; fs.mkdirSync(p + q, { recursive: true }); fs.writeFileSync(para, q === 'para-galerias' ? comCores(h, p) : h); } catch (e) { console.log('::warning::fica a cópia anterior de /' + p + q + '/'); }
     if (fs.existsSync(para)) servidas.push(q); })));
 
   /* Artistas: a lista e uma página por nome, com as mostras de todas as cidades. Vêm prontas da pasta br/artistas do vernissages-sp
