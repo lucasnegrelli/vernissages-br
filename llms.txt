@@ -6,8 +6,7 @@
 
 - [Artistas](https://vernissages.com.br/artistas/)
 - [Editais e chamadas para artistas](https://vernissages.com.br/editais/)
-- [Para galerias](https://vernissages.com.br/para-galerias/)
-- [O que fizemos na A7MA Galeria: acervo, sistema, conexão com IA e site](https://vernissages.com.br/para-galerias/a7ma/)
+- [Para galerias: acervo, sistema, conexão com IA e site](https://vernissages.com.br/para-galerias/)
 - [Para artistas](https://vernissages.com.br/para-artistas/)
 - [São Paulo, lista completa](https://vernissagessp.com.br/llms.txt)
 
