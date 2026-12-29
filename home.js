@@ -89,6 +89,7 @@ module.exports = ({ cids, url, esc, SP, nT, hoje, L = 'pt', editais = [] }) => {
   fs.writeFileSync(px + 'busca.json', JSON.stringify(todas.filter(aberta).map(m => ({ t: m.t, a: m.a, v: m.k.n, b: (m.k.end || '').split(', ').pop(), c: m.cid, f: m.fim || '', q: quando(m), u: m.url, m: m.w ? 1 : 0 }))));
   const h = H[0];
   return { t: X.t, desc: X.d(cids.length, cids.slice().sort((a, b) => b.q - a.q).slice(0, 5).map(c => c.n).join(', ')), extra: `<link rel="preload" as="image" href="${h.i}">`,
+    chama: `<h2>${X.dv}</h2><div class="x"><p>${X.dvp}</p><a class="bo" data-act="form" href="#divulgue">${X.dvk}</a></div>`,
     fim: `<script>window.HOME=${JSON.stringify({ h: H, b: '/' + px + 'busca.json', x: { nada: X.nada, outros: X.outros, mais: X.mais } }).replace(/</g, '\\u003c')}</script><script defer src="/inicio.js"></script>`,
     corpo: `<section class="tela"><div class="lo" role="img" aria-label="Vernissages"><img src="${h.g || h.i}" alt=""><span aria-hidden="true"><i>VERNISSAGES</i></span></div>
 <div class="vi gr"><a class="ob" href="${esc(h.u)}" aria-label="${X.abrir}"><span><img src="${h.i}" alt="${esc(h.a)}" fetchpriority="high"></span></a><div class="di"><h1><a href="${esc(h.u)}">${esc(h.l)}</a></h1><div class="x"><p><a class="n" href="${esc(h.au)}">${esc(h.a)}</a>. <span class="p">${esc(h.p)}</span></p></div><div class="se"><p class="s"><a href="${esc(h.vu)}">${esc(h.v)}</a>${h.v.includes(h.c) ? '' : ', ' + h.c}, ${h.q}</p></div><div class="pr"><p>${X.conta(nT, cids.length)}</p><label class="bu"><input type="text" aria-label="${X.bl}" placeholder="${X.bp}" autocomplete="off" spellcheck="false" maxlength="40"></label></div><div class="re" aria-live="polite"></div></div></div></section>
@@ -97,7 +98,7 @@ ${ult.length > 2 ? `<section><div class="gr"><h2>${X.u}</h2><div class="x"><p>${
 ${le.length > 2 ? `<section class="ed" id="editais"><div class="gr"><div><h2>${vale ? frase(chama[1][i], vale) : X.ed(editais.length)}</h2><div class="x"><p>${vale ? frase(chama[2][i], vale) : X.edp}</p><a class="k" href="/${px}editais/">${X.edk}</a></div></div><ul class="x">${le.map(e => `<li><a href="${esc(e.u)}" rel="noopener" target="_blank"><b>${esc(e.t)}</b><i>${X.ate(dt(e.p))}</i><span>${e.on === 'Internacional' && i === 1 ? 'International' : esc(e.on)}</span></a></li>`).join('')}</ul></div></section>` : ''}
 <div class="ne"><section id="galerias"><div class="gr"><div><h2>${X.q[0]}<span id="qual">${X.c[0]}</span>${X.q[1]}</h2><div class="co" role="group" aria-label="${X.cor}">${X.c.map((c, j) => `<button type="button" aria-pressed="${!j}">${esc(c)}</button>`).join('')}</div></div><div class="x"><p>${X.gp(X.c[0])}</p><a class="k" href="/${px}para-galerias/">${X.gk}</a></div></div>${cor.join('')}</section>
 <section id="cidades"><div class="gr"><h2>${X.ci(cids.length)}</h2><div class="x"><p>${X.cip(nT)}</p></div></div><nav class="cs">${cids.slice().sort((a, b) => b.q - a.q).map(c => `<a href="${url(c)}">${c.n}<sup>${c.q}</sup></a>`).join('')}</nav></section>
-<section class="gr" id="divulgue"><h2>${X.dv}</h2><div class="x"><p>${X.dvp}</p><a class="k" href="#divulgue">${X.dvk}</a></div></section>
+
 <!--FIM--></div>` };
 };
 module.exports.PREF = PREF; module.exports.ABRE = ABRE;

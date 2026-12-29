@@ -29,3 +29,6 @@ dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-
 .fp{display:flex;align-items:center;gap:8px 28px;margin:20px var(--g) 0;padding-bottom:28px;color:#8c8c8c}.fp small{font-size:inherit;margin-right:auto}.fp .lg{display:flex;gap:14px}.fp .lg [aria-current],.fp a:hover{color:#fff}.fp svg{display:block;width:22px;height:22px}
 @media(max-width:800px){.fim .gr>p{display:none}.fim nav.x{margin-top:0}.fp{font-size:14px;flex-wrap:wrap}.fp small{flex-basis:100%}.fp .ig{margin-left:auto}}
 section.gr{padding-top:var(--p)}.ne section.gr{padding-bottom:0}
+/* fim da home: a chamada e os links numa faixa só, sem três andares de vazio */
+.fd>.x{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:clamp(28px,2.6vw,48px)}.fd .x>p{text-box:normal}.bo{background:#fff;color:#000;font-weight:700;line-height:1;padding:.72em 1.05em}.bo:hover{opacity:.82}.fim:has(.fd) .fg{margin-top:calc(var(--p)*.56)}
+@media(max-width:800px){.fim:has(.fd) nav{margin-top:52px}.fim:has(.fd) .fg{margin-top:52px}}
