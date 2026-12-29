@@ -9,7 +9,7 @@ const NOME = { 'rio-de-janeiro': ['RJ', 'no Rio de Janeiro', 'no Rio'], 'belo-ho
 const limpa = f => fs.readFileSync(f, 'utf8').replace(/\r/g, '');
 /* cidade com menos de seis mostras: o mesmo desenho, sem as seções que só fazem sentido com volume (números, filtros, lista de espaços).
    O destaque não se repete na agenda, e as fotos dela vão de margem a margem na mesma altura */
-const PEQUENA = `<style>#tempo,#filtros,#espacos,#agenda .cab span,#agenda .cab .bt,.nav a[href="#espacos"],.barra-fixa a[href="#espacos"],.painel .info{display:none!important}
+const PEQUENA = `<style>#filtros,#espacos,#agenda .cab span,#agenda .cab .bt,.nav a[href="#espacos"],.barra-fixa a[href="#espacos"],.painel .info{display:none!important}
 #mapaCanvas{height:min(70svh,600px)!important;min-height:0!important}.painel{max-height:calc(min(70svh,600px) - 60px)!important;overflow:auto}#agenda{padding-top:clamp(48px,5vw,84px)}
 .hero:has(.capa) .fg{display:none!important}.hero:has(.capa){display:block;height:auto!important;min-height:0!important;padding-bottom:clamp(28px,3vw,48px)}
 .tambem{border:0!important;padding-top:0!important}.tambem ul{columns:auto!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 24px}.tambem li button,.tambem li b{font-size:clamp(19px,1.7vw,28px)!important;line-height:1.1;letter-spacing:-.03em}.tambem li span,.tambem li small{font-size:15px!important;letter-spacing:0;line-height:1.35}
@@ -53,8 +53,8 @@ module.exports = ({ SITE, SP, hoje, esc, MES }) => {
     T('Vernissages SP', nome, 1); T('VERNISSAGES SP', nome.toUpperCase(), 1); T('href="/limpar.html"', 'href="/"');
     /* datas: o que a casa não divulgou aparece como não divulgado */
     T("if(e.ini>HOJE) return 'opening';", "if(e.sai&&e.sai<HOJE) return 'past';if(e.ini>HOJE) return 'opening';"); T('const datasE=e=>', 'const datasE=e=>e.ql?e.ql.toLowerCase():'); T("const tagE=e=>", "const tagE=e=>e.ql&&e.st!=='opening'?e.ql:"); T('ini:e.ini,fim:e.fim,auto:true', 'ini:e.ql&&e.fim?0:e.ini,fim:e.fim,auto:true');
-    T("unicas(EXPOS).filter(e=>e.ini&&e.ini<=HOJE&&(!e.fim||e.fim>=HOJE)&&vByName[e.v])", "unicas(EXPOS).filter(e=>!(e.ini>HOJE)&&(e.fim||e.sai||'9')>=HOJE&&vByName[e.v])"); T('pc(e.ini<t0?t0:e.ini)', 'pc(!e.ini||e.ini<t0?t0:e.ini)');
-    T("+gr+'</b><span>de '+tot+' espaços com entrada gratuita</span>", `+tot+'</b><span>espaços ${em.replace(/^em /, 'em ')}</span>`); T(":(v.tipo==='galeria'?{g:true}:{conf:true})", ':{conf:true}'); T("if(g.conf)return '<span class=\"tagp\">A confirmar</span>';", "if(g.conf)return '';"); T('id="freeBtn"', 'id="freeBtn" hidden'); T('<select id="zonaSel"', '<select id="zonaSel" hidden');
+     
+    ; T(":(v.tipo==='galeria'?{g:true}:{conf:true})", ':{conf:true}'); T("if(g.conf)return '<span class=\"tagp\">A confirmar</span>';", "if(g.conf)return '';"); T('id="freeBtn"', 'id="freeBtn" hidden'); T('<select id="zonaSel"', '<select id="zonaSel" hidden');
     /* fotos: -p é a leve, sem sufixo é a grande */
     T(/const leve=\(u,d\)=>.*\n/, "const leve=(u,d)=>d==='p'?String(u||'').replace(/\\.webp$/,'-p.webp'):u;\n"); T(/const origDe=u=>\{.*\n/, "const origDe=u=>/-p\\.webp$/.test(u||'')?u.replace('-p.webp','.webp'):'';\n");
     /* a casa ainda não tem página própria no nacional: o nome não finge que tem */
