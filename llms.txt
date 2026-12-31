@@ -1,6 +1,6 @@
 # Vernissages
 
-> Guia gratuito das exposições de arte em cartaz no Brasil: 405 mostras em 35 cidades, atualizado todo dia. Datas conforme divulgação das casas; confirmar antes de visitar.
+> Guia gratuito das exposições de arte em cartaz no Brasil: 402 mostras em 35 cidades, atualizado todo dia. Datas conforme divulgação das casas; confirmar antes de visitar.
 
 ## Páginas
 
@@ -259,10 +259,8 @@
 - [Insurgências Indígenas: Arte, Memória e Resistência](https://vernissages.com.br/vitoria/cais-das-artes/insurgencias-indigenas-arte-memoria-e-resistencia/). Cais das Artes, Enseada do Suá. Até 28 de março de 2027.
 - [Trama Capixaba](https://vernissages.com.br/vitoria/cais-das-artes/trama-capixaba/). Cais das Artes, Enseada do Suá. Até 5 de novembro de 2027.
 
-## Goiânia (11)
+## Goiânia (9)
 
-- [Áreas Perturbadas](https://vernissages.com.br/goiania/centro-cultural-ufg/areas-perturbadas/), Murilo Ribeiro. Centro Cultural UFG, Avenida Universitária, 1533, Setor Leste Universitário. Até 30 de dezembro de 2026.
-- [Memórias, Imagens e Arquiteturas da Permanência](https://vernissages.com.br/goiania/centro-cultural-ufg/memorias-imagens-e-arquiteturas-da-permanencia/), Kdu dos Anjos. Centro Cultural UFG, Avenida Universitária, 1533, Setor Leste Universitário. Até 30 de dezembro de 2026.
 - [Transect: Arqueologia do eu e ecologias da memória](https://vernissages.com.br/goiania/legado-galeria/transect-arqueologia-do-eu-e-ecologias-da-memoria/), Fernanda Adamski. Legado Galeria, Rua 89, 437, Setor Sul. Até 10 de janeiro de 2027.
 - [A Invenção do Mundo](https://vernissages.com.br/goiania/mac-goias/a-invencao-do-mundo/), Antonio Poteiro. MAC Goiás, Centro Cultural Oscar Niemeyer, Residencial Alphaville Flamboyant. Até 10 de janeiro de 2027.
 - [MOCA-Americas em Goiânia](https://vernissages.com.br/goiania/museu-de-arte-de-goiania/moca-americas-em-goiania/). Museu de Arte de Goiânia, Rua 1, 605, Setor Oeste. Até 24 de janeiro de 2027.
@@ -311,9 +309,8 @@
 - [Preto Real](https://vernissages.com.br/sao-luis/espaco-de-artes-marcia-sandes/preto-real/), Ribamar Carvalho. Espaço de Artes Márcia Sandes, Avenida Professor Carlos Cunha, Calhau. Até 19 de fevereiro de 2027.
 - [Minha escrita é o desenho](https://vernissages.com.br/sao-luis/centro-cultural-vale-maranhao/minha-escrita-e-o-desenho/), Liça Pataxoop. Centro Cultural Vale Maranhão, Avenida Henrique Leal, 149, Praia Grande. Até 22 de maio de 2027.
 
-## Natal (2)
+## Natal (1)
 
-- [IX Salão Dorian Gray de Arte Potiguar](https://vernissages.com.br/natal/pinacoteca-potiguar/ix-salao-dorian-gray-de-arte-potiguar/). Pinacoteca Potiguar, Praça Sete de Setembro, Cidade Alta. Até 30 de dezembro de 2026.
 - [Gestos Populares](https://vernissages.com.br/natal/complexo-cultural-rampa/gestos-populares/). Complexo Cultural Rampa, Rua Coronel Flamínio, Santos Reis. Até 24 de janeiro de 2027.
 
 ## Campo Grande (1)
