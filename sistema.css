@@ -42,3 +42,10 @@ section h2{font-size:clamp(30px,2.9vw,58px);line-height:1.04;letter-spacing:-.03
 @media(max-width:1180px){#cidades .gr>:first-child{grid-column:1/-1}#cidades .cs{grid-column:1/-1;margin-top:32px}.fim .fd,.fim .gr>nav.x{grid-column:1/-1}.fim:has(.fd) nav.x{justify-content:flex-start;margin-top:24px}}
 @media(max-width:800px){section h2{font-size:30px}#cidades h2,.fd h2{font-size:22px}#cidades .cs{font-size:17px}.fim .fd{display:block}.fd .x>p{display:block;margin:6px 0 18px}.bo{display:inline-block}.fim:has(.fd) nav.x{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}.fm{flex-basis:100%;font-size:24px;margin:0 0 6px}}
 @media(min-width:1181px){.fim:has(.fd) .gr{grid-template-columns:auto 1fr;column-gap:40px}.fim:has(.fd) .gr>*{grid-column:auto!important}.fim .fd{flex-wrap:nowrap}.fd h2,.fd .x>p{white-space:nowrap}.fim:has(.fd) nav.x{gap:8px clamp(18px,1.6vw,30px)}}
+@media(max-width:420px){#galerias h2{font-size:min(30px,7.3vw)}}
+/* editais: título e texto lado a lado, prazos numa fileira de ponta a ponta, sem buraco embaixo da chamada */
+.ed .gr>.x{margin-top:0}.ed ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--c);margin:clamp(36px,3vw,56px) var(--g) 0}
+.ed li,.ed li:first-child{border:0;border-top:1px solid #000;padding:16px 0 0}.ed li a{display:flex;flex-direction:column;gap:6px;height:100%}.ed li i{order:-1;align-self:flex-start;margin-bottom:10px}.ed li b{font-size:clamp(18px,1.25vw,24px);line-height:1.22;letter-spacing:-.012em;text-wrap:balance}
+.ed+.ne{margin-top:calc(var(--p)*.62)}
+@media(max-width:1180px){.ed ul{grid-template-columns:1fr}.ed li,.ed li:first-child{padding:14px 0 15px}.ed li a{display:grid;gap:2px var(--c)}.ed li i{order:0;align-self:center;margin:0}}
+@media(max-width:800px){.ed .gr>.x{margin-top:28px}}
