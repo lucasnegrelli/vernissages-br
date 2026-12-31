@@ -203,3 +203,5 @@ process.on('exit', () => { for (const r of fs.existsSync('recusadas.json') ? JSO
   const k = JSON.parse(fs.readFileSync('dados.json', 'utf8')).casas.find(x => x.id === r.v); if (!k) continue;
   for (const l of ['', 'en/', 'es/']) { const d = `${l}${k.c}/${slug(k.n)}/${slug(r.t)}`; if (fs.existsSync(d + '/index.html')) fs.rmSync(d, { recursive: true }); }
 } });
+/* a marca sempre em caixa alta, depois de tudo escrito */
+process.on('exit', () => require('./marca.js').passa(__dirname));
