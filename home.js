@@ -23,8 +23,9 @@ const HIST = [
   ['o4', '', /^Tomie Ohtake$/, 'Tomie Ohtake', ['Ela começou a pintar aos 39 anos.', 'She started painting at 39.', 'Empezó a pintar a los 39 años.'], ['Em casa, na Mooca. Só parou aos 101. A mostra segue essa vida em ordem, das primeiras pinturas figurativas às grandes formas de cor.', 'At home, in Mooca. She only stopped at 101. The show follows that life in order, from the first figurative paintings to the large shapes of colour.', 'En casa, en Mooca. Solo paró a los 101. La muestra sigue esa vida en orden, de las primeras pinturas figurativas a las grandes formas de color.']],
   ['o5', 'l5', /Troca de segredos/i, 'Barrão', ['Isso tudo era louça de feira.', 'All of this was flea-market china.', 'Todo esto era loza de mercadillo.'], ['Ele junta porcelana em feiras de usados, bule, bicho, enfeite, e monta outra coisa com os pedaços.', 'He picks up porcelain at second-hand markets, teapots, animals, ornaments, and builds something else from the pieces.', 'Junta porcelana en mercados de segunda mano, teteras, animales, adornos, y arma otra cosa con los pedazos.']]
 ];
-/* editais que viram título, um por dia, em rodízio, enquanto estiverem na lista de abertos: [nome do edital, frase, texto] em pt, en, es.
+/* editais que viram título, um por dia (chamadas.js escolhe: quem fecha antes vai primeiro), enquanto estiverem na lista de abertos: [nome do edital, frase, texto] em pt, en, es.
    Só entra o que foi conferido na página de quem abriu. ~ é espaço que não quebra, # é o prazo, lido da lista */
+const CH = require('./chamadas.js');
 const DESTAQUE = [
   [/Sal[ãa]o Luiz Sacilotto/, ["Tem prêmio de R$~40~mil em Santo André.","There’s a R$~40,000 prize in Santo André.","Hay un premio de R$~40~mil en Santo André."], ["É o 54º Salão Luiz Sacilotto. A inscrição é gratuita e vai até #.","It’s the 54th Luiz Sacilotto Salon. Entry is free and closes on #.","Es el 54.º Salón Luiz Sacilotto. La inscripción es gratuita y cierra el #."]],
   [/Museu da Cidade/, ["Tem R$~248~mil para uma obra na Capela do Morumbi.","There’s R$~248,000 for a work at the Morumbi Chapel.","Hay R$~248~mil para una obra en la Capilla de Morumbi."], ["É o edital do Museu da Cidade de São Paulo, com outra vaga no Beco do Pinto. Só vale para quem se inscreve como empresa, até #.","It’s the call from Museu da Cidade de São Paulo, with a second spot at Beco do Pinto. Only companies can apply, until #.","Es la convocatoria del Museu da Cidade de São Paulo, con otra plaza en Beco do Pinto. Solo para quien se inscribe como empresa, hasta el #."]],
@@ -82,7 +83,7 @@ module.exports = ({ cids, url, esc, SP, nT, hoje, L = 'pt', editais = [] }) => {
   const ult = [], jc = new Set(); for (const m of com.filter(m => m.fim && !m.mes && m.fim > hoje && m.w >= 700 && !usa.has(m.ch) && !FORA.test(m.ch) && m.w / m.h < 2).sort((a, b) => a.fim < b.fim ? -1 : 1)) if (ult.length < 5 && !jc.has(m.cid)) { jc.add(m.cid); ult.push(m); usa.add(m.ch); }
   const ulf = ult.length ? ult[ult.length - 1].fim : '';
   /* 4. editais */
-  const giro = Math.floor(Date.parse(hoje) / 864e5), da = DESTAQUE.map(d => [d, editais.find(e => d[0].test(e.t))]).filter(x => x[1]), [chama, vale] = da.length ? da[giro % da.length] : [], frase = (s, e) => esc(s).replace(/~/g, '&nbsp;').replace('#', () => e.p ? dt(e.p) : ''), le = editais.filter(e => e !== vale && e.p > hoje && (e.g || e.br)).sort((a, b) => (b.g - a.g) || (a.p < b.p ? -1 : 1)).slice(0, 5).sort((a, b) => a.p < b.p ? -1 : 1);
+  const [chama, vale] = CH.doDia(CH.abertas(DESTAQUE, editais), hoje), frase = (s, e) => esc(s).replace(/~/g, '&nbsp;').replace('#', () => e.p ? dt(e.p) : ''), le = editais.filter(e => e !== vale && e.p > hoje && (e.g || e.br)).sort((a, b) => (b.g - a.g) || (a.p < b.p ? -1 : 1)).slice(0, 5).sort((a, b) => a.p < b.p ? -1 : 1);
   /* 5. cores */
   const cor = CORES.map(([q, min], j) => { const l = [], v = new Set(), poe = m => { if (l.length < 4 && !usa.has(m.ch) && !v.has(m.k.id)) { v.add(m.k.id); usa.add(m.ch); l.push(m); } }; PCOR[j].forEach(r => com.filter(m => r.test(m.ch)).slice(0, 1).forEach(poe)); com.filter(m => P[m.ch] && !FORA.test(m.ch) && m.w / m.h < 2 && (P[m.ch][q] || 0) >= min).sort((a, b) => P[b.ch][q] - P[a.ch][q]).forEach(poe); return `<div class="fl"${j ? ' hidden' : ''}>${l.map(m => fig(m, m.a.length > 40 ? m.a.split(', ')[0] + X.outros : m.a || m.t)).join('')}</div>`; });
   /* busca: um arquivo por língua, baixado só quando alguém vai procurar */
@@ -101,4 +102,4 @@ ${le.length > 2 ? `<section class="ed" id="editais"><div class="gr"><h2>${vale ?
 
 <!--FIM--></div>` };
 };
-module.exports.PREF = PREF; module.exports.ABRE = ABRE;
+module.exports.PREF = PREF; module.exports.ABRE = ABRE; module.exports.DESTAQUE = DESTAQUE;

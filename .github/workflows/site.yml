@@ -4,7 +4,7 @@ name: site
 on:
   schedule: [{cron: '20 8 * * *'}, {cron: '10 16 * * *'}]
   workflow_dispatch: {inputs: {ler: {type: boolean, default: false}}}
-  push: {branches: [main], paths: ['dados.json', 'gerar.js', 'estilo.css', 'cores.js', 'cidade.js', 'cartoes.js', 'molde/**', 'home.js', 'inicio.js', 'para-galerias.js', 'sistema.css', 'paleta.js']}
+  push: {branches: [main], paths: ['dados.json', 'gerar.js', 'estilo.css', 'cores.js', 'cidade.js', 'cartoes.js', 'molde/**', 'home.js', 'chamadas.js', 'inicio.js', 'para-galerias.js', 'sistema.css', 'paleta.js']}
 permissions: {contents: write, issues: write, pages: write}
 concurrency: {group: site}
 jobs:
@@ -38,6 +38,15 @@ jobs:
             fi
           fi
           rm -f NOVIDADES.md
+      - name: Avisar quando faltam chamadas de edital na home
+        env: {GH_TOKEN: '${{ github.token }}'}
+        continue-on-error: true
+        run: |
+          rm -f CHAMADAS.md; node chamadas.js
+          n=$(gh issue list --search "Faltam chamadas de edital in:title" --state open --json number -q '.[0].number')
+          if [ -s CHAMADAS.md ] && [ -z "$n" ]; then gh issue create -t "Faltam chamadas de edital na home" -F CHAMADAS.md -a "${{ github.repository_owner }}"; fi
+          if [ ! -s CHAMADAS.md ] && [ -n "$n" ]; then gh issue close "$n" -c "Reposto: a home tem chamadas de novo."; fi
+          rm -f CHAMADAS.md
       - name: Publicar
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
