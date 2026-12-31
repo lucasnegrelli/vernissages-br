@@ -1,6 +1,6 @@
 # Vernissages
 
-> Guia gratuito das exposições de arte em cartaz no Brasil: 402 mostras em 35 cidades, atualizado todo dia. Datas conforme divulgação das casas; confirmar antes de visitar.
+> Guia gratuito das exposições de arte em cartaz no Brasil: 401 mostras em 35 cidades, atualizado todo dia. Datas conforme divulgação das casas; confirmar antes de visitar.
 
 ## Páginas
 
@@ -28,6 +28,7 @@
 - [Vestígios da Paisagem](https://vernissages.com.br/rio-de-janeiro/forte-de-copacabana/vestigios-da-paisagem/). Forte de Copacabana, Praça Coronel Eugênio Franco, 1, Copacabana. Até 31 de janeiro de 2027.
 - [Projeto Maravilha](https://vernissages.com.br/rio-de-janeiro/bosque-das-artes-bondinho-pao-de-acucar/projeto-maravilha/), Anna Bella Geiger. Bosque das Artes, Bondinho Pão de Açúcar, Avenida Pasteur, 520, Urca. Até 31 de janeiro de 2027.
 - [MEME: no Br@sil da memeficação](https://vernissages.com.br/rio-de-janeiro/ccbb-rio-de-janeiro/meme-no-br-sil-da-memeficacao/). CCBB Rio de Janeiro, Rua Primeiro de Março, 66, Centro. Até 1º de fevereiro de 2027.
+- [Ouro, Madeira, Velhos, Flores, Criancinhas e Cachorros](https://vernissages.com.br/rio-de-janeiro/maneco-muller-multiplo/ouro-madeira-velhos-flores-criancinhas-e-cachorros/), Cabelo. Maneco Müller : Multiplo, Rua Dias Ferreira, 417, sala 206, Leblon. Até 5 de fevereiro de 2027.
 - [7 Ervas](https://vernissages.com.br/rio-de-janeiro/muhcab/7-ervas/), Aline Bispo, Thais Iroko, Luna Bastos, Bárbara Copque, Patrícia Ruth, Guilhermina Augusti e Thaís Basílio. MUHCAB, Rua Pedro Ernesto, 80, Gamboa. Até 5 de fevereiro de 2027.
 - [O Papo é Pop](https://vernissages.com.br/rio-de-janeiro/espaco-cultural-iblha/o-papo-e-pop/). Espaço Cultural IBLHA, Rua do Carmo, 62, Centro. Até 6 de fevereiro de 2027.
 - [Puro torpor de um transe de sol](https://vernissages.com.br/rio-de-janeiro/nara-roesler-rio/puro-torpor-de-um-transe-de-sol/), Jonathas de Andrade. Nara Roesler Rio, Rua Redentor, 241, Ipanema. Até 13 de fevereiro de 2027.
@@ -67,7 +68,6 @@
 - [Nos detalhes vivem as histórias](https://vernissages.com.br/rio-de-janeiro/museu-bispo-do-rosario/nos-detalhes-vivem-as-historias/), Agostinho Moura. Museu Bispo do Rosario, Estrada Rodrigues Caldas, 3400, Taquara. Até 5 de abril de 2027.
 - [Infâncias](https://vernissages.com.br/rio-de-janeiro/fgv-arte/infancias/). FGV Arte, Praia de Botafogo, 190, Botafogo. Até 2 de maio de 2027.
 - [Entre Mares, Rios e Florestas: Ofícios Quilombolas no Pará e no Maranhão](https://vernissages.com.br/rio-de-janeiro/museu-de-folclore-edison-carneiro/entre-mares-rios-e-florestas-oficios-quilombolas-no-para-e-no-maranhao/). Museu de Folclore Edison Carneiro, Rua do Catete, 179, Catete. Até 27 de agosto de 2027.
-- [Ouro, Madeira, Velhos, Flores, Criancinhas e Cachorros](https://vernissages.com.br/rio-de-janeiro/maneco-muller-multiplo/ouro-madeira-velhos-flores-criancinhas-e-cachorros/), Cabelo. Maneco Müller : Multiplo, Rua Dias Ferreira, 417, sala 206, Leblon. Término não divulgado.
 - [Véio: a escuta do sertão](https://vernissages.com.br/rio-de-janeiro/museu-do-pontal/veio-a-escuta-do-sertao/), Véio. Museu do Pontal, Avenida Célia Ribeiro da Silva Mendes, Barra da Tijuca. Término não divulgado.
 - [Festas, Sambas e Outros Carnavais](https://vernissages.com.br/rio-de-janeiro/museu-do-pontal/festas-sambas-e-outros-carnavais/). Museu do Pontal, Avenida Célia Ribeiro da Silva Mendes, Barra da Tijuca. Término não divulgado.
 - [Entre o moderno e o contemporâneo](https://vernissages.com.br/rio-de-janeiro/mam-rio/entre-o-moderno-e-o-contemporaneo/), Arte nas coleções do MAM Rio. MAM Rio, Avenida Infante Dom Henrique, 85, Parque do Flamengo. Término não divulgado.
@@ -169,7 +169,7 @@
 - [Hassis, um olhar em movimento](https://vernissages.com.br/florianopolis/casa-bocaiuva/hassis-um-olhar-em-movimento/), Hassis. Casa Bocaiúva, Rua Bocaiúva, 1792, Centro. Até 23 de março de 2027.
 - [Entre o Instante e a Eternidade](https://vernissages.com.br/florianopolis/museu-historico-de-santa-catarina/entre-o-instante-e-a-eternidade/), Hassis. Museu Histórico de Santa Catarina, Praça XV de Novembro, Centro. Até 28 de março de 2027.
 - [Visto a armadura e ainda assim amo leve](https://vernissages.com.br/florianopolis/masc/visto-a-armadura-e-ainda-assim-amo-leve/). MASC, Avenida Governador Irineu Bornhausen, 5600, Agronômica. Até 25 de abril de 2027.
-- [Em Nome Próprio: Autoras](https://vernissages.com.br/florianopolis/instituto-collaco-paulo/em-nome-proprio-autoras/), Coletiva. Instituto Collaço Paulo, Rua Desembargador Pedro Silva, 2568, Coqueiros. Término não divulgado.
+- [Em Nome Próprio: Autoras](https://vernissages.com.br/florianopolis/instituto-collaco-paulo/em-nome-proprio-autoras/), Coletiva. Instituto Collaço Paulo, Rua Desembargador Pedro Silva, 2568, Coqueiros. Até 17 de julho de 2027.
 - [Victor Meirelles: Fragmentos](https://vernissages.com.br/florianopolis/museu-victor-meirelles/victor-meirelles-fragmentos/), Victor Meirelles. Museu Victor Meirelles, Rua Victor Meirelles, 59, Centro. Término não divulgado.
 
 ## Brasília (15)
@@ -190,7 +190,7 @@
 - [Arquétipos Afroindígena](https://vernissages.com.br/brasilia/museu-nacional-da-republica/arquetipos-afroindigena/), Josafá Neves. Museu Nacional da República, Setor Cultural Sul, Lote 2. Até 21 de fevereiro de 2027.
 - [Sou o Outro do Outro](https://vernissages.com.br/brasilia/teatro-nacional-claudio-santoro/sou-o-outro-do-outro/), Es Devlin. Teatro Nacional Claudio Santoro, Setor Cultural Norte, Via N2. Até 2 de março de 2027.
 
-## Salvador (15)
+## Salvador (14)
 
 - [Acervo da Laje: Narrativas da Beleza](https://vernissages.com.br/salvador/caixa-cultural-salvador/acervo-da-laje-narrativas-da-beleza/). Caixa Cultural Salvador, Rua Carlos Gomes, 57, Centro. Até 17 de janeiro de 2027.
 - [O Reinado do Riso](https://vernissages.com.br/salvador/caixa-cultural-salvador/o-reinado-do-riso/). Caixa Cultural Salvador, Rua Carlos Gomes, 57, Centro. Até 17 de janeiro de 2027.
@@ -206,7 +206,6 @@
 - [Nação Ilê](https://vernissages.com.br/salvador/ccbb-salvador/nacao-ile/). CCBB Salvador, Avenida Sete de Setembro, 1330, Campo Grande. Até 29 de março de 2027.
 - [Adupé: Novas Aquisições 2023–2026](https://vernissages.com.br/salvador/mac-bahia/adupe-novas-aquisicoes-2023-2026/). MAC Bahia, Rua da Graça, 284, Graça. Término não divulgado.
 - [Foto Síntese](https://vernissages.com.br/salvador/mac-bahia/foto-sintese/). MAC Bahia, Rua da Graça, 284, Graça. Término não divulgado.
-- [Corpo, Cor e Vertigem](https://vernissages.com.br/salvador/paulo-darze-galeria/corpo-cor-e-vertigem/), Mestre Dicinho. Paulo Darzé Galeria, Rua Doutor Chrysippo de Aguiar, 8, Corredor da Vitória. Término não divulgado.
 
 ## Recife (15)
 
